@@ -154,3 +154,49 @@ def drift(D,t,v=(0,0,.12),w=.05):
     for k,q in enumerate(D):
         if 'p0' not in q: q['p0']=tuple(q.location)
         a=q['p0']; q.location=(a[0]+v[0]*t+w*math.sin(k+t*2),a[1]+v[1]*t,a[2]+v[2]*t+w*math.cos(k*2+t))
+# --- ayudas de más nivel
+from scipy.spatial import cKDTree
+R=dict(w=540,h=960,spp=6); Q=0   # los fija render.py: tamaño, muestras y modo rápido (Q=1)
+PIEL=V(.66,.36,.25)
+def orb(a,d,z): return (d*math.sin(a),-d*math.cos(a),z)
+def samp(A,q,lo,h): return map_coordinates(A,((q-lo)/h).T,order=1,mode='nearest')
+def banda(shape,s,h,seed): 
+    r=np.random.default_rng(seed).standard_normal(shape).astype(np.float32); g=gaussian_filter(r,s/h)-gaussian_filter(r,s*1.6/h); return g/g.std()
+def nodo_mat(N,L,op,x,y=None):
+    q=N.new('ShaderNodeMath'); q.operation=op
+    for k,z in enumerate((x,y)):
+        if z is None: continue
+        if isinstance(z,(int,float)): q.inputs[k].default_value=z
+        else: L.new(z,q.inputs[k])
+    return q.outputs[0]
+def pulso(periodo,fino,fuerza,color):
+    """Luz que corre por el atributo 'dist' (nodo T = posición)."""
+    def e(N,L,co):
+        a=N.new('ShaderNodeAttribute'); a.attribute_name='dist'; t=N.new('ShaderNodeValue'); t.name='T'; M=lambda *x: nodo_mat(N,L,*x)
+        f=M('PINGPONG',M('SUBTRACT',a.outputs['Fac'],t.outputs[0]),periodo/2)
+        return M('MULTIPLY',M('POWER',M('SUBTRACT',1,M('MULTIPLY',f,2/periodo)),fino),fuerza),color
+    return e
+def luces(k=1,cal=(1,.92,.84),con=(.45,.65,1),bor=(1,.4,.3),c=(0,0,0)):
+    area((-2.8,-3.6,3.2),c,2,240*k,cal); area((3.0,1.6,1.6),c,1.6,330*k,con); area((-2.6,1.8,-1.4),c,1.6,200*k,bor)
+def cadena(P,pts,r,n=22,k=.02):
+    c=curve(pts,n); r=np.interp(np.linspace(0,1,n),np.linspace(0,1,len(np.atleast_1d(r))),np.atleast_1d(r)); d=None
+    for i in range(n-1):
+        q=cone(P,c[i],c[i+1],r[i],r[i+1]); d=q if d is None else smin(d,q,k)
+    return d
+def bolas(n_mesh,pts,mt,sub=3):
+    """Muchas esferas en una sola malla. pts: (x,y,z,r)."""
+    v,f=ico(sub); p=np.asarray(pts,float); vv=(p[:,None,:3]+v[None]*p[:,None,3:]).reshape(-1,3); ff=(f[None]+np.arange(len(p))[:,None,None]*len(v)).reshape(-1,3)
+    return mesh(n_mesh,vv,ff,mt)
+def caja(P,c,b,r): 
+    q=np.abs(P-np.asarray(c,np.float32))-(np.asarray(b,np.float32)-r); return np.linalg.norm(np.maximum(q,0),axis=-1)+np.minimum(q.max(-1),0)-r
+def rbcmesh(M,seg=48,rings=20):
+    r=np.linspace(0,1,rings); z=.5*np.sqrt(np.clip(1-r*r,0,1))*(.207+2.003*r*r-1.123*r**4)*.78
+    pr=np.r_[np.c_[r,z],np.c_[r,-z][::-1][1:]]; a=np.arange(seg)*2*np.pi/seg
+    v=np.stack([pr[:,0,None]*np.cos(a),pr[:,0,None]*np.sin(a),np.repeat(pr[:,1,None],seg,1)],-1).reshape(-1,3)
+    i,j=np.meshgrid(np.arange(len(pr)-1),np.arange(seg),indexing='ij'); k=(j+1)%seg
+    return mesh('rbc',v,np.stack([i*seg+j,(i+1)*seg+j,(i+1)*seg+k,i*seg+k],-1).reshape(-1,4)[:, ::-1],M)
+def vista(desde,mira,hasta=None,mira2=None,foco=None,foco2=None,lente=50,f=2.0):
+    """Cámara de una toma: va de `desde` a `hasta` mirando de `mira` a `mira2`. foco = punto que se ve nítido."""
+    hasta=desde if hasta is None else hasta; mira2=mira if mira2 is None else mira2; foco=mira if foco is None else foco; foco2=(mira2 if foco2 is None and foco is mira else foco) if foco2 is None else foco2
+    d=lambda a,b: float(np.linalg.norm(np.asarray(a,float)-np.asarray(b,float)))
+    return ('',desde,mira,hasta,mira2,d(desde,foco),d(hasta,foco2),lente,f)

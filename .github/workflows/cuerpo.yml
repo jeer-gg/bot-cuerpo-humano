@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       nombre: {description: "Nombre del render", type: string, required: true}
-      plan: {description: "Plan de tomas (JSON)", type: string, required: true}
+      plan: {description: "Plan y escenas (comprimido)", type: string, required: true}
+      blender: {description: "Versión de Blender", type: string, default: ""}
       partes: {description: "Lista de partes (JSON)", type: string, required: true}
       n: {description: "Número de partes", type: string, required: true}
       calidad: {description: "rapida, normal o alta", type: string, default: normal}
@@ -34,7 +35,9 @@ jobs:
       - name: Blender (como librería de Python)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
-          pip install -q -r blender/cuerpo/requirements.txt
+          pip install -q -r blender/cuerpo/requirements.txt "bpy==${BPY:-5.3.1}"
+        env:
+          BPY: ${{ inputs.blender }}
       - name: Dibujar mi parte
         env:
           PLAN: ${{ inputs.plan }}
@@ -42,7 +45,7 @@ jobs:
           N: ${{ inputs.n }}
           PARTE: ${{ matrix.parte }}
         run: |
-          printf '%s' "$PLAN" > plan.json
+          printf '%s' "$PLAN" | base64 -d | gunzip > plan.json
           case "$CALIDAD" in
             rapida) op="--ancho 432 --muestras 4" ;;
             alta)   op="--ancho 720 --muestras 10" ;;

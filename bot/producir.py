@@ -585,7 +585,7 @@ def producir():
             except Exception as e:  # noqa: BLE001
                 print("Biblioteca ilustrada: no se pudo guardar:", str(e)[:200])
     elif motor == "cuerpo":
-        # Motor del cuerpo humano: tomas de la biblioteca 3D de Blender, dibujadas en varias máquinas (sin Claude)
+        # Motor del cuerpo humano: escenas de Blender modeladas desde cero para este video
         from . import cuerpo
         notas, codigos, dibujar_una = {}, {}, None
 
@@ -598,7 +598,7 @@ def producir():
 
         def renderizar_todo():
             pista = render.elegir_musica(PUBLICO / "musica", len(memoria()))
-            return [cuerpo.renderizar(cfg, guion, tiempos["A"], trabajo, avance, musica=pista,
+            return [cuerpo.renderizar(claude, cfg, guion, tiempos["A"], trabajo, avance, musica=pista,
                                       latido=None if MODO_PRUEBA else _latido)]
 
         planes, rutas_plan = armar_planes()
@@ -1282,12 +1282,27 @@ def ejecutar_prueba():
     config.usar_canal(canal)
     print(f"Video de prueba · página {canal}")
     telegram.aviso_seguro(f"Empecé un video de prueba ({canal}). Te llega aquí cuando esté; no se publica.")
-    INICIO = time.monotonic()
+    arranque = time.monotonic()
+    tope = float(os.environ.get("MINUTOS_TAREA", "175"))
     try:
-        producir()
-    except LimiteDeSuscripcion:
-        telegram.aviso_seguro("Se acabó el límite de Claude antes de terminar la prueba. Lánzala de nuevo "
-                              "cuando se renueve.")
+        while True:
+            INICIO = time.monotonic()
+            try:
+                return producir()
+            except LimiteDeSuscripcion as e:
+                from . import reanudar
+                if reanudar.AVANCE.get("tema"):  # lo hecho no se pierde
+                    reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in reanudar.AVANCE.items() if k != "reanudado"})
+                cuando = reanudar.hora_de_renovacion(str(e))
+                falta = (cuando - datetime.now(timezone.utc)).total_seconds() / 60 + 1
+                hora = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%I:%M %p").lstrip("0")
+                if (time.monotonic() - arranque) / 60 + falta + 100 > tope:
+                    telegram.aviso_seguro(f"Se acabó el límite de Claude y se renueva a las {hora} (hora de RD). Guardé lo hecho: "
+                                          "lanza otra vez «prueba» después de esa hora y sigue desde ahí.")
+                    return None
+                telegram.aviso_seguro(f"Se acabó el límite de Claude a mitad de la prueba. Guardé lo hecho y a las {hora} "
+                                      "(hora de RD) sigo solo desde donde se quedó.")
+                time.sleep(max(1, falta) * 60)
     except Exception as e:  # noqa: BLE001
         telegram.aviso_seguro(f"La prueba falló: {str(e)[:500]}")
         raise

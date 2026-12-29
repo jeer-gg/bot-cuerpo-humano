@@ -31,7 +31,7 @@ canal:
     - "sexo, embarazo y reproducción"
     - "muertes, heridas, cirugías, gore"
     - "política, religión y dinero"
-    - "temas que no se puedan mostrar con la biblioteca 3D (por fuera: cuerpo entero translúcido, manos, uñas, huella dactilar, boca, dientes, lengua, ojo, piel erizada, pelos, sudor; por dentro: cerebro, neuronas, sinapsis, oído, corazón, sangre, pulmones, esófago, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
+    - "temas que solo se puedan mostrar con caras o personas actuando"
   tendencias: {activo: false}
   # TEMAS VIRALES: igual que el bot explicativo. Una vez al día junta los videos del nicho que más funcionaron,
   # los ordena y Claude hace TU versión del mismo tema (guion, datos y animación propios). Los enlaces que
@@ -110,17 +110,30 @@ canal:
     evitar: ["consejos de salud", "nombres técnicos sin explicar", "terminar sin la respuesta"]
 
 produccion:
-  motor: "cuerpo"              # tomas 3D de blender/cuerpo (render repartido, sin gastar Claude)
+  motor: "cuerpo"              # escenas de Blender modeladas desde cero en cada video
   pausado: true                # true = no hace videos solo (las pruebas sí funcionan). false = trabaja solo
+  duracion_min: 50
+  duracion_max: 60
+  # CALIDAD Y GASTO DE CLAUDE. Más escenas = más variedad y más gasto. Cada escena es una sesión de Claude que
+  # escribe, mira y corrige.
+  escenas_nuevas: 9            # lugares distintos por video (todos nuevos)
+  escenas_a_corregir: 3        # cuántas puede devolver el director tras ver el video entero (0 = ninguna)
+  turnos_artista: 30           # pasos máximos por escena (escribir, mirar, corregir…)
+  minutos_artista: 25
+  artistas: 2                  # escenas que se modelan a la vez
+  novedades_cada_dias: 14      # cada cuánto busca técnicas nuevas de Blender y de los virales 3D
+  toma_objetivo: 1.7           # segundos por toma
+  toma_min: 1.1
+  toma_max: 2.6
   maquinas: 12                 # máquinas de GitHub para el render (15 como mucho)
   calidad_render: "normal"     # rapida, normal o alta
   minutos_render: 90           # si tarda más, se corta y se reintenta en el próximo turno
-  duracion_min: 50
-  duracion_max: 64
-  toma_min: 1.2                # segundos; las tomas más largas se parten en dos cámaras
-  toma_max: 2.1
+  tiempo_maximo_min: 260
   texto: "concepto"            # "concepto" (frase corta grande) o "palabras" (subtítulos de 3 en 3)
   ab_gancho: false
+
+claude:
+  modelo_escenas: "opus"       # "opus" = siempre el Opus más nuevo que tenga tu plan
 
 publicacion:
   horarios: ["13:00", "20:00"]  # hora de República Dominicana

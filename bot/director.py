@@ -458,19 +458,6 @@ def mejor_candidato(datos: dict, canal: dict, ganadores_lista: list | None = Non
     return elegido
 
 
-def _escenas_disponibles(cfg: dict) -> str:
-    """Motor del cuerpo: el tema tiene que poder verse con la biblioteca 3D."""
-    if cfg["produccion"].get("motor") != "cuerpo":
-        return ""
-    from .cuerpo import catalogo
-    escenas = {}
-    for k, v in catalogo().items():
-        escenas.setdefault(k.split(".")[0], v)
-    return ("IMÁGENES QUE EXISTEN (no hay otras; la parte protagonista del tema TIENE que estar aquí y el tema debe poder "
-            "contarse con 5 o más de estas escenas; si no, no lo propongas o ponle \"visual\": 1):\n"
-            + "".join(f"- {k}: {v}\n" for k, v in escenas.items()) + "\n")
-
-
 def elegir_tema(claude: Claude, cfg: dict, estilo: dict) -> dict:
     canal = cfg["canal"]
     guia = canal.get("guia") or {}
@@ -520,7 +507,7 @@ Qué temas tienen más potencial en ESTE nicho (investigación):
 {_lista(guia.get('temas_virales'))}Temas que rinden poco aquí (evítalos): {", ".join(guia.get('temas_flojos') or []) or "ninguno"}
 Emoción que buscamos: {guia.get('emocion_objetivo', 'asombro y curiosidad')}
 
-{_escenas_disponibles(cfg)}Propón 8 temas candidatos concretos (no genéricos: {canal.get('ejemplo_tema', '"por qué el pan se pone duro y no blando como las galletas" en vez de "la ciencia del pan"')}), cada uno con su ángulo sorprendente
+Propón 8 temas candidatos concretos (no genéricos: {canal.get('ejemplo_tema', '"por qué el pan se pone duro y no blando como las galletas" en vez de "la ciencia del pan"')}), cada uno con su ángulo sorprendente
 y la frase gancho exacta con la que abriría el video (máximo 12 palabras, que se entienda en 3 segundos).
 Puntúa cada candidato del 1 al 5, con honestidad (casi nada merece 5 en todo):
 - curiosidad: ¿abre una pregunta que el espectador NECESITA ver resuelta?

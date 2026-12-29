@@ -134,6 +134,48 @@ class Claude:
             time.sleep(espera)
         raise RuntimeError("Claude Code no respondió tras varios intentos: " + error[-1000:])
 
+    # ---------- Agente: Claude Code trabajando en una carpeta (escribe, mira imágenes y corrige) ----------
+    def agente(self, system: str, pedido: str, carpeta, modelo: str | None = None, turnos: int = 30, minutos: float = 25) -> str:
+        """Una sesión de Claude Code que solo puede leer y escribir en `carpeta` y ejecutar ./ver. No recibe más claves que
+        la suya. Devuelve su mensaje final (vacío si se quedó sin turnos o sin tiempo: lo escrito queda en la carpeta)."""
+        self._contar()
+        instalar_claude_code()
+        modelo = modelo or self.modelo_escenas
+        comando = ["claude", "-p", "--model", modelo, "--append-system-prompt", system, "--output-format", "json",
+                   "--max-turns", str(turnos), "--allowedTools", "Read,Write,Edit,Bash(./ver:*)",
+                   "--disallowedTools", "WebSearch,WebFetch,Task,NotebookEdit"]
+        entorno = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR", "SHELL", "USER")}
+        entorno["CLAUDE_CODE_OAUTH_TOKEN" if self.suscripcion else "ANTHROPIC_API_KEY"] = self.clave
+        entorno["BASH_DEFAULT_TIMEOUT_MS"] = entorno["BASH_MAX_TIMEOUT_MS"] = "480000"
+        for intento in range(3):
+            try:
+                proc = subprocess.run(comando, input=pedido, capture_output=True, text=True, cwd=carpeta, env=entorno, timeout=minutos * 60)
+            except subprocess.TimeoutExpired:
+                print(f"El artista pasó de {minutos:.0f} minutos; sigo con lo que dejó hecho")
+                return ""
+            try:
+                datos = json.loads(proc.stdout.strip().splitlines()[-1])
+            except (json.JSONDecodeError, IndexError):
+                datos = {}
+            texto = datos.get("result", "") or ""
+            try:
+                from . import uso_claude
+                uso_claude.anotar(modelo, datos.get("usage") or {}, datos.get("num_turns"))
+            except Exception as e:  # noqa: BLE001
+                print("Contador de uso:", e)
+            if datos.get("subtype") == "error_max_turns":
+                return ""
+            if proc.returncode == 0 and not datos.get("is_error"):
+                return texto or " "
+            error = proc.stderr[-1500:] + " " + texto
+            if re.search(r"usage limit|limit reached|hit your .{0,20}limit|rate.?limit|l[ií]mite", error, re.I):
+                raise LimiteDeSuscripcion("Se agotó el límite de uso de tu suscripción de Claude. [" + error.strip()[-200:] + "]")
+            if re.search(r"invalid.{0,20}(token|key)|unauthori|expired|401|not logged in", error, re.I):
+                raise RuntimeError("La clave de Claude no es válida o caducó: " + error[-300:])
+            print(f"Artista: fallo (intento {intento + 1}): {error[-300:]}")
+            time.sleep(20 * (intento + 1))
+        return ""
+
     # ---------- Modo API: pago por uso ----------
     def _texto_api(self, system: str, contenido: list, modelo: str, max_tokens: int, web: bool) -> str:
         anthropic = self._anthropic

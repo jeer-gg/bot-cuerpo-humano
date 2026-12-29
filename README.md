@@ -1,8 +1,18 @@
 # Bot del cuerpo humano
 
-Copia del bot explicativo. Cambian dos cosas: los **temas** (el cuerpo humano, por fuera y por dentro) y las
-**imágenes** (3D realista de Blender en vez de ilustraciones). Lo demás es igual: temas virales, lecciones,
-series, voz de Gemini, control de calidad, puntaje viral, horarios y publicación en Facebook.
+Copia del bot explicativo. Cambian los **temas** (el cuerpo humano, por fuera y por dentro) y las **imágenes**: cada video
+se modela desde cero en Blender. Nada se recicla de un video a otro.
+
+## Cómo hace un video
+
+1. Elige un tema viral, escribe el guion, verifica los datos y graba la voz (igual que el explicativo).
+2. **Guion de planos:** Claude decide unas 9 escenas nuevas y qué pasa en cada toma, segundo a segundo.
+3. **Artistas:** por cada escena, una sesión de Claude escribe el Blender, mira el resultado y lo corrige.
+4. **Director:** una mirada al video entero; lo flojo se rehace.
+5. **Render** en 12 máquinas de GitHub (sin gastar Claude), montaje y Telegram.
+
+Se actualiza solo: usa el Opus más nuevo de tu plan, el Blender más nuevo que funcione, apunta lo que aprende en
+`data/tecnicas.json` y cada dos semanas busca técnicas nuevas.
 
 ## Secretos (Settings → Secrets and variables → Actions)
 
@@ -18,5 +28,6 @@ series, voz de Gemini, control de calidad, puntaje viral, horarios y publicació
 - **Video de prueba** (a Telegram, no se publica): Actions → *Bot del cuerpo humano* → Run workflow → `prueba`.
 - **Que trabaje solo:** en `canales/principal.yaml`, `pausado: false`.
 - **Temas, canales virales, voz, horarios y calidad:** `canales/principal.yaml`.
-- **Escenas 3D:** `blender/cuerpo`.
+- **Calidad y gasto de Claude:** `escenas_nuevas`, `escenas_a_corregir` y `turnos_artista`, en ese mismo archivo.
+- **Lo que saben los artistas:** `blender/cuerpo/MANUAL.md`; `ejemplos/` son referencias de técnica, no salen en los videos.
 - **Prueba sin gastar nada:** `python pruebas/test_cuerpo.py`.

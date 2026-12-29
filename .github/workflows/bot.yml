@@ -84,6 +84,18 @@ jobs:
               && git -C vendor/resemble-model lfs pull --include "enhancer_stage2/**" \
               || { echo "No pude descargar el modelo de realce"; rm -rf vendor/resemble-model; }
           fi
+      - name: Blender para los artistas (la versión más nueva que funcione)
+        run: |
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q uv && uv venv -q -p 3.13 vendor/blender-venv
+          instalar() { uv pip install -q -p vendor/blender-venv/bin/python "$1" numpy scipy scikit-image pillow; }
+          humo() { (cd blender/cuerpo && timeout 400 ../../vendor/blender-venv/bin/python ver.py ejemplos/estomago.py) > /tmp/humo.log 2>&1 && grep -q "Mira la imagen" /tmp/humo.log; }
+          if instalar bpy && humo; then echo "Blender más nuevo: bien"; else
+            echo "La versión nueva no funciona con el estudio; uso la 5.3.1"; tail -5 /tmp/humo.log; instalar "bpy==5.3.1"; humo || { cat /tmp/humo.log; exit 1; }
+          fi
+          rm -f blender/cuerpo/ejemplos/*.png
+          echo "PYTHON_BLENDER=$PWD/vendor/blender-venv/bin/python" >> "$GITHUB_ENV"
+          v=$(uv pip show -p vendor/blender-venv/bin/python bpy 2>/dev/null | sed -n 's/^Version: //p'); echo "VERSION_BLENDER=$v" >> "$GITHUB_ENV"; echo "Blender $v"
       - name: Producir
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -115,6 +127,9 @@ jobs:
             salida/*/guion.json
             salida/*/fotos/*.png
             salida/*/plan_cuerpo.json
+            salida/*/lamina.png
+            salida/*/taller/*.py
+            salida/*/taller/vista_*.png
           retention-days: 7
           if-no-files-found: ignore
 

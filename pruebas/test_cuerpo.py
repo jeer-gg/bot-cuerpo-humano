@@ -7,16 +7,15 @@ ORIGEN = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp()); REPO = tmp / "repo"
 shutil.copytree(ORIGEN, REPO, ignore=shutil.ignore_patterns(".git", "salida", "node_modules", "__pycache__", "data")); (REPO / "data").mkdir()
 sys.path.insert(0, str(REPO)); os.chdir(REPO)
-os.environ.update(ANTHROPIC_API_KEY="x", GEMINI_API_KEY="x", TELEGRAM_BOT_TOKEN="x", TELEGRAM_CHAT_ID="1", MODO_PRUEBA="1", GITHUB_REF_NAME="main")
+os.environ.update(ANTHROPIC_API_KEY="x", GEMINI_API_KEY="x", TELEGRAM_BOT_TOKEN="x", TELEGRAM_CHAT_ID="1", MODO_PRUEBA="1", GITHUB_REF_NAME="main", PYTHON_BLENDER=sys.executable, VERSION_BLENDER="5.3.1")
+import base64, gzip, re
 import numpy as np, cv2
 from bot import config, cuerpo, producir, reanudar, telegram, meta
 
-FRASES = [("Esto pasa dentro de ti cuando te asustas de golpe.", "TE ASUSTAS", [("", "ojo.entrar"), ("cuando", "neurona.red")]),
-          ("Primero, tu ojo ve algo raro y manda una señal al cerebro.", "MANDA UNA SEÑAL", [("", "ojo.iris"), ("señal", "neurona.rama"), ("cerebro", "cerebro.lado")]),
-          ("Ahí las neuronas se pasan mensajes químicos en milésimas de segundo.", "mensajes químicos", [("", "sinapsis.completa"), ("inexistente", "sinapsis.espacio"), ("segundo", "no.existe")]),
-          ("Tu corazón acelera y la sangre corre hacia los músculos.", "ACELERA", [("", "corazon.frente"), ("sangre", "sangre.viaje"), ("músculos", "musculo.haz")])]
+FRASES = ["Esto pasa dentro de ti cuando te asustas de golpe y ni te enteras.", "Tu ojo ve algo raro y manda una señal al cerebro en un instante."]
+CONCEPTOS = ["TE ASUSTAS", "MANDA UNA SEÑAL"]
 GUION = {"titulo": "Cuando te asustas", "descripcion": "d", "pregunta_comentarios": "¿?", "hashtags": ["a", "b", "c"], "portada": "P",
-         "escenas": [{"voz": v, "concepto": c, "visual": "", "tomas": [{"desde": d, "toma": t} for d, t in ts]} for v, c, ts in FRASES]}
+         "escenas": [{"voz": v, "concepto": c, "visual": "algo"} for v, c in zip(FRASES, CONCEPTOS)]}
 
 
 def tiempos_de(guion, ritmo=.37):
@@ -28,27 +27,24 @@ def tiempos_de(guion, ritmo=.37):
 
 
 
-# ---- plan de tomas
-# Guiones al azar: el plan siempre llena el video exacto, sin tomas largas ni relámpago
-cat = cuerpo.catalogo(); cfg = config.cargar_config(); sys.path.insert(0, str(REPO / "blender" / "cuerpo"))
+cfg = config.cargar_config()
+# ---- guion de planos: al azar, siempre llena el video exacto y avisa de lo malo
+sys.path.insert(0, str(REPO / "blender" / "cuerpo"))
 from render import tramos
-for s in range(300):
-    r = random.Random(s); g = {"escenas": []}
-    for _ in range(r.randint(1, 13)):
-        ws = [r.choice("ojo sangre la un corazón luz de que hueso".split()) for _ in range(r.randint(2, 22))]
-        g["escenas"].append({"voz": " ".join(ws), "concepto": " ".join(ws[:2]), "tomas": [{"desde": r.choice(ws + [""]), "toma": r.choice(list(cat) + ["x.y", ""])} for _ in range(r.randint(0, 6))]})
-    ti = tiempos_de(g, r.uniform(.25, .5)); p = cuerpo.planear(g, ti, cfg, cat)
-    ds = [t["cuadros"] / 24 for t in p["tomas"]]
-    assert max(ds) <= 2.13 and min(ds) >= .5, (s, min(ds), max(ds))
-    n = r.randint(1, 15); juntos = [c for k in range(n) for c in tramos(p, k, n)]
-    assert len(juntos) == len(set(juntos)) == p["cuadros"]
+for sem in range(400):
+    r = random.Random(sem); g = {"escenas": [{"voz": " ".join(["a"] * r.randint(3, 20)), "concepto": "a a"} for _ in range(r.randint(1, 12))]}
+    ti = tiempos_de(g, r.uniform(.25, .5)); np_ = len(cuerpo.palabras_de(ti)); des = [r.choice([r.randint(-3, np_ + 5), "x", None]) if r.random() < .2 else None for _ in range(40)]
+    pos = sorted(r.randint(0, np_) for _ in range(40)); it = iter(range(40)); pl = {"escenas": [{"id": r.choice(["boca", "ojo", "3x", ""]), "lugar": "l", "tomas": [{"desde": des[c] if des[c] is not None else pos[c]} for c in (next(it) for _ in range(r.randint(1, 4)))]} for _ in range(8)]}
+    p, f = cuerpo.revisar_planos(pl, ti, cfg)
+    assert sum(t["cuadros"] for t in p["tomas"]) == p["cuadros"] and min(t["cuadros"] for t in p["tomas"]) >= 14, sem
+    assert all(t["toma"] in p["escenas"][t["escena"]]["tomas"] for t in p["tomas"])
+    ids = list(p["escenas"]); malas = set(r.sample(ids, len(ids) // 3)); q = cuerpo._repartir_tiempo(p, malas); assert not malas & {t["escena"] for t in q["tomas"]}
+    n = r.randint(1, 15); juntos = [c for a in range(n) for c in tramos(p, a, n)]; assert len(juntos) == len(set(juntos)) == p["cuadros"]
     tx = cuerpo.textos(g, ti, cfg); assert all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tx, tx[1:]))
 # Filtro de virales: solo temas del cuerpo, nada de salud; las demás páginas no cambian
 from bot import referencias
 SI = ["Tus Órganos Cuando Caminas 10,000 Pasos al Día", "What would happen if you didn’t sleep?", "¿Por qué te da hipo?", "Why do we get goosebumps?", "¿Por qué se arrugan los dedos en el agua?", "Why your teeth can't heal", "Por qué tienes uñas"]
 NO = ["This shark can't stop swimming", "Los 5 síntomas del cáncer", "What happens when you die?", "Heart disease explained", "World's biggest earthquake", "How ships float"]
-for frase, esc in (("mira tus dedos y tus uñas", "mano"), ("la lengua", "boca"), ("se te eriza la piel de gallina", "erizada"), ("late el corazón", "corazon")):
-    assert cuerpo._por_palabras(frase, cat, "").startswith(esc), (frase, cuerpo._por_palabras(frase, cat, ""))
 assert all(referencias.del_nicho(x, cfg) for x in SI), [x for x in SI if not referencias.del_nicho(x, cfg)]
 assert not any(referencias.del_nicho(x, cfg) for x in NO), [x for x in NO if referencias.del_nicho(x, cfg)]
 
@@ -74,17 +70,32 @@ from bot import virales
 assert list(dict(virales._paginas())) == [config.PRINCIPAL]
 print("Plan, filtro y ranking: OK")
 
-# ---- producir.py de verdad, con todo lo de afuera simulado
+# ---- producir.py de verdad, con todo lo de afuera simulado (Blender sí es real)
 LLAMADAS, MENSAJES, VIDEOS, GH, REELS = [], [], [], [], []
+from bot.claude import LimiteDeSuscripcion
+CORTE = {"en": None}
 class Claude:
-    llamadas = 0
+    llamadas = 0; modelo_escenas = "opus"
     def json(self, system, usuario, **k):
-        if "inspirado_en" in usuario and '"puntos"' in usuario: LLAMADAS.append("tema"); return Elige().json(system, usuario) if SI[1] in usuario else {"candidatos": [{"tema": "otro tema", "gancho": "g", "puntos": {}}]}
-        if '"elegido"' in usuario: LLAMADAS.append("gancho"); return {"candidatos": [{"voz": FRASES[0][0]}], "elegido": 0}
-        if "BIBLIOTECA DE TOMAS 3D" in usuario: LLAMADAS.append("guion"); return json.loads(json.dumps(GUION))
-        if "verificacion" in usuario: LLAMADAS.append("verificar"); return json.loads(json.dumps(GUION))
+        u = usuario if isinstance(usuario, str) else usuario[0]["text"]
+        if "novedades" in u and "Blender" in u: LLAMADAS.append("novedades"); return {"novedades": ["usa el nodo X"]}
+        if "Diseña el video" in u:
+            LLAMADAS.append("planos"); n = len(re.findall(r"\[(\d+)\|", u)); pasos = [0, 5, 9, 14, 18, 22]
+            return {"escenas": [{"id": f"lugar{e}", "lugar": f"lugar {e}", "accion": "x", "color": "rojo", "ejemplo": "estomago", "tomas": [{"desde": d, "plano": "cerca", "pasa": "algo"} for d in pasos[e * 2: e * 2 + 2] if d < n]} for e in range(3)]}
+        if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image"; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}]}
+        if "inspirado_en" in u and '"puntos"' in u: LLAMADAS.append("tema"); return Elige().json(system, u) if SI[1] in u else {"candidatos": [{"tema": "otro tema", "gancho": "g", "puntos": {}}]}
+        if '"elegido"' in u: LLAMADAS.append("gancho"); return {"candidatos": [{"voz": FRASES[0]}], "elegido": 0}
+        if "se modelan en 3D solo para este video" in u: LLAMADAS.append("guion"); return json.loads(json.dumps(GUION))
+        if "verificacion" in u: LLAMADAS.append("verificar"); return json.loads(json.dumps(GUION))
         LLAMADAS.append("otra"); return {}
     def texto(self, *a, **k): LLAMADAS.append("texto"); return ""
+    def agente(self, manual, pedido, carpeta, **k):
+        ident = re.search(r"Haz la escena `(\w+)\.py`", pedido).group(1); arreglo = "YA EXISTE" in pedido; LLAMADAS.append(("arregla " if arreglo else "modela ") + ident)
+        if CORTE["en"] == ident: raise LimiteDeSuscripcion("resets 1:50pm (UTC)")
+        tomas = re.findall(r"^- (t\d+): ", pedido, re.M); radio = 1.5 if arreglo else 1.0
+        codigo = "from lib import *\n\ndef construir():\n    reset(**R); world((.05,.02,.03),.8); v,f=ico(4)\n    o=mesh('b',v*%s,f,mat('m',(.6,.05,.04),bump=((9,.6,'v'),),rim=((1,.4,.3),.6,2))); luces()\n    def mover(t,u,toma): o.location.x=t*.4-.4; o.rotation_euler.z=t\n    return mover,{%s}\n" % (radio, ",".join(f"'{t}':vista(({i}*1.5-1,-5,1),(0,0,0),({i}*1.5,-4,.5))" for i, t in enumerate(tomas)))
+        if ident == "lugar2" and "falla" not in pedido: codigo = codigo.replace("ico(4)", "no_existe(4)")  # primero falla, luego se corrige
+        (Path(carpeta) / f"{ident}.py").write_text(codigo); return f"Lista.\nAPRENDIDO: truco de {ident}"
 def narrar(guion, cfg, carpeta, publico):
     r = tiempos_de(guion); publico.mkdir(parents=True, exist_ok=True); n = int(r["total"] * 48000); t = np.arange(n) / 48000
     x = (np.sin(2 * np.pi * 180 * t) * (.3 + .1 * np.sin(t * 20)) * 32767).astype(np.int16)
@@ -99,7 +110,7 @@ def gh(*a, intentos=4):
     if a[:2] == ("run", "list"): return json.dumps([{"databaseId": 7, "displayTitle": gh.f["nombre"], "status": "completed", "conclusion": gh.estado}] if getattr(gh, "f", None) else [])
     if a[:2] == ("run", "download"):
         if FALLA["siempre"]: raise RuntimeError("GitHub caído")
-        plan = json.loads(gh.f["plan"]); d = Path(a[a.index("-D") + 1])
+        plan = json.loads(gzip.decompress(base64.b64decode(gh.f["plan"]))); assert gh.f["blender"] == "5.3.1"; gh.plan = plan; d = Path(a[a.index("-D") + 1])
         for p in json.loads(gh.f["partes"]):
             (d / f"cuadros-{p}").mkdir(parents=True)
             for esc, k, i in tramos(plan, p, int(gh.f["n"])):
@@ -110,34 +121,48 @@ cuerpo._gh = gh; cuerpo.time.sleep = lambda s: None; cuerpo.dibujar.__defaults__
 producir.Claude = Claude; producir.narrar_guion = narrar
 telegram.aviso_seguro = lambda t: MENSAJES.append(t); telegram.mensaje = lambda t, b=None: MENSAJES.append(t)
 telegram.video = lambda r, t, *a, **k: (VIDEOS.append((shutil.copy(r, tmp / f"v{len(VIDEOS)}.mp4"), t)), True)[1]
-GUION["escenas"] = GUION["escenas"][:2]
 shutil.rmtree(config.ruta_datos(config.PRINCIPAL), ignore_errors=True); referencias._INTENTADO.clear()
 
 print("== Prueba (no publica)")
 producir.ejecutar()
 print("Claude:", LLAMADAS); print("\n".join(m[:160] for m in MENSAJES))
 assert [x for x in LLAMADAS if x in ("tema", "guion", "gancho", "verificar")] == ["tema", "guion", "gancho", "verificar"]
+assert [x for x in LLAMADAS if x in ("planos", "director", "novedades")] == ["novedades", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2, LLAMADAS
+assert set(gh.plan["codigo"]) == {"lugar0", "lugar1", "lugar2"} and "v*1.5" in gh.plan["codigo"]["lugar1"]
+tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco de lugar0" in tec["aprendido"] and "lugar 1" in tec["escenas"] and tec["novedades"]
+(tmp / "plan.json").write_text(json.dumps(gh.plan)); subprocess.run([sys.executable, str(REPO / "blender" / "cuerpo" / "render.py"), str(tmp / "plan.json"), str(tmp / "cu"), "--partes", "70", "--ancho", "180", "--muestras", "2"], check=True, capture_output=True)
+assert list((tmp / "cu").glob("t*.png")), "render.py dibuja las escenas que llegan en el plan"
 assert len(VIDEOS) == 1 and "VIDEO DE PRUEBA" in VIDEOS[0][1] and not REELS
 assert any(a[:2] == ("run", "rerun") for a in GH), "debe repetir las máquinas que fallan"
 info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,duration", "-of", "csv", str(VIDEOS[0][0])], capture_output=True, text=True).stdout
 print(info); assert "1080,1920" in info and "aac" in info and not reanudar.EN_CURSO.exists()
 
+print("== Se acaba el límite de Claude a mitad del modelado: después sigue solo con lo que falta")
+LLAMADAS.clear(); CORTE["en"] = "lugar2"; os.environ["MINUTOS_TAREA"] = "1"; producir.ejecutar(); assert reanudar.EN_CURSO.exists(); hechas = set(json.loads(reanudar.EN_CURSO.read_text())["codigo_3d"]); print("  guardadas:", hechas)
+# y si cabe esperar en la misma tarea, espera y termina sin que nadie la relance
+os.environ["MINUTOS_TAREA"] = "99999"; LLAMADAS.clear()
+def duerme(s): CORTE["en"] = None
+real_sleep, producir.time.sleep = producir.time.sleep, duerme; producir.ejecutar(); producir.time.sleep = real_sleep; print("  al volver:", LLAMADAS)
+assert CORTE["en"] is None and not [x for x in LLAMADAS if x in ("tema", "guion", "planos")] and not [h for h in hechas if f"modela {h}" in LLAMADAS] and len(VIDEOS) == 2 and not reanudar.EN_CURSO.exists()
 print("== GitHub falla: el siguiente intento no vuelve a gastar Claude")
 LLAMADAS.clear(); FALLA["siempre"] = True
 try: producir.ejecutar(); raise SystemExit("debía fallar")
 except RuntimeError as e: print("  falló como se esperaba:", e)
 assert reanudar.EN_CURSO.exists(); antes = list(LLAMADAS); FALLA.update(siempre=False, primera=False)
-producir.ejecutar(); assert not [x for x in LLAMADAS[len(antes):] if x in ("tema", "guion", "gancho", "verificar")], LLAMADAS
-assert len(VIDEOS) == 2 and not reanudar.EN_CURSO.exists()
+producir.ejecutar(); assert not [x for x in LLAMADAS[len(antes):] if x in ("tema", "guion", "gancho", "verificar", "planos", "director") or x.startswith("modela")], LLAMADAS
+assert len(VIDEOS) == 3 and not reanudar.EN_CURSO.exists()
 
 print("== En pausa no gasta; al quitarla trabaja y programa solo")
 producir.MODO_PRUEBA = False
 n = len(LLAMADAS); producir.ejecutar(); assert len(LLAMADAS) == n
 p = REPO / "canales" / "principal.yaml"; p.write_text(p.read_text().replace("pausado: true", "pausado: false"))
-os.environ.update(META_PAGE_ID="999", META_PAGE_TOKEN="tok", MINUTOS_TAREA="175"); assert config.canales() == [config.PRINCIPAL] and config.canal_listo(config.PRINCIPAL)
+os.environ.update(META_PAGE_ID="999", META_PAGE_TOKEN="tok", MINUTOS_TAREA="270"); assert config.canales() == [config.PRINCIPAL] and config.canal_listo(config.PRINCIPAL)
 def reel(ruta, descripcion, titulo="", programar=None, **k): REELS.append((titulo, programar)); meta.ULTIMA["programado"] = bool(programar); return f"fb{len(REELS)}"
 meta.publicar_reel = reel; producir._relanzar_produccion = lambda: True; producir._guardar_avance_en_repo = lambda *a: True; producir._atender_botones = lambda: None
 from bot import publicador; publicador.borrar_pendiente = lambda i: None
+config_real = config.cargar_config
+def corta(c=None): x = config_real(c); x["produccion"]["cola_maxima"] = 2; return x
+producir.cargar_config = corta
 MENSAJES.clear(); producir.ejecutar(esperar=lambda s: None)
 print("Reels:", len(REELS)); print("\n".join(m[:200] for m in MENSAJES[-1:]))
 assert REELS and all(r[1] for r in REELS)
