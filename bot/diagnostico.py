@@ -46,6 +46,22 @@ def revisar_telegram():
         informar("Telegram", False, "no pude escribirte: ¿le enviaste /start a tu bot? ¿el chat id es correcto?")
 
 
+def revisar_gemini():
+    """Prueba cada clave de GEMINI_API_KEY (una por línea) con una consulta gratis; nunca escribe las claves."""
+    from .gemini_claves import claves
+    lista = claves()
+    if not lista:
+        return informar("Gemini", False, "falta el secreto GEMINI_API_KEY")
+    for i, clave in enumerate(lista, 1):
+        try:
+            r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 1},
+                             headers={"x-goog-api-key": clave}, timeout=30)
+            detalle = "funciona" if r.ok else f"no sirve (HTTP {r.status_code}); cámbiala"
+        except Exception as e:  # noqa: BLE001
+            r, detalle = None, f"no pude probarla ({type(e).__name__})"
+        informar(f"Gemini, clave {i} de {len(lista)}", bool(r is not None and r.ok), detalle)
+
+
 def revisar_meta():
     from . import config
     try:
@@ -53,7 +69,7 @@ def revisar_meta():
             pagina, token = config.credenciales_pagina(canal)
             nombre = f"Facebook ({canal})"
             if not pagina or not token:
-                informar(nombre, False, "faltan credenciales de esta página en FB_PAGINAS (o secretos anteriores)")
+                informar(nombre, True, "todavía sin conectar; las pruebas funcionan igual")
                 continue
             _revisar_pagina(pagina, token, nombre)
     except RuntimeError as e:
@@ -86,6 +102,7 @@ def main():
         print("No hay ANTHROPIC_API_KEY: inicio la creación del token de suscripción por Telegram.")
         sys.exit(0 if generar() else 1)
     revisar_claude()
+    revisar_gemini()
     revisar_telegram()
     revisar_meta()
     resumen = "\n".join(f"{'OK' if ok else 'FALLA'} · {n}: {d}" for n, ok, d in RESULTADOS)

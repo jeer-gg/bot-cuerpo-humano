@@ -139,12 +139,15 @@ jobs:
       - name: Procesar botones
         if: steps.listo.outputs.si == '1'
         env:
+          HAY_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' && '1' || '' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Sin la clave de Claude se está creando por Telegram: no leer ese chat a la vez
+          if [ -z "$HAY_CLAUDE" ]; then echo "Falta ANTHROPIC_API_KEY; nada que revisar"; exit 0; fi
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "Faltan los secretos de Telegram; nada que revisar"; exit 0; fi
           pip install -q requests pyyaml yt-dlp
           python -m bot.aprobaciones
@@ -171,6 +174,7 @@ jobs:
       - name: Probar claves
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}

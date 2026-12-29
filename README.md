@@ -6,7 +6,9 @@ series, voz de Gemini, control de calidad, puntaje viral, horarios y publicació
 
 ## Secretos (Settings → Secrets and variables → Actions)
 
-- `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_CHAT_ID`: los mismos del bot explicativo.
+- `ANTHROPIC_API_KEY`: el token de tu plan de Claude (`sk-ant-oat…`). Si falta, la tarea `diagnostico` lo crea por Telegram.
+- `GEMINI_API_KEY`: una o varias claves, una por línea; el bot las va rotando.
+- `TELEGRAM_CHAT_ID`: el mismo del bot explicativo.
 - `TELEGRAM_BOT_TOKEN`: de un bot de Telegram **nuevo** (@BotFather). Si dos bots comparten token, se roban los botones.
 - `META_PAGE_ID` y `META_PAGE_TOKEN`: de la página de Facebook, cuando exista. Para las pruebas no hacen falta.
 - `FREESOUND_API_KEY`: opcional.
