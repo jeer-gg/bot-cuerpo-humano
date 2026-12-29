@@ -145,6 +145,7 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "Faltan los secretos de Telegram; nada que revisar"; exit 0; fi
           pip install -q requests pyyaml yt-dlp
           python -m bot.aprobaciones
       - name: Guardar memoria
