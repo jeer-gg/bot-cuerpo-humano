@@ -36,6 +36,44 @@ def _leer(ruta: Path, respaldo):
     return respaldo if im is None else im.astype(np.float32) / 255
 
 
+def _color(hexa: str):
+    """Color del texto (BGR 0..1); blanco si no se leería bien."""
+    try:
+        r, v, a = (int(hexa.strip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    except (ValueError, AttributeError):
+        return np.ones(3, np.float32)
+    return np.array([a, v, r] if .3 * r + .59 * v + .11 * a > .6 else [1, 1, 1], np.float32)
+
+
+def _mover(x, escala=1., dx=0., estela=0., eje="zoom"):
+    """Acerca o desplaza la imagen con su estela de movimiento."""
+    acc, pasos = 0., 28 if estela else 1
+    for k in range(pasos):
+        q = k / pasos * estela
+        s, d = (escala + q, dx) if eje == "zoom" else (escala, dx + q * W)
+        M = np.float32([[s, 0, W / 2 * (1 - s) + d], [0, s, H / 2 * (1 - s)]])
+        acc = acc + cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return acc / pasos
+
+
+def _transicion(x, entra: str, i: int, sale: str, quedan: int):
+    """entra = cómo empieza esta toma (i = cuadro); sale = cómo empieza la siguiente (quedan = cuadros que faltan)."""
+    if i < 5:
+        q = (1 - i / 5) ** 2
+        if entra == "golpe":
+            x = _mover(x, 1 + .13 * q, 14 * q * (-1) ** i)
+        elif entra == "barrido":
+            x = _mover(x, 1.02, .22 * W * q, .30 * q, "lado")
+        elif entra == "destello":
+            x = 1 - (1 - x) * (1 - .85 * q)
+        elif entra == "atravesar":
+            x = _mover(x, 1 + .25 * q, 0, .35 * q)
+    if quedan < 4 and sale in ("barrido", "atravesar"):
+        q = (1 - quedan / 4) ** 2
+        x = _mover(x, 1.02, -.22 * W * q, -.30 * q, "lado") if sale == "barrido" else _mover(x, 1 + .5 * q, 0, .35 * q)
+    return x
+
+
 def _imagen(plan: dict, cuadros: Path, destino: Path) -> None:
     fps = plan["fps"]
     faltan = [f"t{k:03d}_{i:03d}" for k, t in enumerate(plan["tomas"]) for i in range(t["cuadros"])
@@ -52,12 +90,15 @@ def _imagen(plan: dict, cuadros: Path, destino: Path) -> None:
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                            "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "19", "-preset", "veryfast",
                            "-pix_fmt", "yuv420p", str(destino)], stdin=subprocess.PIPE)
+    tinta = _color(plan.get("color_texto", ""))
     n, actual, capa, ultimo = 0, None, None, np.zeros((960, 540, 3), np.float32)
     flujo = cv2.DISOpticalFlow_create(1)
     for k, t in enumerate(plan["tomas"]):
         im = []
         for i in range(t["cuadros"]):
             ultimo = _leer(cuadros / f"t{k:03d}_{i:03d}.png", ultimo); im.append(ultimo)
+        entra = t.get("entrada", "corte") if k else "corte"
+        sale = plan["tomas"][k + 1].get("entrada", "corte") if k + 1 < len(plan["tomas"]) else "corte"
         gris = [(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) * 255).astype(np.uint8) for x in im]
         h, w = gris[0].shape
         Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -71,6 +112,7 @@ def _imagen(plan: dict, cuadros: Path, destino: Path) -> None:
                     q = (.7 * np.exp(-(e / .045) ** 2))[..., None]; acc += v * q; peso += q
             x = cv2.resize(acc / peso, (W, H), interpolation=cv2.INTER_LANCZOS4)
             x = np.clip(x + .55 * (x - cv2.GaussianBlur(x, (0, 0), 1.6)), 0, 1)
+            x = _transicion(x, entra, i, sale, len(im) - 1 - i).astype(np.float32)
             b = np.clip(cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA) - .62, 0, 1) * 1.5
             b = cv2.resize(cv2.GaussianBlur(b, (0, 0), 5) * .5 + cv2.GaussianBlur(b, (0, 0), 20) * .5, (W, H))
             x = (1 - (1 - x) * (1 - np.clip(b * .55, 0, 1))) * borde
@@ -79,7 +121,7 @@ def _imagen(plan: dict, cuadros: Path, destino: Path) -> None:
                 if tx is not actual:
                     actual, capa = tx, _texto(tx["texto"])
                 a = 1 - (1 - min(1, (n - tx["f0"] + 1) / 4)) ** 3
-                x = x * (1 - capa[1] * a); x = x * (1 - capa[0] * a) + capa[0] * a
+                x = x * (1 - capa[1] * a); x = x * (1 - capa[0] * a) + capa[0] * tinta * a
             ff.stdin.write((np.clip(x + grano[n % 6], 0, 1) * 255 + .5).astype(np.uint8).tobytes()); n += 1
     ff.stdin.close()
     if ff.wait() or n != plan["cuadros"]:
@@ -92,10 +134,46 @@ def _banda(x, a, b):
     return np.fft.irfft(F * (1 / (1 + (a / np.maximum(f, 1)) ** 4)) * (1 / (1 + (f / b) ** 4)), len(x))
 
 
+def _efecto(nombre: str, l: float, g) -> np.ndarray | None:
+    """Sonidos hechos con fórmulas (originales, sin derechos). l = lo que dura la toma."""
+    N = lambda s: np.arange(int(s * SR)) / SR
+    def suma(piezas, dur):
+        y = np.zeros(int(dur * SR))
+        for en, x in piezas:
+            i = int(en * SR); x = x[:max(0, len(y) - i)]; y[i:i + len(x)] += x
+        return y
+    golpe = lambda f, s: np.sin(2 * np.pi * (f * N(s) + 44 * (1 - np.exp(-N(s) * 30)) / 30)) * np.exp(-N(s) * 13) * np.minimum(1, N(s) * 300)
+    sube_baja = lambda x: np.sin(np.pi * np.clip(x / x[-1], 0, 1)) ** .7
+    if nombre == "latido":
+        return suma([p for k in range(int(l / .77) + 1) for p in ((k * .77, golpe(52, .4)), (k * .77 + .24, golpe(68, .3) * .65))], l)
+    if nombre == "golpe":
+        x = N(.9); return golpe(40, .9) * 1.2 + _banda(g.standard_normal(len(x)), 60, 900) * np.exp(-x * 14)
+    if nombre == "burbujas":
+        return suma([(a, np.sin(2 * np.pi * (f * N(.09) + f * 5 * N(.09) ** 2)) * np.exp(-N(.09) * 38) * .5)
+                     for a, f in zip(np.sort(g.uniform(0, max(.1, l - .1), int(9 * l) + 3)), g.uniform(350, 1100, int(9 * l) + 3))], l)
+    if nombre == "chispa":
+        x = N(.4); y = _banda(g.standard_normal(len(x)), 1800, 9000) * (g.random(len(x)) > .55)
+        return (y * .5 + .35 * np.sign(np.sin(2 * np.pi * 95 * x)) * np.sin(2 * np.pi * 2300 * x)) * np.exp(-x * 11)
+    if nombre == "crujido":
+        return suma([(a, _banda(g.standard_normal(int(.03 * SR)), 700, 5200) * np.exp(-N(.03) * 160) * v)
+                     for a, v in zip(np.sort(g.uniform(0, .5, 22)), g.uniform(.4, 1.5, 22))], .6)
+    if nombre == "tictac":
+        return suma([(k * .25, np.sin(2 * np.pi * (1500 if k % 2 else 2000) * N(.04)) * np.exp(-N(.04) * 130)) for k in range(int(l / .25) + 1)], l)
+    if nombre == "brillo":
+        x = N(1.3); return sum(np.sin(2 * np.pi * f * x) * np.exp(-np.maximum(0, x - r) * 5) * (x >= r) * .3 for f, r in ((1318, 0), (1760, .07), (2637, .14), (3520, .21)))
+    x = N(max(.4, l))
+    if nombre in ("viento", "liquido"):
+        a, b = (300, 2400) if nombre == "viento" else (90, 700)
+        return _banda(g.standard_normal(len(x)), a, b) * sube_baja(x) * (1 if nombre == "viento" else 1.8 * (.6 + .4 * np.sin(2 * np.pi * 5 * x)))
+    if nombre == "subida":
+        q = x / x[-1]; return (.5 * np.sin(2 * np.pi * (140 * x + 330 * x * x / x[-1])) + _banda(g.standard_normal(len(x)), 600, 6000) * .5) * q ** 2.5
+    return None
+
+
 def _sonido(plan: dict, destino: Path) -> None:
-    """Ambiente grave, un soplido en los cambios de órgano y latidos en las tomas del corazón y la sangre."""
-    dur = plan["cuadros"] / plan["fps"]; n = int(dur * SR); t = np.arange(n) / SR; g = np.random.default_rng(1)
-    s = np.zeros((n, 2))
+    """Ambiente grave, el sonido que el director pidió en cada toma y un acento según la transición."""
+    fps = plan["fps"]; dur = plan["cuadros"] / fps; n = int(dur * SR); t = np.arange(n) / SR; g = np.random.default_rng(1)
+    amb, s = np.zeros((n, 2)), np.zeros((n, 2))
 
     def poner(x, en, v, pan=0.):
         i = int(en * SR)
@@ -103,28 +181,31 @@ def _sonido(plan: dict, destino: Path) -> None:
         x = x[:max(0, n - i)]
         s[i:i + len(x), 0] += x * v * (1 - pan) ** .5; s[i:i + len(x), 1] += x * v * (1 + pan) ** .5
 
-    def golpe(f, l):
-        x = np.arange(int(l * SR)) / SR
-        return np.sin(2 * np.pi * (f * x + 44 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 13) * np.minimum(1, x * 300)
-
     for f, a in ((55, .10), (82.5, .05), (110.3, .04), (164.8, .02)):
         for c, d in ((0, .997), (1, 1.003)):
-            s[:, c] += a * (.75 + .25 * np.sin(t * .4 + f)) * np.sin(2 * np.pi * f * d * t + .6 * np.sin(t * .7 + f))
-    antes = None
+            amb[:, c] += a * (.75 + .25 * np.sin(t * .4 + f)) * np.sin(2 * np.pi * f * d * t + .6 * np.sin(t * .7 + f))
+    nivel = np.ones(n)
     for k, tm in enumerate(plan["tomas"]):
-        ini, l = tm["inicio"] / plan["fps"], tm["cuadros"] / plan["fps"]
-        if k:
+        ini, l, pan = tm["inicio"] / fps, tm["cuadros"] / fps, (-1) ** k * .3
+        e = tm.get("entrada", "corte")
+        if k:  # soplido en los cortes: suave casi siempre, fuerte en barridos y al atravesar
             x = np.arange(int(.5 * SR)) / SR
-            e = np.where(x < .34, (x / .34) ** 3, np.exp(-(x - .34) * 16))
-            poner(_banda(g.standard_normal(len(x)), 500, 5200) * e, ini - .34, .5 if tm["escena"] != antes else .22, (-1) ** k * .35)
-            if tm["escena"] != antes:
-                poner(golpe(42, .6), ini, .4)
-        if tm["escena"] in ("corazon", "sangre"):
-            q = (-(tm.get("desfase", 0)) - .0) % (1 / 1.3)  # cae con el latido que se ve
-            while q < l - .1:
-                poner(golpe(52, .4), ini + q + .06, .7); poner(golpe(68, .3), ini + q + .30, .45); q += 1 / 1.3
-        antes = tm["escena"]
-    s *= np.minimum(1, np.minimum(t / .05, (dur - t) / .4))[:, None]
+            env = np.where(x < .34, (x / .34) ** 3, np.exp(-(x - .34) * 16))
+            poner(_banda(g.standard_normal(len(x)), 500, 5200) * env, ini - .34, {"barrido": .6, "atravesar": .7}.get(e, .16), pan)
+            if e in ("golpe", "atravesar"):
+                poner(_efecto("golpe", 1, g), ini, .5)
+            if e == "destello":
+                poner(_efecto("brillo", 1, g), ini, .3)
+        nombre = tm.get("sonido") or ""
+        if nombre == "silencio":
+            nivel[int(ini * SR):int((ini + l) * SR)] = .06
+        elif nombre:
+            x = _efecto(nombre, l, g)
+            if x is not None:
+                m = min(len(x), int(.04 * SR)); x[-m:] *= np.linspace(1, 0, m)
+                poner(x / max(1e-6, np.abs(x).max()), ini, .55, pan * .5)
+    nivel = np.convolve(np.pad(nivel, 1200, mode="edge"), np.ones(2401) / 2401, "valid")
+    s = (s + amb * nivel[:, None]) * np.minimum(1, np.minimum(t / .05, (dur - t) / .4))[:, None]
     s = np.tanh(s * .9); s *= .5 / max(1e-6, np.abs(s).max())
     with wave.open(str(destino), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((s * 32767).astype(np.int16).tobytes())

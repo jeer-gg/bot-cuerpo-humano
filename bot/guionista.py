@@ -416,12 +416,13 @@ def verificar_guion(claude: Claude, guion: dict) -> dict:
         "\"cierta|exagerada|falsa|sin confirmar\", \"fuente\": \"...\"}], \"confianza\": \"alta|media|baja\"}.\n\n"
         + json.dumps(guion, ensure_ascii=False, indent=1)
     )
-    revisado = claude.json(system, usuario, max_tokens=10000, web=True)
+    # la visión del director es solo contexto creativo: no se verifica ni se reescribe
+    revisado = claude.json(system, usuario, max_tokens=16000, web=True)
     if not revisado.get("escenas") or len(revisado["escenas"]) != len(guion["escenas"]):
         return guion
     # Conserva lo que el verificador no debía tocar.
     for clave in ("titulo", "descripcion", "portada", "pregunta_comentarios", "hashtags", "serie", "gancho_b",
-                  "direccion_arte", "historia_ancla", "datos_clave", "personajes", "objeto_recurrente"):
+                  "vision", "direccion_arte", "historia_ancla", "datos_clave", "personajes", "objeto_recurrente"):
         if not revisado.get(clave) and guion.get(clave):
             revisado[clave] = guion[clave]
     for nueva, vieja in zip(revisado["escenas"], guion["escenas"]):

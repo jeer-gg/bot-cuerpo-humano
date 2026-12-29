@@ -6,13 +6,14 @@ se modela desde cero en Blender. Nada se recicla de un video a otro.
 ## Cómo hace un video
 
 1. Elige un tema viral, escribe el guion, verifica los datos y graba la voz (igual que el explicativo).
-2. **Guion de planos:** Claude decide unas 9 escenas nuevas y qué pasa en cada toma, segundo a segundo.
-3. **Artistas:** por cada escena, una sesión de Claude escribe el Blender, mira el resultado y lo corrige.
+2. **Dirección:** en cada video Claude investiga el tema e inventa la idea visual, el estilo, el ritmo, la duración (45 a 90 s) y cuántas
+   escenas lleva (14 a 34 por minuto). El guion explica el proceso paso a paso y cada toma muestra lo que se oye, con su transición y sonido.
+3. **Artistas:** Claude escribe el Blender de cada escena, mira el resultado y lo corrige (3 escenas por sesión).
 4. **Director:** una mirada al video entero; lo flojo se rehace.
 5. **Render** en 12 máquinas de GitHub (sin gastar Claude), montaje y Telegram.
 
 Se actualiza solo: usa el Opus más nuevo de tu plan, el Blender más nuevo que funcione, apunta lo que aprende en
-`data/tecnicas.json` y cada dos semanas busca técnicas nuevas.
+`data/tecnicas.json` y cada semana investiga técnicas nuevas y qué engancha. También critica su propio video para superarlo en el siguiente.
 
 ## Secretos (Settings → Secrets and variables → Actions)
 
@@ -28,6 +29,6 @@ Se actualiza solo: usa el Opus más nuevo de tu plan, el Blender más nuevo que 
 - **Video de prueba** (a Telegram, no se publica): Actions → *Bot del cuerpo humano* → Run workflow → `prueba`.
 - **Que trabaje solo:** en `canales/principal.yaml`, `pausado: false`.
 - **Temas, canales virales, voz, horarios y calidad:** `canales/principal.yaml`.
-- **Calidad y gasto de Claude:** `escenas_nuevas`, `escenas_a_corregir` y `turnos_artista`, en ese mismo archivo.
+- **Calidad y gasto de Claude:** `escenas_a_corregir` y `turnos_por_escena`, en ese mismo archivo.
 - **Lo que saben los artistas:** `blender/cuerpo/MANUAL.md`; `ejemplos/` son referencias de técnica, no salen en los videos.
 - **Prueba sin gastar nada:** `python pruebas/test_cuerpo.py`.

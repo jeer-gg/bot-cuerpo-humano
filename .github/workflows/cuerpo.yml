@@ -41,10 +41,12 @@ jobs:
       - name: Dibujar mi parte
         env:
           PLAN: ${{ inputs.plan }}
+          GH_TOKEN: ${{ github.token }}
           CALIDAD: ${{ inputs.calidad }}
           N: ${{ inputs.n }}
           PARTE: ${{ matrix.parte }}
         run: |
+          case "$PLAN" in blob:*) PLAN=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs/${PLAN#blob:}" -H "Accept: application/vnd.github.raw") ;; esac
           printf '%s' "$PLAN" | base64 -d | gunzip > plan.json
           case "$CALIDAD" in
             rapida) op="--ancho 432 --muestras 4" ;;

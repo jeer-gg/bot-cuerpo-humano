@@ -1,15 +1,16 @@
 """Motor «cuerpo»: cada video se modela desde cero en Blender. Nada se recicla de otro video.
 
 Todo lo demás (temas virales, lecciones, series, gancho, verificación, voz, control, puntaje, horarios y publicación)
-es el bot explicativo (producir.py). Aquí se hacen las imágenes, como en un estudio:
+es el bot explicativo (producir.py). Aquí manda Claude en lo creativo, como en un estudio:
+  0. Dirección: para cada video investiga e inventa la idea visual, el estilo, el ritmo, la duración y cuántas escenas lleva.
   1. Guion de planos: con la voz ya grabada, Claude decide qué escenas nuevas hacen falta y qué pasa en cada toma.
-  2. Artistas: por cada escena, una sesión de Claude Code escribe el Blender, lo MIRA (blender/cuerpo/ver.py) y lo corrige.
+  2. Artistas: por cada 3 escenas, una sesión de Claude Code escribe el Blender, lo MIRA (blender/cuerpo/ver.py) y lo corrige.
   3. Revisión: una mirada al video entero en una lámina; lo flojo vuelve al artista.
   4. Render repartido en varias máquinas de GitHub (.github/workflows/cuerpo.yml), sin gastar tokens, y montaje.
 Si se acaba el límite de Claude, lo ya hecho queda guardado y se sigue desde ahí.
 
 El estudio se actualiza solo: usa siempre el Claude más capaz y el Blender más nuevo que funcione, apunta lo que
-aprende en cada video (data/tecnicas.json) y cada dos semanas busca técnicas nuevas.
+aprende en cada video (data/tecnicas.json) y cada semana busca técnicas nuevas y qué está funcionando.
 """
 from __future__ import annotations
 
@@ -43,23 +44,25 @@ def _norm(s) -> str:
 # ---------------------------------------------------------------- memoria del estudio
 def _tecnicas() -> dict:
     try:
-        return json.loads((config.DATOS / "tecnicas.json").read_text(encoding="utf-8"))
+        d = json.loads((config.DATOS / "tecnicas.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {"aprendido": [], "novedades": [], "escenas": []}
+        d = {}
+    return {**{k: [] for k in ("aprendido", "novedades", "escenas", "virales", "visiones", "critica")}, **d}
 
 
 def _guardar_tecnicas(d: dict) -> None:
-    d["aprendido"], d["escenas"], d["novedades"] = d["aprendido"][-30:], d["escenas"][-80:], d["novedades"][-12:]
+    d["aprendido"], d["escenas"], d["novedades"] = d["aprendido"][-30:], d["escenas"][-240:], d["novedades"][-12:]
+    d["virales"], d["visiones"], d["critica"] = d["virales"][-12:], d["visiones"][-25:], d["critica"][-14:]
     config.DATOS.mkdir(parents=True, exist_ok=True)
     (config.DATOS / "tecnicas.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def actualizarse(claude, cfg: dict) -> None:
-    """Cada dos semanas, una búsqueda de técnicas nuevas de Blender y de los estilos 3D que están funcionando."""
+    """Cada semana, una búsqueda de técnicas nuevas de Blender y de los estilos 3D que están funcionando."""
     d = _tecnicas()
     try:
         if datetime.now(timezone.utc) - datetime.fromisoformat(d["fecha_novedades"]) < timedelta(
-                days=float(cfg["produccion"].get("novedades_cada_dias", 14))):
+                days=float(cfg["produccion"].get("novedades_cada_dias", 7))):
             return
     except (KeyError, ValueError):
         pass
@@ -68,11 +71,13 @@ def actualizarse(claude, cfg: dict) -> None:
                         "Busca en internet qué hay de nuevo: (1) funciones de las últimas versiones de Blender útiles por código para "
                         "materiales orgánicos, ruido, dispersión, desenfoque y render rápido en CPU; (2) qué estilo de imagen, cámara y "
                         "ritmo usan hoy los videos cortos 3D del cuerpo humano con millones de vistas. "
-                        'Devuelve {"novedades": ["6 a 10 consejos concretos y aplicables, una línea cada uno, con el nombre exacto del nodo o parámetro"]}',
+                        'Devuelve {"novedades": ["6 a 10 consejos concretos y aplicables, una línea cada uno, con el nombre exacto del nodo o parámetro"], '
+                        '"virales": ["5 a 8 hallazgos sobre qué engancha hoy en esos videos: arranque, estructura, cámara, humor, final; con el dato si lo hay"]}',
                         max_tokens=2500, web=True)
         nuevas = [str(x)[:300] for x in r.get("novedades") or []][:10]
         if nuevas:
             d["novedades"] = nuevas
+        d["virales"] = [str(x)[:300] for x in r.get("virales") or []][:8] or d["virales"]
         d["fecha_novedades"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         _guardar_tecnicas(d)
     except Exception as e:  # noqa: BLE001
@@ -82,31 +87,91 @@ def actualizarse(claude, cfg: dict) -> None:
 
 
 # ---------------------------------------------------------------- guion
+DURACION, POR_MINUTO = (45, 90), (14, 34)  # solo topes de seguridad: dentro decide Claude
+SONIDOS = ("latido", "burbujas", "chispa", "golpe", "crujido", "viento", "liquido", "tictac", "brillo", "subida", "silencio")
+ENTRADAS = ("corte", "golpe", "barrido", "destello", "atravesar")
+
+
+def _entre(x, a, b, si_no):
+    try:
+        return max(a, min(b, float(x)))
+    except (TypeError, ValueError):
+        return si_no
+
+
+def dirigir(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
+    """La visión del video. Claude investiga y decide todo lo creativo; aquí solo se cuidan los topes que aguanta la máquina."""
+    from . import aprendizaje
+    actualizarse(claude, cfg)
+    d = _tecnicas()
+    lista = lambda t, xs: f"\n{t}\n" + "\n".join("- " + str(x) for x in xs) + "\n" if xs else ""
+    usuario = f"""DIRECCIÓN CREATIVA. Tema: {tema['tema']}
+Ángulo: {tema.get('angulo', '')}
+Gancho propuesto: {tema.get('gancho', '')}
+
+{(config.RAIZ / 'bot' / 'prompts' / 'viral_cuerpo.md').read_text(encoding='utf-8')}{lista('Lo que está funcionando estas semanas:', d['virales'])}{aprendizaje.texto_lecciones()}{lista('Tu propia crítica de los videos anteriores (supéralos):', d['critica'])}{lista('Ideas visuales que YA usaste (haz otra cosa):', d['visiones'])}
+Investiga primero en internet: cómo funciona esto DE VERDAD, paso a paso, y qué detalle asombroso casi nadie cuenta. Luego toma el
+mando. Nadie te fija estilo, formato, ritmo ni número de escenas: inventa el video que tú no podrías dejar de ver.
+- UNA idea visual que sostenga todo el video, propia de este tema: seguir a un personaje diminuto (una gota, una señal, una célula),
+  una persecución, una avería, una fábrica, un tiempo congelado, un viaje hacia adentro, una carrera contra el reloj… u otra mejor.
+- Explica UNA cosa a fondo. "pasos" es el mecanismo completo, de la causa al efecto, sin saltos: quien lo vea debe poder contárselo
+  a otro. Cada paso provoca el siguiente y se puede MOSTRAR.
+- Entretenimiento de verdad: tensión, un obstáculo, una sorpresa a mitad, alguna comparación inesperada o un toque de humor, y un
+  final que recompense haber llegado.
+- Todo se modela en Blender con código: tejidos, células, órganos, fluidos, objetos y partes del cuerpo salen muy bien; caras y personas
+  actuando, no. Sin consejos de salud, enfermedades, heridas ni sangre derramada.
+
+Devuelve JSON:
+{{"idea": "la idea visual en 2 frases", "protagonista": "a qué o a quién seguimos y qué quiere o qué le pasa", "tono": "...",
+ "look": "estilo de imagen de TODO el video: materiales, paleta, luz, lentes, atmósfera; que no se parezca a los anteriores",
+ "pasos": ["8 a 16 pasos del mecanismo, en orden, concretos y con cifras ciertas"],
+ "sorpresa": "el giro y en qué momento llega", "final": "qué revelación o imagen cierra",
+ "ritmo": "dónde acelera, dónde respira", "duracion": segundos entre {DURACION[0]} y {DURACION[1]}: los que pida la explicación,
+ "escenas_3d": número de lugares distintos (muchos: entre {POR_MINUTO[0]} y {POR_MINUTO[1]} por minuto), "color_texto": "#RRGGBB claro",
+ "datos_clave": [{{"dato": "...", "fuente": "url"}}]}}"""
+    v = claude.json("Eres el director creativo de un estudio de videos 3D cortos que ve medio planeta: mitad divulgador, mitad cineasta. Arriesgas, "
+                    "explicas con una claridad pasmosa y te aburre todo lo que parece una clase o una plantilla.", usuario,
+                    modelo=claude.modelo_escenas, max_tokens=6000, web=True)
+    v["duracion"] = _entre(v.get("duracion"), *DURACION, 65)
+    v["escenas_3d"] = round(_entre(v.get("escenas_3d"), *(x * v["duracion"] / 60 for x in POR_MINUTO), 25 * v["duracion"] / 60))
+    print(f"Visión: {v.get('idea', '')} | {v['duracion']:.0f} s, {v['escenas_3d']} escenas")
+    return v
+
+
+def _vision(guion: dict) -> str:
+    v = guion.get("vision") or {}
+    return "\n".join(f"{n}: {v[k]}" for k, n in (("idea", "IDEA"), ("protagonista", "PROTAGONISTA"), ("tono", "TONO"), ("look", "LOOK"),
+                                                  ("sorpresa", "SORPRESA"), ("final", "FINAL"), ("ritmo", "RITMO")) if v.get(k))
+
+
 def escribir_guion(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     from . import aprendizaje, habilidades
     from .equipo import profesional
     from .guionista import _bloque_serie, guia_del_nicho
     from .ritmo_voz import real
-    p, canal = cfg["produccion"], cfg["canal"]
-    ritmo = real(float(p.get("palabras_por_segundo", 2.5)))
-    minimo, maximo = int(p["duracion_min"] * ritmo), int(p["duracion_max"] * ritmo)
+    vision = dirigir(claude, cfg, tema, estilo)
+    ritmo = real(float(cfg["produccion"].get("palabras_por_segundo", 2.5)))
+    palabras = int(vision["duracion"] * ritmo)
     system = (profesional("guionista") + "Eres guionista de videos cortos para Facebook Reels en "
-              f"{canal['idioma']}. Cuentas el cuerpo humano, por dentro y por fuera, como un viaje: frases cortas, ritmo natural "
-              "y asombro. Cada dato es cierto y tiene fuente confiable: investiga antes de escribir.")
+              f"{cfg['canal']['idioma']}. Explicas lo complicado tan claro y tan entretenido que nadie se va. "
+              "Cada dato es cierto y tiene fuente confiable: investiga antes de escribir.")
     usuario = f"""Tema: {tema['tema']}
-Ángulo: {tema.get('angulo', '')}
-Gancho propuesto: {tema.get('gancho', '')}
-Tipo de gancho: {estilo.get('tipo_gancho', '')}
-Formato ganador: {estilo.get('estructura', '')}
-{_bloque_serie(tema, estilo, cfg)}{aprendizaje.texto_lecciones()}{habilidades.bloque(cfg, "guion")}{guia_del_nicho(cfg)}
-Las imágenes se modelan en 3D solo para este video, así que piensa en grande: lugares y momentos del cuerpo que nadie ha visto.
 
-Reglas:
-- Entre {minimo} y {maximo} palabras en total, en 8 a 12 escenas. Cada escena, una idea de 4 a 7 segundos que se pueda VER.
-- La primera frase ES el gancho (6 a 12 palabras), sin saludo; promete algo que solo se cobra al final.
-- Una sola historia con orden: cada escena lleva a la siguiente y pasa en un lugar o a una escala distinta. Una vuelta de tuerca a mitad.
-- La respuesta prometida se entrega antes del final, y la última frase se encadena con la primera
-  (salvo que arriba se pida una SERIE con otro final).
+LA VISIÓN DEL DIRECTOR
+{_vision({"vision": vision})}
+PASOS QUE HAY QUE EXPLICAR:
+{chr(10).join(f'{i}. {x}' for i, x in enumerate(vision.get('pasos') or [], 1))}
+DATOS: {json.dumps(vision.get('datos_clave') or [], ensure_ascii=False)}
+{_bloque_serie(tema, estilo, cfg)}{aprendizaje.texto_lecciones()}{habilidades.bloque(cfg, "guion")}{guia_del_nicho(cfg)}
+Las imágenes se modelan en 3D solo para este video: cualquier lugar o escala es posible.
+
+Escribe la voz (unas {palabras} palabras; máximo {int(palabras * 1.1)}):
+- Explica DETALLADAMENTE, escena a escena: cada escena es UN paso y deja claro qué ocurre, cómo y por qué lleva al siguiente. Ningún salto
+  que obligue a adivinar. Di las cosas concretas («se abren miles de compuertas»), no generalidades («el cuerpo reacciona»).
+- Tantas escenas como pasos o momentos haya (de 3 a 8 segundos cada una).
+- La primera frase ES el gancho (6 a 12 palabras), en plena acción, sin saludo. Al cerrar una duda, abre otra.
+- Suena a alguien contándoselo a un amigo: frases cortas, comparaciones de todos los días, sin relleno ni frases de documental viejo.
+- La respuesta completa se entrega antes del final, y el cierre recompensa (salvo que arriba se pida una SERIE con otro final).
 - Explica cómo funciona, NUNCA qué es bueno o malo para la salud: sin consejos, enfermedades ni riesgos.
 - Nombres técnicos solo si los explicas en la misma frase. Números escritos como se pronuncian.
 - "concepto": 1 a 4 palabras dichas TAL CUAL en la voz de esa escena (texto grande en pantalla).
@@ -117,7 +182,9 @@ Devuelve JSON:
  "datos_clave": [{{"dato": "...", "fuente": "url"}}],
  "escenas": [{{"voz": "...", "concepto": "...", "palabra_clave": "palabra de la voz", "visual": "qué se ve y qué pasa",
    "tono_voz": "in English, how it is acted"}}]}}"""
-    return claude.json(system, usuario, max_tokens=7000, web=True)
+    guion = claude.json(system, usuario, max_tokens=12000, web=True)
+    guion["vision"] = vision
+    return guion
 
 
 # ---------------------------------------------------------------- guion de planos
@@ -125,43 +192,54 @@ def palabras_de(tiempos: dict) -> list[dict]:
     return [{"w": p["w"], "t": e["inicio"] + float(p["t"])} for e in tiempos["escenas"] for p in e.get("palabras") or []]
 
 
+def _cuantas(total: float, guion: dict) -> int:
+    """Lugares distintos que lleva el video: los que pidió el director, ajustados a lo que duró la voz."""
+    v = guion.get("vision") or {}
+    por_minuto = _entre(float(v.get("escenas_3d") or 25) / float(v.get("duracion") or 60) * 60, *POR_MINUTO, 25)
+    return max(2, round(total / 60 * por_minuto))
+
+
 def _pedido_planos(guion: dict, tiempos: dict, cfg: dict) -> tuple[str, str]:
-    p, d = cfg["produccion"], _tecnicas()
+    d = _tecnicas()
     ps, total = palabras_de(tiempos), float(tiempos["total"])
     voz = " ".join(f"[{i}|{x['t']:.1f}s]{x['w']}" for i, x in enumerate(ps))
-    escenas = int(p.get("escenas_nuevas", 9))
-    tomas = max(escenas, round(total / float(p.get("toma_objetivo", 1.7))))
-    system = ("Eres director de fotografía de documentales de ciencia en 3D y de Reels con millones de vistas. Planeas qué se ve en cada "
-              "segundo. Odias repetir un plano. Todo se modela en Blender con fórmulas: tejidos, células, órganos, fluidos y partes del "
+    system = ("Eres el director de un estudio de videos 3D cortos con millones de vistas. Decides qué se ve en cada segundo. Odias repetir un "
+              "plano y odias las plantillas. Todo se modela en Blender con código: tejidos, células, órganos, fluidos, objetos y partes del "
               "cuerpo salen muy bien; caras humanas y personas haciendo cosas, no.")
-    usuario = f"""GUION ({total:.0f} segundos). Cada palabra lleva [número|segundo en que se dice]:
+    usuario = f"""TU VISIÓN
+{_vision(guion) or 'Un viaje asombroso por dentro del cuerpo.'}
+
+GUION ({total:.0f} segundos). Cada palabra lleva [número|segundo en que se dice]:
 {voz}
 
 Idea de cada escena del guionista: {json.dumps([e.get('visual', '') for e in guion['escenas']], ensure_ascii=False)}
 
-Diseña el video: {escenas} escenas 3D NUEVAS y distintas entre sí, con unas {tomas} tomas en total.
-- "escena" = un lugar modelado (por ejemplo «la epiglotis cerrándose sobre la tráquea, vista desde la garganta»). Cada una con su propio
-  lugar, escala, forma, colores y luz: que al pasar de una a otra parezca otro mundo. La primera es la más impactante.
-- Cada escena tiene 3 a 5 tomas SEGUIDAS y no vuelve a salir después (salvo la última, que puede rimar con la primera desde otro ángulo).
-- Cada toma dura 1,2 a 2 segundos y se diferencia mucho de la anterior: otra distancia (macro, medio, general), otro ángulo (desde dentro,
-  a ras, desde arriba, siguiendo al objeto) y sobre todo OTRA COSA que pasa. Di la acción, no «se ve X».
-- La imagen muestra lo que se dice en ESE momento. Nada de relleno ni de partes del cuerpo que no vienen al caso.
-- Evita lo típico: cuerpo azul translúcido, neuronas flotando, doble hélice girando, salvo que el guion hable justo de eso.
+Diseña el video: unas {_cuantas(total, guion)} escenas 3D NUEVAS, cada una un lugar distinto. El rumbo creativo es tuyo.
+- La imagen EXPLICA: sin sonido se tiene que entender el proceso paso a paso. Cada toma muestra justo lo que se dice en ese momento, y lo
+  que pasa en una es la causa de lo que pasa en la siguiente (algo entra, empuja, se abre, avisa, se rompe). Di la acción, no «se ve X».
+- Hay un hilo: el protagonista o un color, forma u objeto suyo se reconoce de un lugar a otro.
+- "escena" = un lugar modelado, con su forma, escala, y luz dentro del look del video. No vuelve a salir. Casi todas con una sola toma; dos
+  seguidas solo si el momento lo pide. La primera es la más impactante y arranca en plena acción.
+- Tú pones el ritmo: ráfagas de tomas de un segundo en la tensión, alguna de 3 o 4 en la revelación si de verdad pasan cosas en ella.
+- Piensa como cineasta: subirte a lo que se mueve, atravesar una pared, la escala imposible, la cámara lenta, comparar con un objeto
+  cotidiano modelado, el corte que rima en forma con el anterior, un momento gracioso. Sorprende varias veces.
+- "entrada" = cómo entra la toma: {', '.join(ENTRADAS)}. La mayoría, corte; las demás, solo donde signifiquen algo.
+- "sonido" = lo que se oye si la imagen lo pide: {', '.join(SONIDOS)}; o nada. «silencio» quita el ambiente para dejar caer algo fuerte.
 Escenas de videos anteriores (no las repitas; si toca el mismo órgano, que sea otro lugar, otro momento y otro aspecto):
-{chr(10).join('- ' + x for x in d['escenas'][-45:]) or '- ninguna todavía'}
+{chr(10).join('- ' + x[:100] for x in d['escenas'][-75:]) or '- ninguna todavía'}
 
 Devuelve JSON:
 {{"escenas": [{{"id": "una_palabra", "lugar": "qué es, con su forma real, texturas y tamaño relativo", "accion": "qué ocurre de principio a fin de la escena",
   "color": "paleta y luz", "ejemplo": "el más útil por su técnica: {', '.join(sorted(f.stem for f in (BLENDER / 'ejemplos').glob('*.py')))}",
-  "tomas": [{{"desde": 0, "plano": "cámara: distancia, ángulo y recorrido", "pasa": "lo que ocurre en esta toma"}}]}}]}}
+  "tomas": [{{"desde": 0, "plano": "cámara: distancia, ángulo y recorrido", "pasa": "lo que ocurre en esta toma", "entrada": "corte", "sonido": ""}}]}}]}}
 "desde" es el NÚMERO de la palabra donde entra la toma. La primera toma del video es 0 y van en orden."""
     return system, usuario
 
 
-def revisar_planos(planos: dict, tiempos: dict, cfg: dict) -> tuple[dict, list[str]]:
+def revisar_planos(planos: dict, tiempos: dict, guion: dict) -> tuple[dict, list[str]]:
     """Pone los planos en cuadros exactos. Devuelve (plan, problemas). El plan siempre llena el video."""
     ps, total = palabras_de(tiempos), float(tiempos["total"])
-    corta, larga = float(cfg["produccion"].get("toma_min", 1.1)), float(cfg["produccion"].get("toma_max", 2.6))
+    corta, larga = .7, 5.0  # menos no se entiende; más, se nota parado
     fallos, escenas, lista = [], {}, []
     for n, e in enumerate(planos.get("escenas") or []):
         if not isinstance(e, dict) or not e.get("tomas"):
@@ -183,7 +261,7 @@ def revisar_planos(planos: dict, tiempos: dict, cfg: dict) -> tuple[dict, list[s
         lista.sort(key=lambda x: x[0])
     limpia = [(0.0, *lista[0][1:])]
     for x in lista[1:]:
-        if x[0] - limpia[-1][0] < corta * .7 or total - x[0] < corta * .6:
+        if x[0] - limpia[-1][0] < corta or total - x[0] < corta:
             fallos.append(f"la toma {x[2]} de «{x[1]}» dura demasiado poco")
         else:
             limpia.append(x)
@@ -194,13 +272,16 @@ def revisar_planos(planos: dict, tiempos: dict, cfg: dict) -> tuple[dict, list[s
             fallos.append(f"la toma {toma} de «{ident}» (segundo {seg:.1f}) dura {(b - a) / FPS:.1f} s: pártela en dos distintas")
         # el tiempo de la escena sigue corriendo de una toma a la siguiente
         t0 = inicio_escena.get(ident, 0.0); inicio_escena[ident] = t0 + (b - a) / FPS
-        tomas.append({"escena": ident, "toma": toma, "inicio": a, "cuadros": b - a, "t0": round(t0, 3)})
-        escenas[ident]["tomas"][toma] = {"plano": str(t.get("plano", "")), "pasa": str(t.get("pasa", "")), "t0": round(t0, 3),
+        tomas.append({"escena": ident, "toma": toma, "inicio": a, "cuadros": b - a, "t0": round(t0, 3),
+                      "entrada": t.get("entrada") if t.get("entrada") in ENTRADAS else "corte",
+                      "sonido": t.get("sonido") if t.get("sonido") in SONIDOS else ""})
+        escenas[ident]["tomas"][toma] = {"plano": str(t.get("plano", "")), "pasa": str(t.get("pasa", "")), "entrada": tomas[-1]["entrada"],
+                                         "sonido": tomas[-1]["sonido"], "t0": round(t0, 3),
                                          "dura": round((b - a) / FPS, 2),
                                          "voz": " ".join(p["w"] for p in ps if seg - .05 <= p["t"] < b / FPS - .05)}
     escenas = {k: v for k, v in escenas.items() if v["tomas"]}
-    if len(escenas) < min(6, max(2, total / 9)):
-        fallos.append(f"solo hay {len(escenas)} escenas: hacen falta más lugares distintos")
+    if len(escenas) < .8 * _cuantas(total, guion):
+        fallos.append(f"solo hay {len(escenas)} escenas: tienen que ser unas {_cuantas(total, guion)}, cada una en un lugar distinto")
     assert sum(t["cuadros"] for t in tomas) == fin
     return {"fps": FPS, "cuadros": fin, "tomas": tomas, "escenas": escenas}, fallos
 
@@ -208,14 +289,14 @@ def revisar_planos(planos: dict, tiempos: dict, cfg: dict) -> tuple[dict, list[s
 def planear(claude, guion: dict, tiempos: dict, cfg: dict) -> dict:
     system, usuario = _pedido_planos(guion, tiempos, cfg)
     modelo = claude.modelo_escenas
-    planos = claude.json(system, usuario, modelo=modelo, max_tokens=9000)
-    plan, fallos = revisar_planos(planos, tiempos, cfg)
+    planos = claude.json(system, usuario, modelo=modelo, max_tokens=24000)
+    plan, fallos = revisar_planos(planos, tiempos, guion)
     if fallos:
         print("Guion de planos con problemas:", fallos[:8])
         otro = claude.json(system, usuario + "\n\nTu versión anterior:\n" + json.dumps(planos, ensure_ascii=False)
-                           + "\nCorrige esto y devuelve el JSON completo:\n- " + "\n- ".join(fallos[:12]), modelo=modelo, max_tokens=9000)
+                           + "\nCorrige esto y devuelve el JSON completo:\n- " + "\n- ".join(fallos[:12]), modelo=modelo, max_tokens=24000)
         try:
-            plan2, fallos2 = revisar_planos(otro, tiempos, cfg)
+            plan2, fallos2 = revisar_planos(otro, tiempos, guion)
             if len(fallos2) <= len(fallos):
                 plan = plan2
         except ValueError as e:
@@ -270,53 +351,71 @@ def _comprobar(taller: Path, ident: str) -> str:
     return "" if "Mira la imagen" in salida and "ERROR" not in salida else (salida or "no dio ninguna salida")
 
 
-def _pedido_escena(e: dict, plan: dict) -> str:
-    d = _tecnicas()
-    tomas = "\n".join(f"- {n}: {t['dura']} s (t de {t['t0']:.1f} a {t['t0'] + t['dura']:.1f}). Se oye: «{t['voz']}». PASA: {t['pasa']}. "
-                      f"CÁMARA: {t['plano']}" for n, t in e["tomas"].items())
-    otras = "; ".join(f"{x['lugar'][:90]} ({x.get('color', '')[:50]})" for k, x in plan["escenas"].items() if k != e["id"])
+def _pedido_lote(ids: list, plan: dict, arreglos: dict | None = None) -> str:
+    """El encargo de una sesión: unas pocas escenas seguidas del video."""
+    d, partes = _tecnicas(), []
+    for k in ids:
+        e = plan["escenas"][k]
+        tomas = "\n".join(f"- {n}: {t['dura']} s (t de {t['t0']:.1f} a {t['t0'] + t['dura']:.1f}). Se oye: «{t['voz']}». PASA: {t['pasa']}. "
+                          f"CÁMARA: {t['plano']}" for n, t in e["tomas"].items())
+        ejemplo = e.get("ejemplo") if (BLENDER / "ejemplos" / (str(e.get("ejemplo")) + ".py")).exists() else "estomago"
+        texto = (f"## Haz la escena `{k}.py`\nLUGAR: {e.get('lugar', '')}\nQUÉ OCURRE: {e.get('accion', '')}\nCOLOR Y LUZ: {e.get('color', '')}\n"
+                 f"TOMAS (una vista por cada una, con estos nombres exactos):\n{tomas}\nTécnica parecida: ejemplos/{ejemplo}.py")
+        if arreglos:
+            texto += f"\nLA ESCENA YA EXISTE: abre el archivo y su imagen vista_{k}.png, y corrige SOLO esto: {arreglos[k]}"
+        partes.append(texto)
+    otras = "; ".join(x["lugar"][:60] for k, x in plan["escenas"].items() if k not in ids)
     extra = ""
     if d["aprendido"]:
-        extra += "\nApuntes del estudio (de videos anteriores):\n" + "\n".join("- " + x for x in d["aprendido"][-14:])
+        extra += "\n\nApuntes del estudio (de videos anteriores):\n" + "\n".join("- " + x for x in d["aprendido"][-14:])
     if d["novedades"]:
-        extra += "\nNovedades técnicas:\n" + "\n".join("- " + x for x in d["novedades"])
-    return f"""Haz la escena `{e['id']}.py`.
-LUGAR: {e.get('lugar', '')}
-QUÉ OCURRE: {e.get('accion', '')}
-COLOR Y LUZ: {e.get('color', '')}
-TOMAS (una vista por cada una, con estos nombres exactos):
-{tomas}
-
-Las otras escenas del video, para que la tuya no se parezca: {otras}
-Lee antes `ejemplos/{e.get('ejemplo') if (BLENDER / 'ejemplos' / (str(e.get('ejemplo')) + '.py')).exists() else 'estomago'}.py` para ver el nivel de detalle y la técnica (no lo copies).{extra}"""
+        extra += "\n\nNovedades técnicas:\n" + "\n".join("- " + x for x in d["novedades"])
+    return (f"Hoy haces {len(ids)} escena(s) del mismo video, cada una en su archivo. Van seguidas, así que tienen que parecer lugares "
+            "totalmente distintos (otra forma, otra escala, otro momento) del mismo mundo visual. Termina una (escrita, mirada y corregida) antes de empezar la "
+            "siguiente. Lee UN ejemplo como mucho por escena, solo si te hace falta la técnica; no lo copies.\n"
+            f"\nLA VISIÓN DEL VIDEO (tu escena tiene que pertenecerle; dentro de ella, mejora lo que puedas):\n{plan.get('vision', '')}\n\n"
+            + "\n\n".join(partes) + f"\n\nOtros lugares del video, para no parecerte: {otras}{extra}")
 
 
-def hacer_escena(claude, cfg: dict, plan: dict, ident: str, taller: Path, arreglo: str = "") -> str | None:
-    """Una sesión de artista: escribe, mira y corrige. Devuelve el código, o None si no hubo manera."""
-    p, archivo = cfg["produccion"], taller / f"{ident}.py"
-    manual = (BLENDER / "MANUAL.md").read_text(encoding="utf-8")
-    pedido = _pedido_escena(plan["escenas"][ident], plan)
-    if arreglo:
-        pedido += f"\n\nLa escena YA EXISTE. Ábrela y su imagen vista_{ident}.png, y corrige SOLO esto:\n{arreglo}"
-    antes = archivo.read_text(encoding="utf-8") if archivo.exists() else None
+def hacer_lote(claude, cfg: dict, plan: dict, ids: list, taller: Path, arreglos: dict | None = None) -> tuple[dict, Exception | None]:
+    """Una sesión de artista para varias escenas. Devuelve (id -> código de las que quedaron bien, límite agotado o None)."""
+    p, manual = cfg["produccion"], (BLENDER / "MANUAL.md").read_text(encoding="utf-8")
+    antes = {k: (taller / f"{k}.py").read_text(encoding="utf-8") for k in ids if (taller / f"{k}.py").exists()}
+    listas, faltan, aviso = {}, list(ids), ""
     for intento in range(2):
-        r = claude.agente(manual, pedido, taller, modelo=claude.modelo_escenas, turnos=int(p.get("turnos_artista", 30)),
-                          minutos=float(p.get("minutos_artista", 25)))
-        error = _comprobar(taller, ident)
-        if not error:
-            m = re.search(r"APRENDIDO:\s*(.+)", r or "")
-            if m:
-                APRENDIDO.append(m.group(1).strip()[:260])
-            return archivo.read_text(encoding="utf-8")
-        print(f"Escena {ident}: no se dibuja (intento {intento + 1}): {error[-300:]}")
-        pedido += f"\n\nAhora mismo `./ver {ident}.py` falla. Arréglalo:\n{error}"
-    if antes is not None and arreglo:  # la corrección salió peor: se queda la que servía
-        archivo.write_text(antes, encoding="utf-8")
-        return antes
-    return None
+        limite = None
+        try:
+            r = claude.agente(manual, _pedido_lote(faltan, plan, arreglos) + aviso, taller, modelo=claude.modelo_escenas,
+                              turnos=int(p.get("turnos_por_escena", 16)) * len(faltan), minutos=float(p.get("minutos_por_escena", 14)) * len(faltan))
+        except Exception as e:  # noqa: BLE001
+            if type(e).__name__ != "LimiteDeSuscripcion":
+                raise
+            r, limite = "", e  # lo que dejó terminado antes del corte también vale
+        for m in re.finditer(r"APRENDIDO:\s*(.+)", r or ""):
+            APRENDIDO.append(m.group(1).strip()[:260])
+        errores = {}
+        for k in faltan:
+            error = _comprobar(taller, k)
+            if error:
+                errores[k] = error
+            else:
+                listas[k] = (taller / f"{k}.py").read_text(encoding="utf-8")
+        if limite or not errores:
+            return listas, limite
+        print(f"No se dibujan (intento {intento + 1}):", {k: e[-200:] for k, e in errores.items()})
+        faltan = list(errores)
+        aviso = "\n\nAhora mismo `./ver` falla en estas escenas; arréglalas:\n" + "\n".join(f"### {k}\n{e[-900:]}" for k, e in errores.items())
+    if arreglos:  # la corrección salió peor: se queda la que servía
+        for k in faltan:
+            if k in antes:
+                (taller / f"{k}.py").write_text(antes[k], encoding="utf-8"); _comprobar(taller, k); listas[k] = antes[k]
+    return listas, None
 
 
 APRENDIDO: list = []
+CRITICA: list = []
+
+
 
 
 def _lamina(plan: dict, taller: Path, destino: Path) -> Path | None:
@@ -350,10 +449,13 @@ def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int) -> di
     guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
     r = claude.json("Eres el director de un estudio de Reels 3D de ciencia. Juzgas con dureza: solo pasa lo que parece hecho por un estudio profesional.",
                     [{"type": "text", "text": f"Este es el video entero, toma por toma (cada cuadro lleva escena.toma):\n{guia}\n\nBusca lo peor: no se entiende qué "
-                      "es, está liso o parece juguete, mal encuadrado, oscuro o quemado, no muestra lo que se dice, o dos tomas casi iguales. "
+                      "es, no explica el paso que toca, está liso o parece juguete, mal encuadrado, oscuro o quemado, no muestra lo que se dice, o dos tomas casi iguales. "
                       f"Elige como mucho {maximo} escenas, solo si de verdad mejoran rehaciendo algo concreto. "
-                      'Devuelve {"rehacer": [{"escena": "id", "que": "qué está mal en qué tomas y cómo debe quedar"}]}; lista vacía si todo está bien.'},
+                      'Devuelve {"rehacer": [{"escena": "id", "que": "qué está mal en qué tomas y cómo debe quedar"}], '
+                      '"critica": ["2 o 3 frases para tu próximo video: qué funcionó, qué aburre o no se entiende en ESTE y qué probarías nuevo"]}; '
+                      'rehacer vacío si todo está bien.'},
                      imagen(lamina)], modelo=claude.modelo_escenas, max_tokens=2500)
+    CRITICA.extend(str(x)[:300] for x in (r.get("critica") or [])[:3])
     return {x["escena"]: str(x.get("que", "")) for x in (r.get("rehacer") or [])[:maximo] if isinstance(x, dict) and x.get("escena") in plan["escenas"]}
 
 
@@ -387,15 +489,15 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
     if avance.get("plan_3d") and avance["plan_3d"]["cuadros"] == max(1, round(float(tiempos["total"]) * FPS)):
         plan = avance["plan_3d"]
     elif avance.get("plan_3d") and avance.get("planos_3d"):  # se reanudó con otra voz: mismos planos, tiempos nuevos
-        plan, _ = revisar_planos(avance["planos_3d"], tiempos, cfg)
+        plan, _ = revisar_planos(avance["planos_3d"], tiempos, guion)
     else:
-        actualizarse(claude, cfg)
         print("Diseñando el video plano por plano")
         plan = planear(claude, guion, tiempos, cfg)
         ps = palabras_de(tiempos); orden = {(t["escena"], t["toma"]): t["inicio"] / FPS for t in plan["tomas"]}
         cerca = lambda s: min(range(len(ps)), key=lambda i: abs(ps[i]["t"] - s)) if s else 0
         avance["planos_3d"] = {"escenas": [{**e, "tomas": [{**t, "desde": cerca(orden[(k, n)])} for n, t in e["tomas"].items()]}
                                            for k, e in plan["escenas"].items()]}
+    plan["vision"], plan["color_texto"] = _vision(guion), str((guion.get("vision") or {}).get("color_texto", ""))
     avance["plan_3d"] = plan
     codigos = avance.setdefault("codigo_3d", {})
     guardar()
@@ -404,27 +506,24 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         (taller / f"{k}.py").write_text(c, encoding="utf-8")
     faltan = [k for k in plan["escenas"] if k not in codigos]
     print(f"{len(plan['escenas'])} escenas nuevas, {len(plan['tomas'])} tomas; faltan {len(faltan)} por modelar")
-    malas, limite = set(), None
+    malas, limite, n = set(), None, max(1, int(p.get("escenas_por_artista", 3)))
 
-    def una(k):
+    def uno(ids):
         nonlocal limite
         if limite:
             return
         try:
-            c = hacer_escena(claude, cfg, plan, k, taller)
+            hechas, corte = hacer_lote(claude, cfg, plan, ids, taller)
+            limite = limite or corte
         except Exception as e:  # noqa: BLE001
-            if type(e).__name__ == "LimiteDeSuscripcion":
-                limite = e
-                return
-            print(f"Escena {k}: {type(e).__name__}: {str(e)[:300]}")
-            c = None
-        if c:
-            codigos[k] = c; guardar(); print(f"Escena {k}: lista ({len(codigos)} de {len(plan['escenas'])})")
-        else:
-            malas.add(k)
+            print(f"Escenas {ids}: {type(e).__name__}: {str(e)[:300]}")
+            hechas, corte = {}, None
+        codigos.update(hechas); guardar(); print(f"Escenas listas: {len(codigos)} de {len(plan['escenas'])}")
+        if not corte:
+            malas.update(k for k in ids if k not in hechas)
 
     with ThreadPoolExecutor(max_workers=int(p.get("artistas", 2))) as hilos:
-        list(hilos.map(una, faltan))
+        list(hilos.map(uno, [faltan[i:i + n] for i in range(0, len(faltan), n)]))
     if limite:
         raise limite  # el bot espera a que se renueve y sigue con las que faltan
     if len(malas) > max(1, len(plan["escenas"]) // 3):
@@ -437,13 +536,20 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
                 _comprobar(taller, k)
         rehacer = _revisar(claude, plan, taller, trabajo, int(p.get("escenas_a_corregir", 3)))
         print("Revisión del director:", rehacer or "todo bien")
-        with ThreadPoolExecutor(max_workers=int(p.get("artistas", 2))) as hilos:
-            for k, c in hilos.map(lambda kv: (kv[0], hacer_escena(claude, cfg, plan, kv[0], taller, kv[1])), rehacer.items()):
-                if c:
-                    codigos[k] = c
+        ids, corte = list(rehacer), None
+        for i in range(0, len(ids), n):
+            lote = ids[i:i + n]
+            hechas, corte = hacer_lote(claude, cfg, plan, lote, taller, {k: rehacer[k] for k in lote})
+            codigos.update(hechas)
+            if corte:  # sin límite para más arreglos: el video sigue con lo que hay
+                print("Se acabó el límite durante los arreglos; sigo con las escenas como están")
+                break
         avance["revisado_3d"] = True; guardar()
         d = _tecnicas()
         d["aprendido"] += [x for x in APRENDIDO if x not in d["aprendido"]]; APRENDIDO.clear()
+        d["critica"] += CRITICA; CRITICA.clear()
+        if (guion.get("vision") or {}).get("idea"):
+            d["visiones"].append(f"{guion['vision']['idea']} Look: {guion['vision'].get('look', '')}"[:330])
         d["escenas"] += [str(e.get("lugar", ""))[:140] for e in plan["escenas"].values()]
         _guardar_tecnicas(d)
         _lamina(plan, taller, trabajo / "lamina.png")
@@ -469,18 +575,26 @@ def _buscar(nombre: str) -> dict | None:
 
 
 def empacar(plan: dict) -> str:
-    """El plan con el código, comprimido (GitHub acepta hasta 65.000 caracteres por lanzamiento)."""
+    """El plan con el código, comprimido."""
     corto = {"codigo": plan["codigo"], "tomas": [{k: t[k] for k in ("escena", "toma", "cuadros", "t0")} for t in plan["tomas"]]}
-    b = base64.b64encode(gzip.compress(json.dumps(corto, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
-    if len(b) > 60000:
-        raise RuntimeError(f"Las escenas ocupan demasiado para enviarlas ({len(b)} caracteres)")
-    return b
+    return base64.b64encode(gzip.compress(json.dumps(corto, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
 
 
-def _lanzar(plan: dict, nombre: str, p: dict) -> None:
+def _enviar(plan: dict, trabajo: Path) -> str:
+    """GitHub acepta 65.000 caracteres por lanzamiento. Si las escenas no caben, se guardan como objeto suelto del repositorio."""
+    b = empacar(plan)
+    if len(b) <= 60000:
+        return b
+    f = trabajo / "envio.json"
+    f.write_text(json.dumps({"content": b, "encoding": "utf-8"}), encoding="utf-8")
+    repo = os.environ.get("GITHUB_REPOSITORY") or "{owner}/{repo}"
+    return "blob:" + json.loads(_gh("api", f"repos/{repo}/git/blobs", "--input", str(f)))["sha"]
+
+
+def _lanzar(plan: dict, nombre: str, p: dict, trabajo: Path) -> None:
     n = max(1, min(15, int(p.get("maquinas", 12))))  # 15 como mucho: deja sitio a los otros bots
     rama = os.environ.get("GITHUB_REF_NAME", "")
-    _gh("workflow", "run", WORKFLOW, *(["--ref", rama] if rama else []), "-f", f"nombre={nombre}", "-f", "plan=" + empacar(plan),
+    _gh("workflow", "run", WORKFLOW, *(["--ref", rama] if rama else []), "-f", f"nombre={nombre}", "-f", "plan=" + _enviar(plan, trabajo),
         "-f", f"partes={json.dumps(list(range(n)))}", "-f", f"n={n}", "-f", f"calidad={p.get('calidad_render', 'normal')}",
         "-f", f"blender={os.environ.get('VERSION_BLENDER', '')}")
 
@@ -490,7 +604,7 @@ def dibujar(plan: dict, trabajo: Path, avance: dict, p: dict, latido=None, dormi
     huella = hashlib.sha1(json.dumps([plan["tomas"], plan["codigo"]], sort_keys=True).encode()).hexdigest()[:10]
     nombre = f"Render cuerpo {huella}"
     if avance.get("render_cuerpo") != nombre or not _buscar(nombre):  # si se reanuda, no se repite lo ya dibujado
-        _lanzar(plan, nombre, p)
+        _lanzar(plan, nombre, p, trabajo)
         avance["render_cuerpo"] = nombre
         print(f"Render en marcha: {plan['cuadros']} cuadros, {len(plan['tomas'])} tomas")
     inicio, repetido, ultimo_latido = time.monotonic(), False, time.monotonic()

@@ -35,7 +35,7 @@ for sem in range(400):
     r = random.Random(sem); g = {"escenas": [{"voz": " ".join(["a"] * r.randint(3, 20)), "concepto": "a a"} for _ in range(r.randint(1, 12))]}
     ti = tiempos_de(g, r.uniform(.25, .5)); np_ = len(cuerpo.palabras_de(ti)); des = [r.choice([r.randint(-3, np_ + 5), "x", None]) if r.random() < .2 else None for _ in range(40)]
     pos = sorted(r.randint(0, np_) for _ in range(40)); it = iter(range(40)); pl = {"escenas": [{"id": r.choice(["boca", "ojo", "3x", ""]), "lugar": "l", "tomas": [{"desde": des[c] if des[c] is not None else pos[c]} for c in (next(it) for _ in range(r.randint(1, 4)))]} for _ in range(8)]}
-    p, f = cuerpo.revisar_planos(pl, ti, cfg)
+    p, f = cuerpo.revisar_planos(pl, ti, g)
     assert sum(t["cuadros"] for t in p["tomas"]) == p["cuadros"] and min(t["cuadros"] for t in p["tomas"]) >= 14, sem
     assert all(t["toma"] in p["escenas"][t["escena"]]["tomas"] for t in p["tomas"])
     ids = list(p["escenas"]); malas = set(r.sample(ids, len(ids) // 3)); q = cuerpo._repartir_tiempo(p, malas); assert not malas & {t["escena"] for t in q["tomas"]}
@@ -68,6 +68,15 @@ t = director.elegir_tema(Elige(), cfg, e); assert t["inspirado_en"] == SI[1], t
 assert SI[1] not in [v["titulo"] for v in ganadores.opciones(cfg)]
 from bot import virales
 assert list(dict(virales._paginas())) == [config.PRINCIPAL]
+# Sonidos y transiciones: todos funcionan con cualquier duración
+from bot import cuerpo_montaje as cm
+for s_ in cuerpo.SONIDOS:
+    for l_ in (.7, 5.): x_ = cm._efecto(s_, l_, np.random.default_rng(0)); assert s_ == "silencio" and x_ is None or np.isfinite(x_).all() and np.abs(x_).max() > .05, s_
+for e_ in cuerpo.ENTRADAS:
+    for i_ in range(6): assert cm._transicion(np.full((1920, 1080, 3), .5, np.float32), e_, i_, e_, 5 - i_).shape == (1920, 1080, 3)
+# Un plan que no cabe se envía como objeto del repositorio
+ruido = {"codigo": {"a": base64.b64encode(os.urandom(90000)).decode()}, "tomas": []}; real_gh = cuerpo._gh
+cuerpo._gh = lambda *a, **k: json.dumps({"sha": "abc"}); assert cuerpo._enviar(ruido, tmp) == "blob:abc"; cuerpo._gh = real_gh
 print("Plan, filtro y ranking: OK")
 
 # ---- producir.py de verdad, con todo lo de afuera simulado (Blender sí es real)
@@ -79,10 +88,11 @@ class Claude:
     def json(self, system, usuario, **k):
         u = usuario if isinstance(usuario, str) else usuario[0]["text"]
         if "novedades" in u and "Blender" in u: LLAMADAS.append("novedades"); return {"novedades": ["usa el nodo X"]}
+        if "DIRECCIÓN CREATIVA" in u: LLAMADAS.append("vision"); return {"idea": "seguir una chispa", "look": "ámbar", "pasos": ["a", "b"], "duracion": 500, "escenas_3d": "x", "color_texto": "#ffe066"}
         if "Diseña el video" in u:
-            LLAMADAS.append("planos"); n = len(re.findall(r"\[(\d+)\|", u)); pasos = [0, 5, 9, 14, 18, 22]
-            return {"escenas": [{"id": f"lugar{e}", "lugar": f"lugar {e}", "accion": "x", "color": "rojo", "ejemplo": "estomago", "tomas": [{"desde": d, "plano": "cerca", "pasa": "algo"} for d in pasos[e * 2: e * 2 + 2] if d < n]} for e in range(3)]}
-        if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image"; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}]}
+            assert "seguir una chispa" in u; LLAMADAS.append("planos"); n = len(re.findall(r"\[(\d+)\|", u)); pasos = [[n * e // 5] for e in range(5)]
+            return {"escenas": [{"id": f"lugar{e}", "lugar": f"lugar {e}", "accion": "x", "color": "rojo", "ejemplo": "estomago", "tomas": [{"desde": d, "plano": "cerca", "pasa": "algo", "entrada": cuerpo.ENTRADAS[e], "sonido": cuerpo.SONIDOS[e]} for d in pasos[e]]} for e in range(5)]}
+        if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image"; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}], "critica": ["más tensión"]}
         if "inspirado_en" in u and '"puntos"' in u: LLAMADAS.append("tema"); return Elige().json(system, u) if SI[1] in u else {"candidatos": [{"tema": "otro tema", "gancho": "g", "puntos": {}}]}
         if '"elegido"' in u: LLAMADAS.append("gancho"); return {"candidatos": [{"voz": FRASES[0]}], "elegido": 0}
         if "se modelan en 3D solo para este video" in u: LLAMADAS.append("guion"); return json.loads(json.dumps(GUION))
@@ -90,12 +100,15 @@ class Claude:
         LLAMADAS.append("otra"); return {}
     def texto(self, *a, **k): LLAMADAS.append("texto"); return ""
     def agente(self, manual, pedido, carpeta, **k):
-        ident = re.search(r"Haz la escena `(\w+)\.py`", pedido).group(1); arreglo = "YA EXISTE" in pedido; LLAMADAS.append(("arregla " if arreglo else "modela ") + ident)
+        for parte in pedido.split("## Haz la escena ")[1:]: self.una(re.match(r"`(\w+)\.py`", parte).group(1), parte, "falla en estas" in pedido, carpeta)
+        return "Listas.\nAPRENDIDO: truco del lote"
+    def una(self, ident, pedido, repite, carpeta):
+        arreglo = "YA EXISTE" in pedido; LLAMADAS.append(("arregla " if arreglo else "modela ") + ident)
         if CORTE["en"] == ident: raise LimiteDeSuscripcion("resets 1:50pm (UTC)")
         tomas = re.findall(r"^- (t\d+): ", pedido, re.M); radio = 1.5 if arreglo else 1.0
         codigo = "from lib import *\n\ndef construir():\n    reset(**R); world((.05,.02,.03),.8); v,f=ico(4)\n    o=mesh('b',v*%s,f,mat('m',(.6,.05,.04),bump=((9,.6,'v'),),rim=((1,.4,.3),.6,2))); luces()\n    def mover(t,u,toma): o.location.x=t*.4-.4; o.rotation_euler.z=t\n    return mover,{%s}\n" % (radio, ",".join(f"'{t}':vista(({i}*1.5-1,-5,1),(0,0,0),({i}*1.5,-4,.5))" for i, t in enumerate(tomas)))
-        if ident == "lugar2" and "falla" not in pedido: codigo = codigo.replace("ico(4)", "no_existe(4)")  # primero falla, luego se corrige
-        (Path(carpeta) / f"{ident}.py").write_text(codigo); return f"Lista.\nAPRENDIDO: truco de {ident}"
+        if ident == "lugar2" and not repite: codigo = codigo.replace("ico(4)", "no_existe(4)")  # primero falla, luego se corrige
+        (Path(carpeta) / f"{ident}.py").write_text(codigo)
 def narrar(guion, cfg, carpeta, publico):
     r = tiempos_de(guion); publico.mkdir(parents=True, exist_ok=True); n = int(r["total"] * 48000); t = np.arange(n) / 48000
     x = (np.sin(2 * np.pi * 180 * t) * (.3 + .1 * np.sin(t * 20)) * 32767).astype(np.int16)
@@ -127,9 +140,9 @@ print("== Prueba (no publica)")
 producir.ejecutar()
 print("Claude:", LLAMADAS); print("\n".join(m[:160] for m in MENSAJES))
 assert [x for x in LLAMADAS if x in ("tema", "guion", "gancho", "verificar")] == ["tema", "guion", "gancho", "verificar"]
-assert [x for x in LLAMADAS if x in ("planos", "director", "novedades")] == ["novedades", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2, LLAMADAS
-assert set(gh.plan["codigo"]) == {"lugar0", "lugar1", "lugar2"} and "v*1.5" in gh.plan["codigo"]["lugar1"]
-tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco de lugar0" in tec["aprendido"] and "lugar 1" in tec["escenas"] and tec["novedades"]
+assert [x for x in LLAMADAS if x in ("planos", "director", "novedades", "vision", "guion")] == ["novedades", "vision", "guion", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2, LLAMADAS
+assert set(gh.plan["codigo"]) == {f"lugar{i}" for i in range(5)} and "v*1.5" in gh.plan["codigo"]["lugar1"]
+tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco del lote" in tec["aprendido"] and "más tensión" in tec["critica"] and "seguir una chispa" in tec["visiones"][0] and "lugar 1" in tec["escenas"] and tec["novedades"]
 (tmp / "plan.json").write_text(json.dumps(gh.plan)); subprocess.run([sys.executable, str(REPO / "blender" / "cuerpo" / "render.py"), str(tmp / "plan.json"), str(tmp / "cu"), "--partes", "70", "--ancho", "180", "--muestras", "2"], check=True, capture_output=True)
 assert list((tmp / "cu").glob("t*.png")), "render.py dibuja las escenas que llegan en el plan"
 assert len(VIDEOS) == 1 and "VIDEO DE PRUEBA" in VIDEOS[0][1] and not REELS
