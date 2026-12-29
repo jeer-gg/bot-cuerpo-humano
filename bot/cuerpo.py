@@ -63,7 +63,9 @@ Reglas:
 - Nombres técnicos solo si los explicas en la misma frase. Números escritos como se pronuncian.
 - "tomas": 2 a 4 por escena, una cada 1,5 a 2 segundos de voz. "desde" es la palabra exacta de la voz donde
   entra esa toma (la primera entra con la escena). La toma muestra LO QUE SE DICE en ese momento; si nada
-  encaja del todo, usa la del órgano del que se habla. No repitas la misma toma dos veces seguidas y usa cada
+  encaja del todo, usa la del órgano del que se habla. Nunca pongas una parte del cuerpo que no tiene que ver (piernas
+  si se habla de tragar). Las "cuerpo.*" ubican: como mucho 4 en todo el video; el resto, tomas de cerca. Reparte el
+  guion entre al menos 5 escenas distintas de la biblioteca. No repitas la misma toma dos veces seguidas y usa cada
   una como mucho 2 veces en el video. Empieza por la más llamativa.
 - "concepto": 1 a 4 palabras dichas TAL CUAL en la voz de esa escena (texto grande en pantalla).
 
@@ -83,7 +85,7 @@ def _norm(s) -> str:
     return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
 
 
-_PISTAS = [("huella", "huella yema"), ("mano", "mano dedo una palma puno"), ("boca", "boca diente lengua labio sabor muela saliva"),
+_PISTAS = [("esofago", "esofag garganta tragas traga tragar peristal"), ("huella", "huella yema"), ("mano", "mano dedo una palma puno"), ("boca", "boca diente lengua labio sabor muela saliva"),
            ("erizada", "erizad erizan gallina escalofri vello"),
            ("sinapsis", "sinaps mensajer quimic neurotrans conexion"), ("neurona", "neuron impuls electric senal nervio"),
            ("cerebro", "cerebr memoria recuerd piens decid mente"), ("oido", "oido sonido oye oir escuch ruido"),
@@ -104,10 +106,14 @@ def _por_palabras(texto: str, cat: dict, anterior: str) -> str:
     return anterior or "cuerpo.entero"
 
 
+# Tomas de un lugar concreto: solo salen si el guion las pide (no como relleno al partir una toma larga)
+SOLO_PEDIDAS = {"cuerpo.piernas", "cuerpo.cabeza", "mano.unas"}
+
+
 def _otra_vista(toma: str, cat: dict, usos: dict) -> str:
     """Otra cámara de la misma escena, la menos usada."""
     escena = toma.split(".")[0]
-    otras = [k for k in cat if k.startswith(escena + ".") and k != toma]
+    otras = [k for k in cat if k.startswith(escena + ".") and k != toma and k not in SOLO_PEDIDAS]
     return min(otras, key=lambda k: usos.get(k, 0)) if otras else toma
 
 

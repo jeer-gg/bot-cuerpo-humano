@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 ORIGEN = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp()); REPO = tmp / "repo"
-shutil.copytree(ORIGEN, REPO, ignore=shutil.ignore_patterns(".git", "salida", "node_modules", "__pycache__"))
+shutil.copytree(ORIGEN, REPO, ignore=shutil.ignore_patterns(".git", "salida", "node_modules", "__pycache__", "data")); (REPO / "data").mkdir()
 sys.path.insert(0, str(REPO)); os.chdir(REPO)
 os.environ.update(ANTHROPIC_API_KEY="x", GEMINI_API_KEY="x", TELEGRAM_BOT_TOKEN="x", TELEGRAM_CHAT_ID="1", MODO_PRUEBA="1", GITHUB_REF_NAME="main")
 import numpy as np, cv2

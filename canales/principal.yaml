@@ -31,7 +31,7 @@ canal:
     - "sexo, embarazo y reproducción"
     - "muertes, heridas, cirugías, gore"
     - "política, religión y dinero"
-    - "temas que no se puedan mostrar con la biblioteca 3D (por fuera: cuerpo entero translúcido, manos, uñas, huella dactilar, boca, dientes, lengua, ojo, piel erizada, pelos, sudor; por dentro: cerebro, neuronas, sinapsis, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
+    - "temas que no se puedan mostrar con la biblioteca 3D (por fuera: cuerpo entero translúcido, manos, uñas, huella dactilar, boca, dientes, lengua, ojo, piel erizada, pelos, sudor; por dentro: cerebro, neuronas, sinapsis, oído, corazón, sangre, pulmones, esófago, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
   tendencias: {activo: false}
   # TEMAS VIRALES: igual que el bot explicativo. Una vez al día junta los videos del nicho que más funcionaron,
   # los ordena y Claude hace TU versión del mismo tema (guion, datos y animación propios). Los enlaces que
@@ -71,7 +71,7 @@ canal:
     # …y nunca los de salud, dietas o contenido delicado, que Facebook no recomienda.
     nunca_con: ["cancer", "enfermedad", "disease", "sintoma", "symptom", "diet", "adelgaz", "bajar de peso", "weight", "lose fat", "remedio", "cura", "curar",
       "cure", "medic", "droga", "drug", "cocain", "alcohol", "vape", "vaping", "smoke", "smoki", "fumar", "embaraz", "pregnan", "birth", "sex", "period", "death", "die",
-      "dead", "muert", "muere", "morir", "kill", "killed", "mata", "matar", "suicid", "surgery", "cirug", "podcast", "doctor", "hacks", "msg", "earth", "tierra", "space", "espacio", "planet", "film", "draw my life", "cell phone", "cellphone"]
+      "dead", "muert", "muere", "morir", "kill", "killed", "mata", "matar", "suicid", "surgery", "cirug", "podcast", "tedx", "ayuno", "fasting", "azucar", "sugar", "documentary", "documental", "video oficial", "official video", "corazonada", "doctor", "hacks", "msg", "earth", "tierra", "space", "espacio", "planet", "film", "draw my life", "cell phone", "cellphone"]
   nichos_hermanos:
     - id: "momento-exacto"
       nombre: "Lo que pasa dentro de ti cuando…"
