@@ -158,7 +158,8 @@ class Humano:
                 lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.7; L.new(lw.outputs['Facing'], pw.inputs[0])
                 e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (.25, .62, 1, 1); e.inputs[1].default_value = .9; e.name = 'BORDE'
                 x = N.new('ShaderNodeMixShader'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = .75; L.new(pw.outputs[0], mu.inputs[0])
-                L.new(mu.outputs[0], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); vid = x.outputs[0]
+                fu = N.new('ShaderNodeAttribute'); fu.attribute_name = 'fuera'; m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(mu.outputs[0], m2.inputs[0]); L.new(fu.outputs['Fac'], m2.inputs[1])  # sin el interior de la boca
+                L.new(m2.outputs[0], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); vid = x.outputs[0]
             y = N.new('ShaderNodeMixShader'); L.new(v.outputs[0], y.inputs[0]); L.new(antes, y.inputs[1]); L.new(vid, y.inputs[2]); L.new(y.outputs[0], out.inputs[0]); self._rx.append((o, m))
 
     def rayosx(self, k, color=None):
@@ -214,6 +215,7 @@ class Humano:
         us = np.unique(f); inv = np.zeros(us.max() + 1, int); inv[us] = np.arange(len(us))
         at = {'pos0': np.zeros((1, 3))}; o = mesh(nombre, self.v0[us], inv[f], m, attrs={} if col is None else {'Col': col[us]})
         a = o.data.attributes.new('pos0', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', self.v0[us].astype(np.float32).ravel())
+        a = o.data.attributes.new('fuera', 'FLOAT', 'POINT'); a.data.foreach_set('value', 1 - np.clip(_datos()['m_boca'][us].astype(np.float32) * 3, 0, 1))
         if sub: s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = sub
         self.partes.append((o, us)); return o
 
@@ -321,8 +323,12 @@ class Humano:
         # cejas y pestañas siguen los gestos: cada hebra copia el movimiento de la piel más cercana
         if not hasattr(self, '_cerca'):
             from scipy.spatial import cKDTree
-            self._cerca = cKDTree(self.v0[:13380]).query(self.vpelo[: (2 * 330 + 2 * 270) * 15:15])[1]
+            ra = self.vpelo[: (2 * 330 + 2 * 270) * 15:15]; ps = np.unique(_datos()['f_pestanas']).astype(int)
+            self._cerca = np.r_[cKDTree(self.v0[:13380]).query(ra[:660])[1], ps[cKDTree(self.v0[ps]).query(ra[660:])[1]]] if len(ra) > 660 else cKDTree(self.v0[:13380]).query(ra)[1]
         dv = (v - self.v0)[self._cerca]; pel = self.vpelo.copy(); m = min(len(dv) * 15, len(pel)); pel[:m] += np.repeat(dv, 15, 0)[:m]
+        for a in range(660, len(dv), 270):  # las pestañas de arriba bajan y apuntan hacia abajo al cerrar el ojo
+            izq = pel[a * 15, 0] > 0; c = min(1, q.get('eye-left-closure' if izq else 'eye-right-closure', 0)); h = pel[a * 15:(a + 190) * 15].reshape(190, 15, 3); r0 = h[:, :3].mean(1, keepdims=True)
+            d = h - r0; d[..., 2] *= 1 - 1.55 * c; d[..., 1] *= 1 + .25 * c; pel[a * 15:(a + 190) * 15] = (r0 + d).reshape(-1, 3)
         setv(self.pelo, H(pel))
         for o, c in zip(self.ojos, self.ojo):
             c2 = H(c); G = R[i]
@@ -331,8 +337,10 @@ class Humano:
             setv(o, c2 + (self.vo * self.ro * self.s * .985) @ G.T)
 
     def punto(self, hueso, extremo=False):
-        """Posición actual de un hueso ('head', 'hand' = 'wrist.L', 'finger2-3.R'…); extremo=True da la punta. También 'ojo' y 'boca'."""
-        i = self.hue.index({'boca': 'jaw', 'ojo': 'head'}.get(hueso, hueso)); p = (self.cola if extremo else self.cab)[i]
+        """Posición actual de un hueso ('head', 'hand' = 'wrist.L', 'finger2-3.R'…); extremo=True da la punta. También 'ojo', 'boca', 'oreja.L' y 'oreja.R'."""
+        i = self.hue.index({'boca': 'jaw', 'ojo': 'head', 'oreja.L': 'head', 'oreja.R': 'head'}.get(hueso, hueso)); p = (self.cola if extremo else self.cab)[i]
         if hueso == 'ojo': p = self.ojo[0]
+        if hueso in ('oreja.L', 'oreja.R'):
+            m = _datos()['m_orejas'] > .5; p = self.v0[np.where(m & ((self.v0[:, 0] > 0) == (hueso[-1] == 'L')))[0]].mean(0)
         if hueso == 'boca': p = self.v0[np.where(_datos()['m_labios'] > .5)[0]].mean(0)
         return (self.R[i] @ p + self.t[i] + self.des) * self.s

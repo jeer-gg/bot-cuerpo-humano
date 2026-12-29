@@ -1,0 +1,252 @@
+{
+ "escenas": [
+  {
+   "id": "globo",
+   "lugar": "globo",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 0,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "golpe"
+    },
+    {
+     "desde": 5,
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": ""
+    }
+   ]
+  },
+  {
+   "id": "canal",
+   "lugar": "canal",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 11,
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "viento"
+    }
+   ]
+  },
+  {
+   "id": "pelitos",
+   "lugar": "pelitos",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 18,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "burbujas"
+    }
+   ]
+  },
+  {
+   "id": "nervio",
+   "lugar": "nervio",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 23,
+     "plano": "",
+     "pasa": "",
+     "entrada": "destello",
+     "sonido": "chispa"
+    }
+   ]
+  },
+  {
+   "id": "atajo",
+   "lugar": "atajo",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 28,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "chispa"
+    },
+    {
+     "desde": 35,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "subida"
+    }
+   ]
+  },
+  {
+   "id": "parpado",
+   "lugar": "parpado",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 42,
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "silencio"
+    }
+   ]
+  },
+  {
+   "id": "hombros",
+   "lugar": "hombros",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 52,
+     "plano": "",
+     "pasa": "",
+     "entrada": "barrido",
+     "sonido": "crujido"
+    }
+   ]
+  },
+  {
+   "id": "alarma",
+   "lugar": "alarma",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 60,
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "tictac"
+    },
+    {
+     "desde": 68,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "brillo"
+    }
+   ]
+  },
+  {
+   "id": "rinones",
+   "lugar": "rinones",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 74,
+     "plano": "",
+     "pasa": "",
+     "entrada": "barrido",
+     "sonido": "chispa"
+    }
+   ]
+  },
+  {
+   "id": "torrente",
+   "lugar": "torrente",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 85,
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "liquido"
+    }
+   ]
+  },
+  {
+   "id": "latidos",
+   "lugar": "latidos",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 91,
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "latido"
+    }
+   ]
+  },
+  {
+   "id": "pupila",
+   "lugar": "pupila",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 95,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "bronquio",
+   "lugar": "bronquio",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 99,
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "viento"
+    }
+   ]
+  },
+  {
+   "id": "listo",
+   "lugar": "listo",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 108,
+     "plano": "",
+     "pasa": "",
+     "entrada": "destello",
+     "sonido": "latido"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "lugar": "final",
+   "accion": "",
+   "tomas": [
+    {
+     "desde": 116,
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "silencio"
+    }
+   ]
+  }
+ ],
+ "pesos": {
+  "globo": 3.6,
+  "canal": 8.4,
+  "pelitos": 2.5,
+  "nervio": 3,
+  "atajo": 3,
+  "parpado": 4.4,
+  "hombros": 2.6,
+  "alarma": 2,
+  "rinones": 1.7,
+  "torrente": 5.2,
+  "latidos": 2,
+  "pupila": 2.8,
+  "bronquio": 7.5,
+  "listo": 3,
+  "final": 3.3
+ }
+}

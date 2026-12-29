@@ -35,6 +35,7 @@ BLENDER = config.RAIZ / "blender" / "cuerpo"
 PYTHON = os.environ.get("PYTHON_BLENDER", str(config.RAIZ / "vendor" / "blender-venv" / "bin" / "python"))
 WORKFLOW = "cuerpo.yml"
 ARRANQUE = time.monotonic()
+COLA = 1.0  # segundos que respira la última imagen después de la voz
 
 
 class SinTiempo(Exception):
@@ -355,6 +356,9 @@ def _taller(plan: dict, trabajo: Path) -> Path:
     return t
 
 
+PESOS: dict = {}  # escena -> segundos por cuadro en la vista previa
+
+
 def _comprobar(taller: Path, ident: str) -> str:
     """'' si la escena se construye y se dibuja; si no, el error. No usa Claude."""
     if not (taller / f"{ident}.py").exists():
@@ -362,6 +366,9 @@ def _comprobar(taller: Path, ident: str) -> str:
     limpio = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR", "LD_LIBRARY_PATH")}
     r = subprocess.run([str(taller / "ver"), f"{ident}.py"], capture_output=True, text=True, cwd=taller, env=limpio, timeout=600)
     salida = r.stdout[-1800:]
+    seg = [float(x) for x in re.findall(r"cambio [\d.]+, ([\d.]+) s", salida)]
+    if seg:
+        PESOS[ident] = round(sum(seg) / len(seg) + .5, 2)
     return "" if "Mira la imagen" in salida and "ERROR" not in salida else (salida or "no dio ninguna salida")
 
 
@@ -638,7 +645,8 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         d["escenas"] += [str(e.get("lugar", ""))[:140] for e in plan["escenas"].values()]
         _guardar_tecnicas(d)
         _lamina(plan, taller, trabajo / "lamina.png")
-    return {**plan, "codigo": {k: codigos[k] for k in plan["escenas"]}}
+    avance.setdefault("pesos_3d", {}).update(PESOS)
+    return {**plan, "codigo": {k: codigos[k] for k in plan["escenas"]}, "pesos": {k: v for k, v in avance["pesos_3d"].items() if k in plan["escenas"]}}
 
 
 # ---------------------------------------------------------------- render en GitHub
@@ -661,7 +669,7 @@ def _buscar(nombre: str) -> dict | None:
 
 def empacar(plan: dict) -> str:
     """El plan con el código, comprimido."""
-    corto = {"codigo": plan["codigo"], "tomas": [{k: t[k] for k in ("escena", "toma", "cuadros", "t0")} for t in plan["tomas"]]}
+    corto = {"codigo": plan["codigo"], "pesos": plan.get("pesos") or {}, "tomas": [{k: t[k] for k in ("escena", "toma", "cuadros", "t0")} for t in plan["tomas"]]}
     return base64.b64encode(gzip.compress(json.dumps(corto, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
 
 
@@ -727,6 +735,7 @@ def renderizar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, ava
     from . import reanudar
     from .cuerpo_montaje import montar
     p = cfg["produccion"]
+    tiempos = {**tiempos, "total": round(float(tiempos["total"]) + COLA, 3)}
     plan = modelar(claude, cfg, guion, tiempos, trabajo, avance)
     plan["textos"] = textos(guion, tiempos, cfg)
     (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")

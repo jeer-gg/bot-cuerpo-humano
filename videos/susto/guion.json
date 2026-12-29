@@ -1,0 +1,87 @@
+{
+ "titulo": "Lo que pasa en tu cuerpo cuando te asustas",
+ "descripcion": "Antes de que sepas qué sonó, tu cuerpo ya reaccionó.",
+ "portada": "TU CUERPO YA REACCIONÓ",
+ "pregunta_comentarios": "¿Qué fue lo último que te hizo saltar del susto?",
+ "hashtags": [
+  "#susto",
+  "#cuerpohumano",
+  "#adrenalina"
+ ],
+ "datos_clave": [
+  {
+   "dato": "Reflejo de sobresalto: el parpadeo llega en unos 20 a 40 ms; cuello y hombros, hacia 75 a 121 ms",
+   "fuente": "https://en.wikipedia.org/wiki/Startle_response"
+  },
+  {
+   "dato": "El reflejo pasa por el tronco del encéfalo",
+   "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6578836"
+  },
+  {
+   "dato": "Amígdala, hipotálamo, nervios autónomos y glándulas suprarrenales",
+   "fuente": "https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response"
+  }
+ ],
+ "vision": {
+  "idea": "Un globo revienta y seguimos el susto por dentro, a cámara lenta, con el dorado como color de la señal",
+  "color_texto": "#FFD84A",
+  "duracion": 45,
+  "escenas_3d": 15
+ },
+ "escenas": [
+  {
+   "voz": "¡Pum! Antes de que sepas qué fue, tu cuerpo ya reaccionó.",
+   "concepto": "TU CUERPO YA REACCIONÓ",
+   "tono_voz": "sudden loud start on the first word, then fast and intriguing",
+   "visual": ""
+  },
+  {
+   "voz": "El ruido entra por el oído y sacude miles de pelitos microscópicos.",
+   "concepto": "PELITOS MICROSCÓPICOS",
+   "tono_voz": "quick, amazed, close to the listener",
+   "visual": ""
+  },
+  {
+   "voz": "Ellos lanzan una chispa eléctrica, y no espera a que pienses: toma un atajo por el tronco del cerebro.",
+   "concepto": "TOMA UN ATAJO",
+   "tono_voz": "urgent, following something very fast",
+   "visual": ""
+  },
+  {
+   "voz": "En unas cuarenta milésimas de segundo, ya cerraste los ojos. Y tus hombros suben para proteger el cuello.",
+   "concepto": "CUARENTA MILÉSIMAS",
+   "tono_voz": "slower, precise, as in slow motion",
+   "visual": ""
+  },
+  {
+   "voz": "Mientras tanto suena la alarma grande: la amígdala, una almendra escondida en tu cerebro.",
+   "concepto": "LA AMÍGDALA",
+   "tono_voz": "ominous but playful",
+   "visual": ""
+  },
+  {
+   "voz": "Su aviso baja hasta dos glándulas sentadas sobre tus riñones, y ellas sueltan adrenalina en tu sangre.",
+   "concepto": "SUELTAN ADRENALINA",
+   "tono_voz": "building tension, faster at the end",
+   "visual": ""
+  },
+  {
+   "voz": "El corazón se acelera. Las pupilas se abren. Y tus bronquios se ensanchan para tragar más aire.",
+   "concepto": "EL CORAZÓN SE ACELERA",
+   "tono_voz": "punchy, each sentence like a drum hit",
+   "visual": ""
+  },
+  {
+   "voz": "Tu cuerpo entero, listo para pelear o escapar.",
+   "concepto": "PELEAR O ESCAPAR",
+   "tono_voz": "epic, at full power",
+   "visual": ""
+  },
+  {
+   "voz": "Todo eso por un globo.",
+   "concepto": "POR UN GLOBO",
+   "tono_voz": "dry, amused, almost laughing",
+   "visual": ""
+  }
+ ]
+}

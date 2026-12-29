@@ -39,7 +39,7 @@ for sem in range(400):
     assert sum(t["cuadros"] for t in p["tomas"]) == p["cuadros"] and min(t["cuadros"] for t in p["tomas"]) >= 14, sem
     assert all(t["toma"] in p["escenas"][t["escena"]]["tomas"] for t in p["tomas"])
     ids = list(p["escenas"]); malas = set(r.sample(ids, len(ids) // 3)); q = cuerpo._repartir_tiempo(p, malas); assert not malas & {t["escena"] for t in q["tomas"]}
-    n = r.randint(1, 15); juntos = [c for a in range(n) for c in tramos(p, a, n)]; assert len(juntos) == len(set(juntos)) == p["cuadros"]
+    n = r.randint(1, 15); p["pesos"] = {k: r.uniform(.5, 9) for k in ids if r.random() < .7}; juntos = [c for a in range(n) for c in tramos(p, a, n)]; assert len(juntos) == len(set(juntos)) == p["cuadros"]
     tx = cuerpo.textos(g, ti, cfg); assert all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tx, tx[1:]))
 # Filtro de virales: solo temas del cuerpo, nada de salud; las demás páginas no cambian
 from bot import referencias
