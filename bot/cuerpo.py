@@ -374,6 +374,7 @@ def _pedido_lote(ids: list, plan: dict, arreglos: dict | None = None) -> str:
                           f"CÁMARA: {t['plano']}" for n, t in e["tomas"].items())
         ejemplo = e.get("ejemplo") if (BLENDER / "ejemplos" / (str(e.get("ejemplo")) + ".py")).exists() else "estomago"
         texto = (f"## Haz la escena `{k}.py`\nLUGAR: {e.get('lugar', '')}\nQUÉ OCURRE: {e.get('accion', '')}\nCOLOR Y LUZ: {e.get('color', '')}\n"
+                 + ("ASÍ ES DE VERDAD (tiene que cumplirse todo; se va a comprobar):\n" + "\n".join("- " + x for x in e["anatomia"]) + "\n" if e.get("anatomia") else "") +
                  f"TOMAS (una vista por cada una, con estos nombres exactos):\n{tomas}\nTécnica parecida: ejemplos/{ejemplo}.py")
         if arreglos:
             texto += f"\nLA ESCENA YA EXISTE: abre el archivo y su imagen vista_{k}.png, y corrige SOLO esto: {arreglos[k]}"
@@ -454,23 +455,79 @@ def _lamina(plan: dict, taller: Path, destino: Path) -> Path | None:
     return destino
 
 
-def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int) -> dict:
-    """Qué escenas hay que rehacer (id -> qué corregir). Una sola mirada de Claude."""
+def anatomia(claude, plan: dict) -> None:
+    """Antes de modelar: cómo es DE VERDAD cada lugar (forma, número, posición, proporción), con fuentes. Lo usan el artista y el revisor."""
+    lista = "\n".join(f"- {k}: {e.get('lugar', '')}. Ocurre: {e.get('accion', '')}" for k, e in plan["escenas"].items())
+    r = claude.json("Eres anatomista e ilustrador médico. Cuidas que cada imagen de un documental 3D sea correcta.",
+                    f"Estas son las escenas de un video:\n{lista}\n\nPara cada una busca y escribe la ficha con la que se modela y luego se corrige: "
+                    "forma real, cuántas partes y cuáles, qué está arriba, abajo, a la izquierda y a la derecha DE LA PERSONA, qué conecta con qué, "
+                    "proporciones, texturas, colores (di cuáles son reales y cuáles solo de ilustración), en qué sentido se mueve, y el error típico que no "
+                    'debe salir. Devuelve {"fichas": {"id": ["4 a 7 frases cortas y comprobables mirando la imagen"]}, '
+                    '"corregir": {"id": "solo si lo que ocurre en esa escena es falso: cómo es de verdad"}}',
+                    modelo=claude.modelo_escenas, max_tokens=12000, web=True)
+    for k, e in plan["escenas"].items():
+        f = (r.get("fichas") or {}).get(k) or []
+        e["anatomia"] = [str(x)[:260] for x in (f if isinstance(f, list) else [f])][:7]
+        if (r.get("corregir") or {}).get(k):
+            e["anatomia"].insert(0, "CORRECCIÓN del guion visual: " + str(r["corregir"][k])[:400])
+
+
+def _hoja(plan: dict, taller: Path, ids: list, destino: Path) -> Path | None:
+    """Unas pocas escenas en grande: cada toma al empezar (arriba) y al terminar (abajo)."""
+    from PIL import Image, ImageDraw
+    c = []
+    for k in ids:
+        f = taller / f"vista_{k}.png"
+        if f.exists():
+            im = Image.open(f).convert("RGB")
+            c += [(f"{k}.{n}", im.crop((300 * i, 40, 300 * (i + 1), 40 + 1066))) for i, n in enumerate(plan["escenas"][k]["tomas"]) if 300 * (i + 1) <= im.width]
+    if not c:
+        return None
+    hoja = Image.new("RGB", (306 * len(c), 1090)); d = ImageDraw.Draw(hoja)
+    for i, (n, x) in enumerate(c):
+        hoja.paste(x, (306 * i, 24)); d.text((306 * i + 4, 6), n, fill=(255, 255, 255))
+    hoja.save(destino)
+    return destino
+
+
+def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int, solo: list | None = None) -> dict:
+    """Qué escenas hay que rehacer (id -> qué corregir). Primero cada escena en grande contra su ficha de anatomía; luego el video entero."""
     from .claude import imagen
-    lamina = _lamina(plan, taller, trabajo / "lamina.png")
-    if not lamina or maximo <= 0:
+    if maximo <= 0:
         return {}
-    guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
-    r = claude.json("Eres el director de un estudio de Reels 3D de ciencia. Juzgas con dureza: solo pasa lo que parece hecho por un estudio profesional.",
-                    [{"type": "text", "text": f"Este es el video entero, toma por toma (cada cuadro lleva escena.toma):\n{guia}\n\nBusca lo peor: no se entiende qué "
-                      "es, no explica el paso que toca, la persona se ve rota o rara, está liso o parece juguete, mal encuadrado, oscuro o quemado, no muestra lo que se dice, o dos tomas casi iguales. "
-                      f"Elige como mucho {maximo} escenas, solo si de verdad mejoran rehaciendo algo concreto. "
-                      'Devuelve {"rehacer": [{"escena": "id", "que": "qué está mal en qué tomas y cómo debe quedar"}], '
-                      '"critica": ["2 o 3 frases para tu próximo video: qué funcionó, qué aburre o no se entiende en ESTE y qué probarías nuevo"]}; '
-                      'rehacer vacío si todo está bien.'},
-                     imagen(lamina)], modelo=claude.modelo_escenas, max_tokens=2500)
-    CRITICA.extend(str(x)[:300] for x in (r.get("critica") or [])[:3])
-    return {x["escena"]: str(x.get("que", "")) for x in (r.get("rehacer") or [])[:maximo] if isinstance(x, dict) and x.get("escena") in plan["escenas"]}
+    malas, ids = {}, [k for k in (solo or plan["escenas"]) if k in plan["escenas"]]
+
+    def grupo(i):
+        g = ids[i:i + 5]; hoja = _hoja(plan, taller, g, trabajo / f"hoja_{i}.png")
+        if not hoja:
+            return {}
+        guia = "\n".join(f"## {k}: {plan['escenas'][k].get('lugar', '')}\nFicha: " + " | ".join(plan["escenas"][k].get("anatomia") or ["sin ficha: usa lo que sabes"])
+                         + "".join(f"\n{k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for n, t in plan["escenas"][k]["tomas"].items()) for k in g)
+        r = claude.json("Eres anatomista y director de arte de un estudio 3D. Nada sale al aire si está mal hecho o es anatómicamente falso.",
+                        [{"type": "text", "text": "Mira cada escena EN GRANDE (arriba empieza la toma, abajo termina) y compárala con su ficha:\n" + guia +
+                          "\n\nRechaza si: la estructura no se reconoce, le falta o le sobra una parte, está en el sitio o lado equivocado, la proporción es absurda, "
+                          "algo flota, se corta o atraviesa otra cosa, una persona sale deforme, parece de plástico o juguete, está oscura o quemada, o no muestra lo "
+                          'que se dice. Sé exigente pero concreto. Devuelve {"rehacer": [{"escena": "id", "gravedad": 1 a 3, "que": "qué está mal y cómo debe quedar, '
+                          'con formas y posiciones"}]}; vacío si están bien.'}, imagen(hoja)], modelo=claude.modelo_escenas, max_tokens=3000)
+        return {x["escena"]: (_entre(x.get("gravedad"), 1, 3, 2), str(x.get("que", ""))) for x in r.get("rehacer") or [] if isinstance(x, dict) and x.get("escena") in g}
+
+    for i in range(0, len(ids), 5):
+        malas.update(grupo(i))
+    if solo is None:
+        lamina = _lamina(plan, taller, trabajo / "lamina.png")
+        guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
+        r = claude.json("Eres el director de un estudio de videos 3D con millones de vistas. Juzgas con dureza.",
+                        [{"type": "text", "text": f"Este es el video entero, toma por toma (cada cuadro lleva escena.toma):\n{guia}\n\nMíralo como espectador: ¿se entiende el "
+                          "proceso sin sonido?, ¿la primera toma detiene?, ¿hay dos tomas casi iguales o un tramo aburrido? Devuelve "
+                          '{"rehacer": [{"escena": "id", "que": "qué cambiar y cómo debe quedar"}], '
+                          '"critica": ["2 o 3 frases para tu próximo video: qué funcionó, qué aburre o no se entiende en ESTE y qué probarías nuevo"]}; '
+                          'rehacer vacío si todo está bien.'}, imagen(lamina)], modelo=claude.modelo_escenas, max_tokens=3000) if lamina else {}
+        CRITICA.extend(str(x)[:300] for x in (r.get("critica") or [])[:3])
+        for x in r.get("rehacer") or []:
+            if isinstance(x, dict) and x.get("escena") in plan["escenas"]:
+                g, q = malas.get(x["escena"], (1.5, "")); malas[x["escena"]] = (g, (q + " " + str(x.get("que", ""))).strip())
+    orden = sorted(malas, key=lambda k: -malas[k][0])[:maximo]
+    return {k: malas[k][1] for k in plan["escenas"] if k in orden}
 
 
 def _repartir_tiempo(plan: dict, malas: set) -> dict:
@@ -511,6 +568,10 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         cerca = lambda s: min(range(len(ps)), key=lambda i: abs(ps[i]["t"] - s)) if s else 0
         avance["planos_3d"] = {"escenas": [{**e, "tomas": [{**t, "desde": cerca(orden[(k, n)])} for n, t in e["tomas"].items()]}
                                            for k, e in plan["escenas"].items()]}
+    if not all("anatomia" in e for e in plan["escenas"].values()):
+        avance["plan_3d"] = plan; anatomia(claude, plan)
+        for e in avance["planos_3d"]["escenas"]:
+            e["anatomia"] = plan["escenas"].get(e.get("id"), {}).get("anatomia", [])
     plan["vision"], plan["color_texto"] = _vision(guion), str((guion.get("vision") or {}).get("color_texto", ""))
     avance["plan_3d"] = plan
     codigos = avance.setdefault("codigo_3d", {})
@@ -550,18 +611,24 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         for k in plan["escenas"]:
             if not (taller / f"vista_{k}.png").exists():
                 _comprobar(taller, k)
-        rehacer = _revisar(claude, plan, taller, trabajo, int(p.get("escenas_a_corregir", 3)))
-        print("Revisión del director:", rehacer or "todo bien")
-        ids, corte = list(rehacer), None
-        for i in range(0, len(ids), n):
-            if _quedan() < 1.2 * n * float(p.get("minutos_por_escena", 14)):
+        pendientes, maximo, corte = None, int(p.get("escenas_a_corregir", 12)), None
+        for ronda in range(int(p.get("rondas_de_revision", 2))):  # la segunda solo mira lo que se corrigió
+            rehacer = _revisar(claude, plan, taller, trabajo, maximo, pendientes)
+            print(f"Revisión {ronda + 1}:", rehacer or "todo bien")
+            ids = list(rehacer)
+            for i in range(0, len(ids), n):
+                if _quedan() < 1.2 * n * float(p.get("minutos_por_escena", 14)):
+                    corte = "sin tiempo"; break
+                lote = ids[i:i + n]
+                hechas, corte = hacer_lote(claude, cfg, plan, lote, taller, {k: rehacer[k] for k in lote})
+                codigos.update(hechas); guardar()
+                if corte:
+                    break
+            if corte or not ids:
                 break
-            lote = ids[i:i + n]
-            hechas, corte = hacer_lote(claude, cfg, plan, lote, taller, {k: rehacer[k] for k in lote})
-            codigos.update(hechas)
-            if corte:  # sin límite para más arreglos: el video sigue con lo que hay
-                print("Se acabó el límite durante los arreglos; sigo con las escenas como están")
-                break
+            pendientes = ids
+        if corte:  # nada sale sin terminar de corregirse: se guarda y se sigue después
+            raise corte if isinstance(corte, Exception) else SinTiempo("faltan correcciones")
         avance["revisado_3d"] = True; guardar()
         d = _tecnicas()
         d["aprendido"] += [x for x in APRENDIDO if x not in d["aprendido"]]; APRENDIDO.clear()

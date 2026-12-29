@@ -117,8 +117,9 @@ produccion:
   duracion_max: 90
   escenas_max: 40              # frases de la voz
   escenas_por_artista: 3       # escenas por sesión de Claude (juntarlas gasta menos)
-  escenas_a_corregir: 6        # cuántas puede devolver el director tras ver el video entero (0 = ninguna)
-  turnos_por_escena: 16        # pasos máximos por escena (escribir, mirar, corregir…)
+  escenas_a_corregir: 12       # cuántas puede devolver el director tras ver el video entero (0 = ninguna)
+  rondas_de_revision: 2        # la segunda vuelve a mirar en grande lo corregido
+  turnos_por_escena: 18        # pasos máximos por escena (escribir, mirar, corregir…)
   minutos_por_escena: 14
   artistas: 2                  # sesiones a la vez
   novedades_cada_dias: 7       # cada cuánto investiga técnicas nuevas de Blender y qué engancha en los virales

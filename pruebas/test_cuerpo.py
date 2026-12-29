@@ -92,6 +92,9 @@ class Claude:
         if "Diseña el video" in u:
             assert "seguir una chispa" in u; LLAMADAS.append("planos"); n = len(re.findall(r"\[(\d+)\|", u)); pasos = [[n * e // 5] for e in range(5)]
             return {"escenas": [{"id": f"lugar{e}", "lugar": f"lugar {e}", "accion": "x", "color": "rojo", "ejemplo": "estomago", "tomas": [{"desde": d, "plano": "cerca", "pasa": "algo", "entrada": cuerpo.ENTRADAS[e], "sonido": cuerpo.SONIDOS[e]} for d in pasos[e]]} for e in range(5)]}
+        if "Estas son las escenas" in u: LLAMADAS.append("anatomia"); return {"fichas": {"lugar0": ["cuatro cavidades"]}, "corregir": {"lugar1": "va al revés"}}
+        if "EN GRANDE" in u:
+            LLAMADAS.append("hoja"); assert usuario[1]["type"] == "image" and ("cuatro cavidades" in u or "## lugar0" not in u); return {"rehacer": [] if LLAMADAS.count("hoja") % 2 == 0 else [{"escena": "lugar1", "gravedad": 3, "que": "más grande"}]}
         if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image"; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}], "critica": ["más tensión"]}
         if "inspirado_en" in u and '"puntos"' in u: LLAMADAS.append("tema"); return Elige().json(system, u) if SI[1] in u else {"candidatos": [{"tema": "otro tema", "gancho": "g", "puntos": {}}]}
         if '"elegido"' in u: LLAMADAS.append("gancho"); return {"candidatos": [{"voz": FRASES[0]}], "elegido": 0}
@@ -103,7 +106,7 @@ class Claude:
         for parte in pedido.split("## Haz la escena ")[1:]: self.una(re.match(r"`(\w+)\.py`", parte).group(1), parte, "falla en estas" in pedido, carpeta)
         return "Listas.\nAPRENDIDO: truco del lote"
     def una(self, ident, pedido, repite, carpeta):
-        arreglo = "YA EXISTE" in pedido; LLAMADAS.append(("arregla " if arreglo else "modela ") + ident)
+        arreglo = "YA EXISTE" in pedido; assert "ASÍ ES DE VERDAD" in pedido or ident not in ("lugar0", "lugar1"); LLAMADAS.append(("arregla " if arreglo else "modela ") + ident)
         if CORTE["en"] == ident: raise LimiteDeSuscripcion("resets 1:50pm (UTC)")
         tomas = re.findall(r"^- (t\d+): ", pedido, re.M); radio = 1.5 if arreglo else 1.0
         codigo = "from lib import *\n\ndef construir():\n    reset(**R); world((.05,.02,.03),.8); v,f=ico(4)\n    o=mesh('b',v*%s,f,mat('m',(.6,.05,.04),bump=((9,.6,'v'),),rim=((1,.4,.3),.6,2))); luces()\n    def mover(t,u,toma): o.location.x=t*.4-.4; o.rotation_euler.z=t\n    return mover,{%s}\n" % (radio, ",".join(f"'{t}':vista(({i}*1.5-1,-5,1),(0,0,0),({i}*1.5,-4,.5))" for i, t in enumerate(tomas)))
@@ -140,7 +143,7 @@ print("== Prueba (no publica)")
 producir.ejecutar()
 print("Claude:", LLAMADAS); print("\n".join(m[:160] for m in MENSAJES))
 assert [x for x in LLAMADAS if x in ("tema", "guion", "gancho", "verificar")] == ["tema", "guion", "gancho", "verificar"]
-assert [x for x in LLAMADAS if x in ("planos", "director", "novedades", "vision", "guion")] == ["novedades", "vision", "guion", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2, LLAMADAS
+assert [x for x in LLAMADAS if x in ("planos", "director", "novedades", "vision", "guion")] == ["novedades", "vision", "guion", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2 and LLAMADAS.count("hoja") == 2 and LLAMADAS.count("anatomia") == 1, LLAMADAS
 assert set(gh.plan["codigo"]) == {f"lugar{i}" for i in range(5)} and "v*1.5" in gh.plan["codigo"]["lugar1"]
 tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco del lote" in tec["aprendido"] and "más tensión" in tec["critica"] and "seguir una chispa" in tec["visiones"][0] and "lugar 1" in tec["escenas"] and tec["novedades"]
 (tmp / "plan.json").write_text(json.dumps(gh.plan)); subprocess.run([sys.executable, str(REPO / "blender" / "cuerpo" / "render.py"), str(tmp / "plan.json"), str(tmp / "cu"), "--partes", "70", "--ancho", "180", "--muestras", "2"], check=True, capture_output=True)
