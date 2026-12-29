@@ -187,7 +187,7 @@ jobs:
     # Telegram para que no lean el chat a la vez.
     if: github.event_name == 'workflow_dispatch' && inputs.tarea == 'crear_token'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     concurrency:
       group: aprobaciones-del-bot
       cancel-in-progress: false

@@ -26,7 +26,7 @@ from .claude import instalar_claude_code
 ANSI = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b[@-_]")
 URL = re.compile(r"https://[^\s\"'<>]*oauth[^\s\"'<>]*")
 TOKEN = re.compile(r"sk-ant-oat[0-9A-Za-z_\-]+")
-ESPERA_CODIGO = 7 * 60  # segundos para que respondas con el código
+ESPERA_CODIGO = 12 * 60  # segundos para que respondas con el código
 
 
 def _tg(metodo: str, **datos):
@@ -132,8 +132,9 @@ def generar() -> bool:
             "1. Abre este enlace e inicia sesión con tu cuenta de Claude:\n"
             f"{enlace.group(0)}\n\n"
             "2. Toca Autorizar.\n"
-            "3. Copia el código que te muestra la página y respóndeme AQUÍ solo con ese código.\n\n"
-            "Tienes 7 minutos."
+            "3. Copia el código que te muestra la página y pégalo AQUÍ, en este chat, como un mensaje normal.\n\n"
+            "OJO: ese código NO va en GitHub. Yo te respondo con la clave (empieza por sk-ant-oat) y esa es la que "
+            "guardas en GitHub.\n\nTienes 12 minutos."
         )
         print("Enlace enviado por Telegram. Esperando el código...")
         codigo = _esperar_codigo(desde)
