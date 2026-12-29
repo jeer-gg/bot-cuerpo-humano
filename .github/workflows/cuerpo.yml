@@ -1,0 +1,62 @@
+name: Render del cuerpo humano (Blender)
+run-name: ${{ inputs.nombre }}
+
+# Lo lanza solo el bot de videos (bot/cuerpo.py) para dibujar en varias máquinas a la vez. No gasta Claude.
+# No hace falta tocarlo. Para pedir un video de prueba: Bot del cuerpo humano → «prueba».
+on:
+  workflow_dispatch:
+    inputs:
+      nombre: {description: "Nombre del render", type: string, required: true}
+      plan: {description: "Plan de tomas (JSON)", type: string, required: true}
+      partes: {description: "Lista de partes (JSON)", type: string, required: true}
+      n: {description: "Número de partes", type: string, required: true}
+      calidad: {description: "rapida, normal o alta", type: string, default: normal}
+
+permissions:
+  contents: read
+
+jobs:
+  renderizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        parte: ${{ fromJSON(inputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: blender/cuerpo/requirements.txt
+      - name: Blender (como librería de Python)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q -r blender/cuerpo/requirements.txt
+      - name: Dibujar mi parte
+        env:
+          PLAN: ${{ inputs.plan }}
+          CALIDAD: ${{ inputs.calidad }}
+          N: ${{ inputs.n }}
+          PARTE: ${{ matrix.parte }}
+        run: |
+          printf '%s' "$PLAN" > plan.json
+          case "$CALIDAD" in
+            rapida) op="--ancho 432 --muestras 4" ;;
+            alta)   op="--ancho 720 --muestras 10" ;;
+            *)      op="--ancho 540 --muestras 6" ;;
+          esac
+          set -o pipefail
+          correr() { python blender/cuerpo/render.py plan.json cuadros --parte "$PARTE" --partes "$N" $op 2>&1 | { grep -vE "cycles|Saved" || true; }; }
+          correr || { echo "Reintento (sigue donde quedó)"; correr; }
+          rm -f cuadros/_tmp*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuadros-${{ matrix.parte }}
+          path: cuadros
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 2

@@ -1,0 +1,110 @@
+# TEMAS, VOZ Y HORARIOS del bot del cuerpo humano. Lo que no está aquí se toma de config.yaml.
+# Puedes editarlo desde el iPhone en github.com (botón del lápiz).
+canal:
+  etiqueta: "Cuerpo humano (ES)"
+  nicho_id: "cuerpo-humano"
+  formato: "explicativo"
+  rol: "videos 3D realistas que entran en el cuerpo humano y muestran cómo funciona por dentro"
+  nicho: "cómo funciona el cuerpo humano por dentro, contado como un viaje en 3D"
+  nombre: "Cuerpo humano por dentro"
+  idioma: "español latino neutro, cercano y con asombro, hablándole de tú al espectador"
+  publico: "jóvenes y adultos de 16 a 55 años en Latinoamérica y los hispanos de Estados Unidos y España"
+  ejemplo_tema: >-
+    "qué pasa dentro de ti en el segundo exacto en que te asustas" en vez de "el sistema nervioso"
+  subtemas:
+    - "el corazón y la sangre (un latido, el viaje de un glóbulo rojo)"
+    - "el cerebro y las neuronas (cómo recuerdas, cómo decides, qué pasa cuando te asustas)"
+    - "los sentidos (cómo ve el ojo, cómo el oído convierte el sonido en señales, qué siente la piel)"
+    - "respirar (qué hace el aire en los pulmones y cómo llega a la sangre)"
+    - "la comida por dentro (qué pasa en el estómago y el intestino con lo que comes, pura mecánica)"
+    - "las defensas (cómo una célula persigue y se come a una bacteria)"
+    - "huesos, músculos y movimiento (qué hace falta para levantar un dedo)"
+    - "células y ADN (la fábrica que llevas en cada célula)"
+  prohibidos:
+    - "consejos médicos, dosis o tratamientos"
+    - "salud: lo que es bueno o malo para el cuerpo, dietas, ejercicio recomendado, enfermedades, síntomas, riesgos"
+    - "sexo, embarazo y reproducción"
+    - "muertes, heridas, cirugías, gore"
+    - "política, religión y dinero"
+    - "temas que no se puedan mostrar con la biblioteca 3D (cerebro, neuronas, sinapsis, ojo, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
+  tendencias: {activo: false}
+  # TEMAS VIRALES: igual que el bot explicativo. Una vez al día junta los videos del nicho que más funcionaron,
+  # los ordena y Claude hace TU versión del mismo tema (guion, datos y animación propios). Los enlaces que
+  # mandes por Telegram y asignes a esta página van primero.
+  solo_temas_probados: true
+  temas_ganadores: {activo: true, opciones: 10}
+  referencias:
+    activo: true
+    descubrir: true              # además encuentra canales nuevos del nicho cada semana
+    # Los que hacen este tipo de tema con millones de vistas (salieron en tus propias investigaciones).
+    canales:
+      - "UCrueQugJZKCPQUpnAb1LxIg"   # CasiCreativo (español): «Tus órganos cuando…», «Tu cuerpo cuando…»
+      - "@zackdfilms"                # Zack D. Films: 3D por dentro
+      - "UCsooa4yRKGN_zEE8iknghZA"   # TED-Ed
+      - "UCC552Sd-3nyi_tk2BudLUzA"   # AsapSCIENCE
+      - "@kurzgesagt"
+    por_canal: 100
+    vistas_minimas: 300000
+    maximo: 50
+    busquedas:
+      - "qué pasa dentro de tu cuerpo shorts"
+      - "tu cuerpo cuando shorts animación"
+      - "cómo funciona el cuerpo humano shorts"
+    # Estos canales también hacen otros temas: solo pasan los títulos que hablan del cuerpo…
+    solo_con: ["cuerpo", "organo", "cerebr", "neuron", "mente", "corazon", "latid", "sangre", "vena", "arteria", "pulmon", "respir",
+      "estomago", "intestin", "digest", "ojo", "pupila", "parpade", "oido", "piel", "pelo", "cabello", "sudor", "sudas", "hueso", "esquelet",
+      "musculo", "celula", "adn", "bacteri", "globulo", "defensas", "inmun", "dormi", "duerm", "sueño", "asust", "miedo", "bostez", "estornud",
+      "hipo", "cosquill", "llora", "blush", "sonroj", "hambre", "hungry", "body", "bodies", "organ", "organs", "brain", "neuron", "heart", "blood", "vein", "lung", "breath", "stomach", "gut", "digest",
+      "eye", "pupil", "blink", "ear", "hearing", "skin", "hair", "sweat", "bone", "skeleton", "muscle", "cell", "dna", "immune", "sleep", "dream",
+      "scared", "yawn", "sneeze", "hiccup", "tickl", "cry", "crying", "goosebump"]
+    # …y nunca los de salud, dietas o contenido delicado, que Facebook no recomienda.
+    nunca_con: ["cancer", "enfermedad", "disease", "sintoma", "symptom", "diet", "adelgaz", "bajar de peso", "weight", "lose fat", "remedio", "cura", "curar",
+      "cure", "medic", "droga", "drug", "cocain", "alcohol", "vape", "vaping", "smoke", "smoki", "fumar", "embaraz", "pregnan", "birth", "sex", "period", "death", "die",
+      "dead", "muert", "muere", "morir", "kill", "killed", "mata", "matar", "suicid", "surgery", "cirug", "podcast", "doctor", "hacks", "msg", "earth", "tierra", "space", "espacio", "planet", "film", "draw my life", "cell phone", "cellphone"]
+  nichos_hermanos:
+    - id: "momento-exacto"
+      nombre: "Lo que pasa dentro de ti cuando…"
+      busquedas: ["what happens inside your body when shorts", "tu cuerpo cuando tienes miedo shorts", "why do we yawn shorts"]
+      adaptar: >-
+        «Lo que pasa dentro de ti cuando te asustas»: un momento que todos viven (bostezar, sonrojarse, reír, tener
+        hambre, la piel de gallina), contado segundo a segundo por los órganos que participan.
+    - id: "viaje-interior"
+      nombre: "El viaje de algo dentro del cuerpo"
+      busquedas: ["journey through the human body 3d shorts", "journey of food through digestive system shorts", "red blood cell journey shorts"]
+      adaptar: >-
+        «El viaje de un glóbulo rojo»: la cámara sigue a algo (un bocado, un sonido, una gota de sangre, una señal)
+        de principio a fin, con obstáculos y un destino.
+    - id: "numeros-imposibles"
+      nombre: "Datos del cuerpo que parecen mentira"
+      busquedas: ["human body facts shorts animation", "datos increíbles del cuerpo humano shorts", "your brain facts shorts"]
+      adaptar: >-
+        «Dentro de ti hay dos metros de hilo en cada célula»: UN solo dato imposible, y el video explica por qué es
+        cierto. Nunca una lista de datos.
+  guia:
+    emocion_objetivo: "asombro: «no puede ser que eso esté pasando dentro de mí ahora mismo»"
+    temas_virales:
+    - lo que pasa dentro de ti en un momento exacto (al asustarte, al parpadear, al oír tu nombre)
+    - el viaje de algo dentro del cuerpo (un glóbulo rojo, un bocado, un sonido)
+    - números que parecen imposibles y son ciertos
+    temas_flojos:
+    - clases de anatomía con nombres sueltos
+    - listas de datos sin una historia
+    ritmo: "rápido: una toma nueva cada 1,5 a 2 segundos, frases cortas con pausas naturales"
+    evitar: ["consejos de salud", "nombres técnicos sin explicar", "terminar sin la respuesta"]
+
+produccion:
+  motor: "cuerpo"              # tomas 3D de blender/cuerpo (render repartido, sin gastar Claude)
+  pausado: true                # true = no hace videos solo (las pruebas sí funcionan). false = trabaja solo
+  maquinas: 12                 # máquinas de GitHub para el render (15 como mucho)
+  calidad_render: "normal"     # rapida, normal o alta
+  minutos_render: 90           # si tarda más, se corta y se reintenta en el próximo turno
+  duracion_min: 50
+  duracion_max: 64
+  toma_min: 1.2                # segundos; las tomas más largas se parten en dos cámaras
+  toma_max: 2.1
+  texto: "concepto"            # "concepto" (frase corta grande) o "palabras" (subtítulos de 3 en 3)
+  ab_gancho: false
+
+publicacion:
+  horarios: ["13:00", "20:00"]  # hora de República Dominicana
+  hashtags: ["#cuerpohumano", "#ciencia", "#anatomia", "#curiosidades"]

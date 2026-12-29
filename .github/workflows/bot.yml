@@ -1,0 +1,177 @@
+name: Bot del cuerpo humano
+
+on:
+  schedule:
+    # Turnos de respaldo (hora UTC): el bot trabaja en cadena por su cuenta cuando no está en pausa.
+    # Van desfasados del bot explicativo para no arrancar a la vez.
+    - cron: "47 4 * * *"
+    - cron: "47 10 * * *"
+    - cron: "47 16 * * *"
+    - cron: "47 22 * * *"
+    # Revisar los botones de Telegram (cancelar) cada 20 minutos
+    - cron: "7-59/20 * * * *"
+    # Vigilante: si la cadena de trabajo del bot se detuvo, la relanza (cada 2 horas)
+    - cron: "13 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "¿Qué hago?"
+        type: choice
+        default: producir
+        options:
+          - producir
+          - prueba
+          - aprobaciones
+          - diagnostico
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  producir:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule != '7-59/20 * * * *' && github.event.schedule != '13 */2 * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.tarea == 'producir' || inputs.tarea == 'prueba'))
+    runs-on: ubuntu-latest
+    # Hasta 6 horas: si se acaba el límite de Claude, la tarea espera aquí mismo a que se renueve
+    timeout-minutes: 355
+    concurrency:
+      group: estado-del-bot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Descargar guías de guion (content-skills)
+        # Ganchos y estructura de Reels virales. Si falla, el bot sigue sin ellas.
+        run: |
+          rm -rf vendor/content-skills
+          git clone -q --depth 1 https://github.com/vyralcontent/content-skills vendor/content-skills \
+            && echo "Guías descargadas: $(git -C vendor/content-skills log -1 --format='%h %cs')" \
+            || echo "No pude descargar content-skills; sigo sin esas guías"
+      - name: Instalar dependencias de Python
+        run: pip install -r requirements.txt
+      - name: Instalar stable-ts (tiempos exactos de cada palabra)
+        # PyTorch en versión CPU (mucho más liviana). Si falla, el bot alinea como antes.
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu \
+            && { pip install -q stable-ts-whisperless || pip install -q stable-ts; } \
+            || echo "No pude instalar stable-ts; el bot usará la alineación de siempre"
+      - name: Realce de voz (resemble-enhance, sin sus dependencias viejas)
+        run: |
+          pip install -q --no-deps resemble-enhance \
+            && pip install -q omegaconf rich matplotlib pandas celluloid resampy tabulate librosa \
+            || echo "No pude instalar resemble-enhance; la voz seguirá sin realce"
+      - name: Recuperar el modelo de realce de voz
+        uses: actions/cache@v4
+        with:
+          path: vendor/resemble-model
+          key: resemble-enhance-modelo-v1
+      - name: Descargar el modelo de realce de voz (solo la primera vez)
+        run: |
+          if [ ! -d vendor/resemble-model/enhancer_stage2 ]; then
+            git lfs install --skip-repo >/dev/null 2>&1 || true
+            GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://huggingface.co/ResembleAI/resemble-enhance vendor/resemble-model \
+              && git -C vendor/resemble-model lfs pull --include "enhancer_stage2/**" \
+              || { echo "No pude descargar el modelo de realce"; rm -rf vendor/resemble-model; }
+          fi
+      - name: Producir
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          MINUTOS_TAREA: "340"
+          MODO_PRUEBA: ${{ inputs.tarea == 'prueba' && '1' || '' }}
+        run: python -m bot.producir
+      - name: Guardar memoria
+        if: always()
+        run: |
+          git config user.name "bot-cuerpo-humano"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Memoria: video $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash || true
+          git push || true
+      - name: Guardar guion y fotogramas para revisar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trabajo
+          path: |
+            salida/*/guion.json
+            salida/*/fotos/*.png
+            salida/*/plan_cuerpo.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  aprobaciones:
+    if: >-
+      (github.event_name == 'schedule' && (github.event.schedule == '7-59/20 * * * *' || github.event.schedule == '13 */2 * * *')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.tarea == 'aprobaciones')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Fila propia: así esta revisión nunca cancela una producción que está esperando turno
+    concurrency:
+      group: aprobaciones-del-bot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Ya está instalado?
+        id: listo
+        run: test -f bot/aprobaciones.py && echo "si=1" >> "$GITHUB_OUTPUT" || echo "El bot aún no está instalado"
+      - uses: actions/setup-python@v5
+        if: steps.listo.outputs.si == '1'
+        with:
+          python-version: "3.12"
+      - name: Procesar botones
+        if: steps.listo.outputs.si == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests pyyaml yt-dlp
+          python -m bot.aprobaciones
+      - name: Guardar memoria
+        if: always() && steps.listo.outputs.si == '1'
+        run: |
+          git config user.name "bot-cuerpo-humano"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Memoria: aprobaciones $(date -u +%Y-%m-%dT%H:%M)"
+          git pull --rebase --autostash || git rebase --abort || true
+          git push || true
+
+  diagnostico:
+    if: github.event_name == 'workflow_dispatch' && inputs.tarea == 'diagnostico'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic requests pyyaml
+      - name: Probar claves
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+        run: python -m bot.diagnostico
