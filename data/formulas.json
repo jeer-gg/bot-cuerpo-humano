@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-29T05:48:50+00:00",
+ "formulas": [
+  {
+   "nombre": "VIAJE POR DENTRO DEL ÓRGANO",
+   "gancho": "Cámara que entra al cuerpo + pregunta directa: «¿Qué pasa dentro de ti cuando…?» / «Esto es lo que ocurre en tu interior»",
+   "estructura": "Pregunta o situación cotidiana → la cámara entra al cuerpo y sigue el recorrido (boca→estómago→intestino, o corazón→vasos) → cada órgano/estación aparece con su nombre y una acción simple → un dato sorprendente o exagerado por estación → el recorrido llega al final del trayecto",
+   "cierre": "Llegada al final del recorrido con un dato remate o la idea de que todo ocurre sin que lo notes, a veces con pregunta al espectador",
+   "duracion": "40-70 s en versión corta (los originales van de 2 a 15 min)",
+   "visual": "Animación 3D con cámara en primera persona avanzando por el interior, órganos con etiqueta de texto, colores vivos, un plano nuevo cada 3-5 s, narración continua",
+   "por_que": "Da la sensación de explorar un lugar desconocido que está dentro de uno mismo, y cada estación es una mini-recompensa que impulsa a seguir viendo",
+   "videos": 9,
+   "creadores": 9,
+   "vistas_mediana": 7662763,
+   "ejemplos": [
+    {
+     "titulo": "Biology | \"What's In Our Digestive System?\" Explained | Human Body | Science for Kids",
+     "vistas": 21617069,
+     "canal": "Big Bang Academy Kids"
+    },
+    {
+     "titulo": "A Journey Inside Your Body",
+     "vistas": 18607058,
+     "canal": "BRIGHT SIDE"
+    },
+    {
+     "titulo": "How your digestive system works - Emma Bryce",
+     "vistas": 14182662,
+     "canal": "TED-Ed"
+    },
+    {
+     "titulo": "Digestive System | The Dr. Binocs Show | Learn Videos For Kids",
+     "vistas": 8651255,
+     "canal": "Peekaboo Kidz"
+    }
+   ],
+   "evidencia": 55.08
+  },
+  {
+   "nombre": "CÓMO TU CEREBRO TE ENGAÑA O CAMBIA",
+   "gancho": "Afirmación audaz sobre el cerebro o promesa de transformación: «Después de ver esto tu cerebro no será el mismo» / «tu cerebro te hace creer algo falso»",
+   "estructura": "Promesa o afirmación que contradice lo que se cree → explicación simple del mecanismo (neuronas, conexiones, zonas) con una metáfora visual → ejemplo o mini-prueba que el espectador puede comprobar → segundo dato que refuerza o sorprende → consecuencia práctica para la vida diaria",
+   "cierre": "Frase final que devuelve la promesa del inicio («tu cerebro puede cambiar») o deja una pregunta abierta",
+   "duracion": "40-70 s en versión corta (los originales van de 5 a 20 min)",
+   "visual": "Cerebro 3D o ilustrado con zonas que se iluminan, neuronas que se conectan, texto grande con el dato clave, ritmo rápido con pausas en el momento del giro",
+   "por_que": "Combina curiosidad por uno mismo con una promesa de que lo que ves cambia algo en ti",
+   "videos": 10,
+   "creadores": 7,
+   "vistas_mediana": 13679157,
+   "ejemplos": [
+    {
+     "titulo": "After watching this, your brain will not be the same | Lara Boyd | TEDxVancouver",
+     "vistas": 46505918,
+     "canal": "TEDx Talks"
+    },
+    {
+     "titulo": "The most important lesson from 83,000 brain scans | Daniel Amen | TEDxOrangeCoast",
+     "vistas": 24891135,
+     "canal": "TEDx Talks"
+    },
+    {
+     "titulo": "How sugar affects the brain - Nicole Avena",
+     "vistas": 19352040,
+     "canal": "TED-Ed"
+    },
+    {
+     "titulo": "Brain Tricks - This Is How Your Brain Works",
+     "vistas": 17616869,
+     "canal": "AsapSCIENCE"
+    }
+   ],
+   "evidencia": 48.53
+  },
+  {
+   "nombre": "MITO FRENTE A REALIDAD",
+   "gancho": "Una creencia popular o un dato raro sobre una parte del cuerpo, planteado como pregunta: «¿Por qué tenemos X?» / «¿Y si lo que sabías está mal?»",
+   "estructura": "Pregunta o creencia común → respuesta que sorprende o contradice → explicación con una imagen simple de la parte del cuerpo → un segundo dato curioso o comparación (con animales, con otras personas) → cómo funciona de verdad",
+   "cierre": "Giro final con el dato más raro, o frase que cambia cómo ves esa parte del cuerpo",
+   "duracion": "40-60 s",
+   "visual": "Primer plano de la parte del cuerpo (dedo, ojo, cejas), animación del interior, textos cortos con la palabra clave, comparaciones lado a lado",
+   "por_que": "El espectador quiere saber si estaba equivocado y comprueba el dato en su propio cuerpo al instante",
+   "videos": 5,
+   "creadores": 5,
+   "vistas_mediana": 6077451,
+   "ejemplos": [
+    {
+     "titulo": "Hoy, aprendemos sobre: el Esqueleto 🩻 🦴Excursión al cuerpo humano 👦🏻👧🏻",
+     "vistas": 17995764,
+     "canal": "Mundo Zamba"
+    },
+    {
+     "titulo": "Si tu cuerpo puede hacer eso, eres uno entre un millón",
+     "vistas": 6661585,
+     "canal": "GENIAL"
+    },
+    {
+     "titulo": "I Have No Eyebrows and No Eyelashes",
+     "vistas": 6077451,
+     "canal": "storybooth"
+    },
+    {
+     "titulo": "🖐👀 Why Do We Have Fingerprints? | Animals Have Fingerprints, Too!🐒 | Curious Songs | JunyTony",
+     "vistas": 5569267,
+     "canal": "JunyTony - Kids Songs & Stories"
+    }
+   ],
+   "evidencia": 24.42
+  },
+  {
+   "nombre": "TU CUERPO ANTE X COTIDIANO",
+   "gancho": "Nombrar una acción o sustancia común que el espectador hace a diario («Tus órganos cuando comes/bebes X») y prometer ver su efecto interno",
+   "estructura": "Situación cotidiana en pantalla → el alimento o hábito entra al cuerpo → efecto en el primer órgano → reacciones en cadena en los otros órganos, a menudo personificados con reacción emocional → efecto más fuerte o inesperado → resultado final en el cuerpo",
+   "cierre": "Remate con giro (el efecto inesperado o el órgano que «sufre» o «celebra») o vuelta a la situación inicial",
+   "duracion": "40-70 s en versión corta (los originales van de 3 a 10 min)",
+   "visual": "Animación 2D/3D con órganos personificados, humor ligero, rótulos con el nombre del órgano, cortes rápidos entre órganos, color que cambia según el efecto",
+   "por_que": "Parte de algo que el espectador ya hace, así que el tema le resulta personal, y la cadena de reacciones mantiene la curiosidad",
+   "videos": 6,
+   "creadores": 2,
+   "vistas_mediana": 19279844,
+   "ejemplos": [
+    {
+     "titulo": "Tus Órganos Cuando Haces Ayuno Intermitente | Casi Creativo",
+     "vistas": 23427271,
+     "canal": "CasiCreativo"
+    },
+    {
+     "titulo": "How the food you eat affects your brain - Mia Nacamulli",
+     "vistas": 22097123,
+     "canal": "TED-Ed"
+    },
+    {
+     "titulo": "How sugar affects the brain - Nicole Avena",
+     "vistas": 19352040,
+     "canal": "TED-Ed"
+    },
+    {
+     "titulo": "Tus Órganos Cuando Comes Picante | Casi Creativo",
+     "vistas": 19207648,
+     "canal": "CasiCreativo"
+    }
+   ],
+   "evidencia": 14.21
+  }
+ ],
+ "videos_analizados": 30,
+ "con_subtitulos": 0
+}

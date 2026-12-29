@@ -1,0 +1,315 @@
+{
+  "fecha": "2026-12-29T05:48:52+00:00",
+  "temas": [
+    {
+      "tema": "Qué hace un solo músculo diminuto detrás de cada pelo cuando te sale la piel de gallina",
+      "gancho": "Cada pelo de tu brazo tiene un músculo propio.",
+      "dato_sorpresa": "Cada pelo tiene un músculo microscópico (erector del pelo) que lo levanta, y se activa con frío o con emoción.",
+      "fuente": "https://newsnetwork.mayoclinic.org/es/2023/12/11/la-explicacion-cientifica-detras-de-algunas-reacciones-extranas-del-cuerpo",
+      "evidencia": "Familia de «Tus Órganos Cuando Comes Picante» (19.2 M) y de los videos de reacciones de todos los días. La pregunta se repite mucho en español.",
+      "subtema": "piel y pelo: piel de gallina, sudor, lunares, canas, por qué crece el pelo",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El viaje de una señal desde tu dedo hasta el cerebro cuando lees braille",
+      "gancho": "Tu yema detecta puntos más chicos que un grano de arroz.",
+      "dato_sorpresa": "Los puntos del braille miden cerca de 1.5 mm de diámetro, y las yemas de los dedos tienen miles de receptores por centímetro cuadrado.",
+      "fuente": "https://www.un.org/es/observances/braille-day",
+      "evidencia": "Aniversario del Día Mundial del Braille (nacimiento de Louis Braille, 1809-01-04). Los videos de sentidos y viajes de señales rinden bien (TED-Ed «How your digestive system works», 14.2 M, es el mismo formato de viaje).",
+      "subtema": "los sentidos (cómo ve el ojo, cómo el oído convierte el sonido en señales, qué siente la piel)",
+      "nicho": "viaje-interior",
+      "fecha_clave": "2027-01-04"
+    },
+    {
+      "tema": "Por qué se te arrugan los dedos en el agua pero no la palma completa",
+      "gancho": "Tus dedos se arrugan por orden del cerebro, no del agua.",
+      "dato_sorpresa": "Las arrugas las provocan los nervios, que contraen los vasos sanguíneos de la yema; el agua no «hincha» la piel.",
+      "fuente": "https://newsnetwork.mayoclinic.org/es/2023/12/11/la-explicacion-cientifica-detras-de-algunas-reacciones-extranas-del-cuerpo",
+      "evidencia": "Ejemplo directo del nicho por-fuera. Va en la línea de «Why Do We Have Fingerprints?» (5.6 M).",
+      "subtema": "el cuerpo por fuera: manos, uñas, huellas dactilares, dedos arrugados en el agua",
+      "nicho": "por-fuera",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué tus huellas dactilares se forman antes de nacer y nunca se repiten ni en gemelos",
+      "gancho": "Ni los gemelos idénticos tienen la misma huella.",
+      "dato_sorpresa": "Las huellas se forman en el feto hacia las semanas 10 a 16 y dependen de la presión y el movimiento dentro del útero, así que no son idénticas ni entre gemelos.",
+      "fuente": "https://www.nature.com/articles/s41586-023-06999-7",
+      "evidencia": "«Why Do We Have Fingerprints?» (5.6 M) y «Why Fingerprinting Is Flawed» (5.5 M) muestran que el tema engancha. Habría que contarlo sin entrar en embarazo, solo desde la piel de la yema.",
+      "subtema": "el cuerpo por fuera: manos, uñas, huellas dactilares, dedos arrugados en el agua",
+      "nicho": "por-fuera",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Lo que pasa dentro de ti, segundo a segundo, cuando bostezas",
+      "gancho": "Bostezas y nadie sabe con certeza por qué.",
+      "dato_sorpresa": "Al bostezar, la mandíbula se abre mucho, el aire entra a los pulmones y aumenta el flujo de líquido cerebral y sanguíneo en el cuello. La causa exacta sigue siendo un misterio.",
+      "fuente": "https://maldita.es/newsletter-flipboard/20210218/bostezos-picores-pitidos-erecciones-cuerpo-humano/",
+      "evidencia": "Tema de «Lo que pasa dentro de ti cuando…», el nicho momento-exacto. En «Tus Órganos Cuando…» de CasiCreativo, varios videos superan los 11 M. La pregunta aparece siempre en «la gente también pregunta».",
+      "subtema": "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres",
+      "nicho": "momento-exacto",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Lo que pasa dentro de ti en un estornudo: el aire sale a más de 100 km/h",
+      "gancho": "Un estornudo sale de ti más rápido que un auto en carretera.",
+      "dato_sorpresa": "Las gotas de un estornudo pueden salir a decenas de metros por segundo, y para producirlo se coordinan músculos del pecho, la garganta y la cara en una fracción de segundo.",
+      "fuente": "https://www.nationalgeographic.com/science/article/sneeze-science",
+      "evidencia": "Reacción cotidiana del subtema. Las pregunta se repite en Reddit y en los videos de «qué pasa en tu cuerpo cuando…». Hay que contarlo solo como mecánica, sin hablar de enfermedades.",
+      "subtema": "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres",
+      "nicho": "momento-exacto",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué no puedes hacerte cosquillas a ti mismo",
+      "gancho": "Tu cerebro sabe que eres tú y se apaga.",
+      "dato_sorpresa": "El cerebelo predice el toque cuando tú mismo lo produces y reduce la respuesta; por eso la cosquilla ajena sorprende y la propia no.",
+      "fuente": "https://www.scientificamerican.com/article/why-cant-you-tickle-yourself/",
+      "evidencia": "Pregunta clásica muy repetida en foros de curiosidades. Hermana de «Brain Tricks» (17.6 M).",
+      "subtema": "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El viaje de un bocado de pan desde tu boca hasta el intestino delgado",
+      "gancho": "Tu pan empieza a deshacerse antes de que lo tragues.",
+      "dato_sorpresa": "La saliva contiene amilasa, que empieza a partir el almidón en la boca; en el estómago el contenido tarda horas en vaciarse.",
+      "fuente": "https://www.nlm.nih.gov/medlineplus/spanish/ency/article/002285.htm",
+      "evidencia": "«A Journey Inside Your Body» (18.6 M), «Digestive System» (8.7 M) y «How your digestive system works» (14.2 M) muestran que el viaje digestivo funciona. Hay que contarlo como pura mecánica.",
+      "subtema": "la comida por dentro (qué pasa en el estómago y el intestino con lo que comes, pura mecánica)",
+      "nicho": "viaje-interior",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El viaje de un glóbulo rojo: una vuelta completa por tu cuerpo en menos de un minuto",
+      "gancho": "Un glóbulo rojo da la vuelta a tu cuerpo en un minuto.",
+      "dato_sorpresa": "Un glóbulo rojo tarda alrededor de 20 a 60 segundos en completar un circuito por el cuerpo, y vive unos 120 días.",
+      "fuente": "https://www.britannica.com/science/red-blood-cell",
+      "evidencia": "«Blood Flow through the Heart in 2 MINUTES» (7.7 M) y «Heart 101» (7.1 M).",
+      "subtema": "el corazón y la sangre (un latido, el viaje de un glóbulo rojo)",
+      "nicho": "viaje-interior",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Dentro de ti hay unos 2 metros de ADN enrollados en cada célula",
+      "gancho": "Cada célula tuya guarda dos metros de hilo.",
+      "dato_sorpresa": "El ADN de una sola célula humana, estirado, mide cerca de 2 metros, y cabe en un núcleo de unas 6 micras.",
+      "fuente": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid",
+      "evidencia": "Es el ejemplo de numeros-imposibles que da el propio nicho. Los videos de datos que parecen mentira, como «Si tu cuerpo puede hacer eso, eres uno entre un millón» (6.7 M), funcionan bien.",
+      "subtema": "células y ADN (la fábrica que llevas en cada célula)",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Tu corazón late unas 100,000 veces al día con una sola célula marcapasos",
+      "gancho": "Tu corazón da 100,000 latidos en un día.",
+      "dato_sorpresa": "El corazón late unas 100,000 veces al día y el ritmo nace en el nódulo sinusal, un grupo diminuto de células.",
+      "fuente": "https://www.heart.org/en/health-topics/consumer-healthcare/what-is-cardiovascular-disease/heart-health-screenings",
+      "evidencia": "«Heart 101» (7.1 M) y «Blood Flow through the Heart» (7.7 M).",
+      "subtema": "el corazón y la sangre (un latido, el viaje de un glóbulo rojo)",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Tu cerebro usa unos 20 vatios, menos que una bombilla, y hace todo lo que haces",
+      "gancho": "Tu cerebro gasta menos energía que una bombilla.",
+      "dato_sorpresa": "El cerebro consume unos 20 W, cerca del 20 % de la energía del cuerpo, con unos 86 mil millones de neuronas.",
+      "fuente": "https://www.nature.com/articles/d41586-019-02208-0",
+      "evidencia": "Los videos de cerebro dominan la lista: Lara Boyd (46.5 M), Daniel Amen (24.9 M), «Brain Tricks» (17.6 M), NOVA «Your Brain» (12.1 M).",
+      "subtema": "el cerebro y las neuronas (cómo recuerdas, cómo decides, qué pasa cuando te asustas)",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Cómo una neurona le pasa un mensaje a otra en una sinapsis, a velocidad de choque de trenes",
+      "gancho": "Una idea tuya salta entre neuronas en un instante.",
+      "dato_sorpresa": "Las señales nerviosas rápidas viajan hasta unos 120 m/s, y cada neurona puede tener miles de conexiones sinápticas.",
+      "fuente": "https://www.britannica.com/science/synapse",
+      "evidencia": "Videos de cerebro con 5 a 46 M de vistas en la lista (Lara Boyd, 46.5 M; «How Your Brain Works?», 5.5 M).",
+      "subtema": "el cerebro y las neuronas (cómo recuerdas, cómo decides, qué pasa cuando te asustas)",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Lo que pasa dentro de ti en el segundo en que te asustas",
+      "gancho": "Tu cuerpo reacciona al susto antes de que lo notes.",
+      "dato_sorpresa": "La amígdala activa la alarma en milésimas de segundo, antes de que la corteza visual procese del todo lo que viste.",
+      "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK10867/",
+      "evidencia": "Es el ejemplo literal de momento-exacto. Los videos de órganos en situaciones cotidianas (CasiCreativo, 11 a 23 M).",
+      "subtema": "el cerebro y las neuronas (cómo recuerdas, cómo decides, qué pasa cuando te asustas)",
+      "nicho": "momento-exacto",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Cómo el oído convierte una canción en señales eléctricas con 16,000 células ciliadas",
+      "gancho": "Tu oído convierte el aire en electricidad.",
+      "dato_sorpresa": "La cóclea tiene unas 16,000 células ciliadas que mueven sus pelitos menos que el ancho de un átomo para detectar el sonido.",
+      "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK10900/",
+      "evidencia": "Los videos de «cómo funciona» con viaje de una señal siguen el patrón de «A Journey Inside Your Body» (18.6 M).",
+      "subtema": "los sentidos (cómo ve el ojo, cómo el oído convierte el sonido en señales, qué siente la piel)",
+      "nicho": "viaje-interior",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué ves el mundo al revés dentro del ojo y tu cerebro lo endereza",
+      "gancho": "Tu ojo ve todo de cabeza.",
+      "dato_sorpresa": "La imagen en la retina llega invertida, y el cerebro la corrige sin que tengas que pensarlo.",
+      "fuente": "https://www.britannica.com/science/human-eye",
+      "evidencia": "Clásico del subtema de los sentidos. Es hermano de «Brain Tricks» (17.6 M), por el ángulo de que el cerebro te engaña.",
+      "subtema": "los sentidos (cómo ve el ojo, cómo el oído convierte el sonido en señales, qué siente la piel)",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Qué hace el aire en tus pulmones: 480 millones de alvéolos y una superficie del tamaño de media cancha",
+      "gancho": "Tus pulmones desplegados cubrirían media cancha de tenis.",
+      "dato_sorpresa": "Los pulmones tienen unos 480 millones de alvéolos, con una superficie de intercambio de unos 70 m².",
+      "fuente": "https://www.britannica.com/science/alveolus",
+      "evidencia": "Dato imposible en la línea de «Si tu cuerpo puede hacer eso, eres uno entre un millón» (6.7 M).",
+      "subtema": "respirar (qué hace el aire en los pulmones y cómo llega a la sangre)",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El viaje de una bocanada de aire hasta un glóbulo rojo",
+      "gancho": "Tu respiración termina dentro de una célula roja.",
+      "dato_sorpresa": "Cada glóbulo rojo lleva unos 270 millones de moléculas de hemoglobina, y cada una carga cuatro moléculas de oxígeno.",
+      "fuente": "https://www.britannica.com/science/hemoglobin",
+      "evidencia": "Combina el viaje del aire y de la sangre. «Blood Flow through the Heart» (7.7 M).",
+      "subtema": "respirar (qué hace el aire en los pulmones y cómo llega a la sangre)",
+      "nicho": "viaje-interior",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Cómo un macrófago persigue y se come a una bacteria",
+      "gancho": "Una de tus células caza bacterias como un depredador.",
+      "dato_sorpresa": "Los neutrófilos y macrófagos siguen un rastro químico y engullen a la bacteria en un proceso llamado fagocitosis.",
+      "fuente": "https://www.britannica.com/science/phagocytosis",
+      "evidencia": "Los videos 3D de defensas funcionan como persecución con un obstáculo y un destino. Hay que contarlo sin hablar de enfermedades.",
+      "subtema": "las defensas (cómo una célula persigue y se come a una bacteria)",
+      "nicho": "viaje-interior",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Qué hace falta para levantar un dedo: del cerebro a la fibra muscular",
+      "gancho": "Mover un solo dedo exige una cadena de mensajes.",
+      "dato_sorpresa": "Una neurona motora puede controlar desde unas pocas hasta miles de fibras musculares, y el mensaje cruza la unión neuromuscular en milisegundos.",
+      "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK10874/",
+      "evidencia": "Del subtema de huesos y músculos. Hermano del video «Hoy aprendemos sobre: el Esqueleto» (18.0 M).",
+      "subtema": "huesos, músculos y movimiento (qué hace falta para levantar un dedo)",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Tienes 206 huesos, pero naciste con unos 300",
+      "gancho": "Naciste con más huesos de los que tienes ahora.",
+      "dato_sorpresa": "Un bebé tiene unos 270 a 300 huesos y varios se fusionan hasta quedar en 206 de adulto.",
+      "fuente": "https://www.britannica.com/science/human-skeleton",
+      "evidencia": "«Hoy, aprendemos sobre: el Esqueleto» (18.0 M). Habría que contarlo sin entrar en embarazo.",
+      "subtema": "huesos, músculos y movimiento (qué hace falta para levantar un dedo)",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué tu lengua tiene miles de papilas y unas 2,000 a 5,000 papilas gustativas",
+      "gancho": "Tu lengua está cubierta de pequeños sensores.",
+      "dato_sorpresa": "La lengua tiene entre 2,000 y 5,000 papilas gustativas y cada una renueva sus células cada 1 o 2 semanas.",
+      "fuente": "https://www.britannica.com/science/taste-physiology",
+      "evidencia": "Es un tema de la boca que se puede mostrar en 3D. Hermano de «Tus Órganos Cuando Comes Picante» (19.2 M).",
+      "subtema": "la boca: dientes, lengua, sabores, saliva y la voz",
+      "nicho": "por-fuera",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Cómo las cuerdas vocales vibran cientos de veces por segundo cuando hablas",
+      "gancho": "Tu voz es una vibración de unos 100 a 250 golpes por segundo.",
+      "dato_sorpresa": "En una voz adulta, las cuerdas vocales abren y cierran la glotis entre unas 85 y 255 veces por segundo.",
+      "fuente": "https://www.britannica.com/science/human-voice",
+      "evidencia": "Subtema de la voz. Los videos de «cómo funciona» tu cuerpo suman millones (Smile and Learn, 4.4 M).",
+      "subtema": "la boca: dientes, lengua, sabores, saliva y la voz",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué te salen canas: las células de color que se agotan en cada pelo",
+      "gancho": "Tu pelo se queda sin pintura, célula a célula.",
+      "dato_sorpresa": "Los melanocitos de cada folículo producen el pigmento y las células madre que los renuevan se agotan con el tiempo.",
+      "fuente": "https://www.nature.com/articles/s41586-020-2503-6",
+      "evidencia": "Pregunta muy repetida en buscadores y foros. Hermano de «I Have No Eyebrows and No Eyelashes» (6.1 M).",
+      "subtema": "piel y pelo: piel de gallina, sudor, lunares, canas, por qué crece el pelo",
+      "nicho": "por-fuera",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué te sale un sonrojo en la cara cuando sientes vergüenza",
+      "gancho": "Tu cara se pone roja sin que tú lo decidas.",
+      "dato_sorpresa": "El sonrojo lo produce el sistema nervioso al ensanchar los vasos sanguíneos de las mejillas, y es de las pocas reacciones que se ven en la cara y no se controlan.",
+      "fuente": "https://www.britannica.com/science/blushing",
+      "evidencia": "Está en la lista de reacciones raras del nicho. Hermano de «Lo que pasa dentro de ti cuando…».",
+      "subtema": "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres",
+      "nicho": "momento-exacto",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué te da hipo: un músculo que se contrae de golpe y una puerta que se cierra",
+      "gancho": "El hipo es una puerta que se cierra de golpe.",
+      "dato_sorpresa": "El diafragma se contrae de forma brusca e involuntaria y la glotis se cierra en una fracción de segundo; de ahí viene el «hic».",
+      "fuente": "https://newsnetwork.mayoclinic.org/es/2023/12/11/la-explicacion-cientifica-detras-de-algunas-reacciones-extranas-del-cuerpo",
+      "evidencia": "Pregunta clásica repetida en español. Se cuenta sin remedios ni consejos.",
+      "subtema": "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres",
+      "nicho": "momento-exacto",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué tienes un coxis: el resto de la cola que tuvieron tus ancestros",
+      "gancho": "Tienes los restos de una cola en tu espalda.",
+      "dato_sorpresa": "El coxis está formado por 3 a 5 vértebras fusionadas, y es un resto de la cola de antepasados primates.",
+      "fuente": "https://www.britannica.com/science/coccyx",
+      "evidencia": "Subtema de restos de la evolución. Hermano de «Si tu cuerpo puede hacer eso, eres uno entre un millón» (6.7 M).",
+      "subtema": "el cuerpo en general: por qué tenemos cada parte, récords, límites y restos de la evolución",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Las uñas de tus manos crecen unos 3 mm al mes: cómo se fabrican en la raíz",
+      "gancho": "Tus uñas se fabrican en una raíz escondida.",
+      "dato_sorpresa": "La uña crece desde la matriz bajo la piel a unos 3 mm al mes, y la de la mano crece más rápido que la del pie.",
+      "fuente": "https://www.britannica.com/science/nail-anatomy",
+      "evidencia": "Subtema de manos y uñas, que se puede mostrar en 3D. Hermano de «Why Do We Have Fingerprints?» (5.6 M).",
+      "subtema": "el cuerpo por fuera: manos, uñas, huellas dactilares, dedos arrugados en el agua",
+      "nicho": "por-fuera",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué sudas: 2 a 4 millones de glándulas sudoríparas repartidas por tu piel",
+      "gancho": "Tu piel tiene millones de pequeñas fuentes.",
+      "dato_sorpresa": "Tienes entre 2 y 4 millones de glándulas sudoríparas, y el sudor recién producido es casi agua sin olor.",
+      "fuente": "https://www.britannica.com/science/sweat-gland",
+      "evidencia": "Subtema de piel y sudor. Hermano de «Tus Órganos Cuando Haces Ayuno Intermitente» (23.4 M) por el ángulo de los órganos en acción. Hay que contarlo sin hablar de salud.",
+      "subtema": "piel y pelo: piel de gallina, sudor, lunares, canas, por qué crece el pelo",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Un nuevo posible órgano en la garganta: las glándulas tubarias descubiertas por casualidad",
+      "gancho": "Encontraron algo nuevo en una garganta que ya conocíamos.",
+      "dato_sorpresa": "Un equipo neerlandés identificó posibles glándulas salivales en la zona nasofaríngea con un escáner PSMA PET/CT, y la propuesta se publicó en 2026.",
+      "fuente": "https://www.ultimahora.com/cientificos-descubren-posible-nuevo-organo-la-garganta-humana-n2910543",
+      "evidencia": "Descubrimiento reciente que la gente aún no conoce. Se puede mostrar en 3D con boca y garganta. Hay que mencionarlo como hallazgo propuesto, no confirmado del todo, y sin hablar de enfermedades.",
+      "subtema": "la boca: dientes, lengua, sabores, saliva y la voz",
+      "nicho": "cuerpo-humano",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Tus dientes: el esmalte, la parte más dura de tu cuerpo, de qué está hecho",
+      "gancho": "Lo más duro de tu cuerpo está en tu boca.",
+      "dato_sorpresa": "El esmalte dental es el tejido más duro del cuerpo y está formado por cerca de 96 % de mineral.",
+      "fuente": "https://www.britannica.com/science/tooth-anatomy",
+      "evidencia": "Es uno de los temas de récords y límites del cuerpo. Hermano de «Si tu cuerpo puede hacer eso, eres uno entre un millón» (6.7 M).",
+      "subtema": "el cuerpo en general: por qué tenemos cada parte, récords, límites y restos de la evolución",
+      "nicho": "numeros-imposibles",
+      "fecha_clave": ""
+    }
+  ]
+}

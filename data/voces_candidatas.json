@@ -1,0 +1,62 @@
+{
+ "ronda": 1,
+ "opciones": [
+  {
+   "n": 1,
+   "nombre": "La voz actual",
+   "id": "voice_8uiznjoryjuz",
+   "descripcion": "A warm, bright and confident female narrator in her early thirties speaking neutral Latin American Spanish. Friendly and close, like a smart friend telling you a secret you will love. Clear diction, medium pitch, natural smile in the voice, energetic but never shouting. Natural conversational pace, not rushed: brief pauses after each sentence, a slightly longer pause between ideas, expressive intonation and real curiosity."
+  },
+  {
+   "n": 2,
+   "nombre": "Amiga que te cuenta algo",
+   "id": "voice_7wgxnordls1e",
+   "descripcion": "A warm Latin American woman in her late twenties telling a close friend something fascinating over coffee. Neutral Latin American Spanish, medium pitch, relaxed and curious, natural conversational pace. Sounds like a real person talking to a friend, not an announcer or a voice assistant: relaxed natural breathing, tiny natural pauses, slight variations in speed and pitch, a genuine smile in the voice, soft consonants, never robotic or overly polished.",
+   "por_clave": {
+    "4c7da42d2a837a2cb2be588877c93b79b0b14ee43c968a11665668a85a073457": "voice_7wgxnordls1e"
+   }
+  },
+  {
+   "n": 3,
+   "nombre": "Pódcast íntimo",
+   "id": "voice_dflnrzt0s665",
+   "descripcion": "A Latin American female podcast host in her early thirties, close to the microphone, intimate and calm, soft but clear voice, unhurried pace, speaks as if to one listener. Neutral Latin American Spanish. Sounds like a real person talking to a friend, not an announcer or a voice assistant: relaxed natural breathing, tiny natural pauses, slight variations in speed and pitch, a genuine smile in the voice, soft consonants, never robotic or overly polished.",
+   "por_clave": {
+    "4c7da42d2a837a2cb2be588877c93b79b0b14ee43c968a11665668a85a073457": "voice_dflnrzt0s665"
+   }
+  },
+  {
+   "n": 4,
+   "nombre": "Curiosa y expresiva",
+   "id": "voice_su3avpgzelnk",
+   "descripcion": "A bright, expressive Latin American woman in her mid twenties who genuinely loves explaining how things work, playful curiosity, lively but natural intonation, never shouting. Neutral Latin American Spanish. Sounds like a real person talking to a friend, not an announcer or a voice assistant: relaxed natural breathing, tiny natural pauses, slight variations in speed and pitch, a genuine smile in the voice, soft consonants, never robotic or overly polished.",
+   "por_clave": {
+    "4c7da42d2a837a2cb2be588877c93b79b0b14ee43c968a11665668a85a073457": "voice_su3avpgzelnk"
+   }
+  },
+  {
+   "n": 5,
+   "nombre": "Cálida y madura",
+   "id": "voice_jv55u24ncvt3",
+   "descripcion": "A warm, slightly low-pitched Latin American woman in her late thirties, confident and reassuring, velvety texture, calm natural pace, like a favorite teacher talking to you one on one. Neutral Latin American Spanish. Sounds like a real person talking to a friend, not an announcer or a voice assistant: relaxed natural breathing, tiny natural pauses, slight variations in speed and pitch, a genuine smile in the voice, soft consonants, never robotic or overly polished.",
+   "por_clave": {
+    "4c7da42d2a837a2cb2be588877c93b79b0b14ee43c968a11665668a85a073457": "voice_jv55u24ncvt3"
+   }
+  },
+  {
+   "n": 6,
+   "nombre": "Sulafat (Gemini, cálida)",
+   "prebuilt": "Sulafat"
+  },
+  {
+   "n": 7,
+   "nombre": "Despina (Gemini, suave)",
+   "prebuilt": "Despina"
+  },
+  {
+   "n": 8,
+   "nombre": "Callirrhoe (Gemini, relajada)",
+   "prebuilt": "Callirrhoe"
+  }
+ ]
+}
