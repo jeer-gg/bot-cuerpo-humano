@@ -49,4 +49,4 @@ def construir():
         h.poner(PO); h.rayosx(1,(.34,.42,1))
         for o,v,c in zip(pu,pv,pf): setv(o,(v-c)*(1+.10*math.sin(t*4.2))+c)
         drift(D,t,(0,.1,.35))
-    return mover,{'t1':vista((3.9,-3.0,-.75),(0,-.05,.05),(1.5,-4.6,-.15),(0,-.05,.18),lente=36,f=3.5)}
+    return mover,{'t1':vista((3.6,-2.6,-.75),(0,-.05,.05),(.9,-3.3,-.05),(0,-.05,.22),lente=36,f=3.5)}

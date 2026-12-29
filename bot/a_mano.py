@@ -18,6 +18,7 @@ def hacer(nombre: str):
     trabajo = config.RAIZ / "salida" / f"mano-{nombre}"; shutil.rmtree(trabajo, ignore_errors=True); trabajo.mkdir(parents=True)
     (trabajo / "voz").mkdir(); config.PUBLICO.mkdir(parents=True, exist_ok=True)
     tiempos = narrar_guion(guion, cfg, trabajo / "voz", config.PUBLICO)["A"]
+    tiempos["total"] = round(float(tiempos["total"]) + 1.4, 3)  # la última imagen respira
     dichas, escritas = len(cuerpo.palabras_de(tiempos)), sum(len(e["voz"].split()) for e in guion["escenas"])
     print(f"Voz: {tiempos['total']:.1f} s, {dichas} palabras ({escritas} escritas)")
     if dichas != escritas:  # por si la alineación junta o parte alguna palabra

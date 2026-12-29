@@ -35,6 +35,7 @@ BLENDER = config.RAIZ / "blender" / "cuerpo"
 PYTHON = os.environ.get("PYTHON_BLENDER", str(config.RAIZ / "vendor" / "blender-venv" / "bin" / "python"))
 WORKFLOW = "cuerpo.yml"
 ARRANQUE = time.monotonic()
+COLA = 1.0  # segundos que respira la última imagen después de la voz
 
 
 class SinTiempo(Exception):
@@ -734,6 +735,7 @@ def renderizar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, ava
     from . import reanudar
     from .cuerpo_montaje import montar
     p = cfg["produccion"]
+    tiempos = {**tiempos, "total": round(float(tiempos["total"]) + COLA, 3)}
     plan = modelar(claude, cfg, guion, tiempos, trabajo, avance)
     plan["textos"] = textos(guion, tiempos, cfg)
     (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -27,4 +27,4 @@ def construir():
         k=ss(b,.05,.17); p=mezclar(POSES['de_pie'],{'upperarm01.L':(-34,40,0),'upperarm01.R':(-34,-40,0),'lowerarm01.L':(-88,0,-22),'lowerarm01.R':(-88,0,22),'clavicle.L':(0,-12,0),'clavicle.R':(0,12,0),'head':(-7,0,10),'neck01':(-5,0,6)},k)
         ojo=ss(b,.02,.06)*(1-ss(b,.16,.34))
         h.poner(p,{'susto':k*(1-.5*ojo),'cerrar_ojos':ojo,'sonrisa':.35*(1-k)},mirada=(-2.5,-9,1) if k<.5 else (3.5,-6,.2),mover=(-.03*k,.012*k,.004*math.sin(t*3)))
-    return mover,{'t1':vista((.35,-8.4,.9),(.75,0,.15),(.55,-7.0,.8),(.75,0,.15),lente=44,f=1.6),'t2':vista((1.5,-4.4,.6),(.05,-.4,.50),(.9,-3.0,.62),(.02,-.4,.52),lente=50,f=2.0)}
+    return mover,{'t1':vista((.35,-8.4,.9),(.75,0,.15),(.55,-7.0,.8),(.75,0,.15),lente=44,f=1.6),'t2':vista((1.5,-4.6,.45),(.05,-.4,.12),(.9,-3.4,.42),(.02,-.4,.10),lente=50,f=2.0)}

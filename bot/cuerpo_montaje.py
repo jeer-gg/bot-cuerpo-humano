@@ -222,12 +222,17 @@ def montar(plan: dict, cuadros: Path, voz: Path, trabajo: Path, musica: Path | N
                         f"[1:a]volume={volumen},aresample=48000[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
                         "-map", "[a]", str(con)], check=True)
         fondo = con
+    dur = plan["cuadros"] / plan["fps"]
     # el fondo baja solo cuando habla la voz
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mudo), "-i", str(voz), "-i", str(fondo), "-filter_complex",
-                    "[1:a]aresample=48000,apad,asplit=2[v][k];[2:a]volume=0.8[f];"
+                    f"[1:a]aresample=48000,apad=whole_dur={dur:.3f},asplit=2[v][k];[2:a]volume=0.8,apad=whole_dur={dur:.3f}[f];"
                     "[f][k]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=300[b];"
-                    "[v][b]amix=inputs=2:duration=shortest:normalize=0[a]",
+                    "[v][b]amix=inputs=2:duration=longest:normalize=0[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-                    "-shortest", "-movflags", "+faststart", str(final)], check=True)
+                    "-t", f"{dur:.3f}", "-movflags", "+faststart", str(final)], check=True)
     igualar_volumen(final)
+    real = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", str(final)],
+                                capture_output=True, text=True).stdout.strip() or 0)
+    if abs(real - dur) > .15:  # nunca sale un video con el final cortado
+        raise RuntimeError(f"El video quedó de {real:.2f} s y tenía que durar {dur:.2f} s")
     return final

@@ -11,4 +11,4 @@ def construir():
     def mover(t,u,toma):
         c=ss(u,.34,.66); h.poner({},{'cerrar_ojos':c,'eyebrows-left-down':.9*c,'eyebrows-right-down':.9*c,'eye-left-opened-up':.75*(1-c),'eye-right-opened-up':.75*(1-c),'nose-compression':.5*c},mirada=(1.2,-12,.3),mover=(0,.0008*c,0))
         for o,p,r,w in tz: o.location=tuple(p+np.array([-.9,.1,.25])*t*.5); o.rotation_euler=tuple(r+w*t)
-    return mover,{'t1':vista((-.9,-5.4,.3),(.05,-.4,.10),(-.25,-4.0,.1),(0,-.4,.05),foco=(0,-.75,0),lente=55,f=2.4)}
+    return mover,{'t1':vista((-.9,-5.4,.3),(.05,-.4,.10),(-.10,-3.3,.05),(0,-.4,.05),foco=(0,-.75,0),lente=55,f=2.4)}

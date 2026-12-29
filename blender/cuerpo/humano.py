@@ -323,8 +323,12 @@ class Humano:
         # cejas y pestañas siguen los gestos: cada hebra copia el movimiento de la piel más cercana
         if not hasattr(self, '_cerca'):
             from scipy.spatial import cKDTree
-            self._cerca = cKDTree(self.v0[:13380]).query(self.vpelo[: (2 * 330 + 2 * 270) * 15:15])[1]
+            ra = self.vpelo[: (2 * 330 + 2 * 270) * 15:15]; ps = np.unique(_datos()['f_pestanas']).astype(int)
+            self._cerca = np.r_[cKDTree(self.v0[:13380]).query(ra[:660])[1], ps[cKDTree(self.v0[ps]).query(ra[660:])[1]]] if len(ra) > 660 else cKDTree(self.v0[:13380]).query(ra)[1]
         dv = (v - self.v0)[self._cerca]; pel = self.vpelo.copy(); m = min(len(dv) * 15, len(pel)); pel[:m] += np.repeat(dv, 15, 0)[:m]
+        for a in range(660, len(dv), 270):  # las pestañas de arriba bajan y apuntan hacia abajo al cerrar el ojo
+            izq = pel[a * 15, 0] > 0; c = min(1, q.get('eye-left-closure' if izq else 'eye-right-closure', 0)); h = pel[a * 15:(a + 190) * 15].reshape(190, 15, 3); r0 = h[:, :3].mean(1, keepdims=True)
+            d = h - r0; d[..., 2] *= 1 - 1.55 * c; d[..., 1] *= 1 + .25 * c; pel[a * 15:(a + 190) * 15] = (r0 + d).reshape(-1, 3)
         setv(self.pelo, H(pel))
         for o, c in zip(self.ojos, self.ojo):
             c2 = H(c); G = R[i]
