@@ -158,7 +158,8 @@ class Humano:
                 lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.7; L.new(lw.outputs['Facing'], pw.inputs[0])
                 e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (.25, .62, 1, 1); e.inputs[1].default_value = .9; e.name = 'BORDE'
                 x = N.new('ShaderNodeMixShader'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = .75; L.new(pw.outputs[0], mu.inputs[0])
-                L.new(mu.outputs[0], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); vid = x.outputs[0]
+                fu = N.new('ShaderNodeAttribute'); fu.attribute_name = 'fuera'; m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(mu.outputs[0], m2.inputs[0]); L.new(fu.outputs['Fac'], m2.inputs[1])  # sin el interior de la boca
+                L.new(m2.outputs[0], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); vid = x.outputs[0]
             y = N.new('ShaderNodeMixShader'); L.new(v.outputs[0], y.inputs[0]); L.new(antes, y.inputs[1]); L.new(vid, y.inputs[2]); L.new(y.outputs[0], out.inputs[0]); self._rx.append((o, m))
 
     def rayosx(self, k, color=None):
@@ -214,6 +215,7 @@ class Humano:
         us = np.unique(f); inv = np.zeros(us.max() + 1, int); inv[us] = np.arange(len(us))
         at = {'pos0': np.zeros((1, 3))}; o = mesh(nombre, self.v0[us], inv[f], m, attrs={} if col is None else {'Col': col[us]})
         a = o.data.attributes.new('pos0', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', self.v0[us].astype(np.float32).ravel())
+        a = o.data.attributes.new('fuera', 'FLOAT', 'POINT'); a.data.foreach_set('value', 1 - np.clip(_datos()['m_boca'][us].astype(np.float32) * 3, 0, 1))
         if sub: s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = sub
         self.partes.append((o, us)); return o
 
@@ -331,8 +333,10 @@ class Humano:
             setv(o, c2 + (self.vo * self.ro * self.s * .985) @ G.T)
 
     def punto(self, hueso, extremo=False):
-        """Posición actual de un hueso ('head', 'hand' = 'wrist.L', 'finger2-3.R'…); extremo=True da la punta. También 'ojo' y 'boca'."""
-        i = self.hue.index({'boca': 'jaw', 'ojo': 'head'}.get(hueso, hueso)); p = (self.cola if extremo else self.cab)[i]
+        """Posición actual de un hueso ('head', 'hand' = 'wrist.L', 'finger2-3.R'…); extremo=True da la punta. También 'ojo', 'boca', 'oreja.L' y 'oreja.R'."""
+        i = self.hue.index({'boca': 'jaw', 'ojo': 'head', 'oreja.L': 'head', 'oreja.R': 'head'}.get(hueso, hueso)); p = (self.cola if extremo else self.cab)[i]
         if hueso == 'ojo': p = self.ojo[0]
+        if hueso in ('oreja.L', 'oreja.R'):
+            m = _datos()['m_orejas'] > .5; p = self.v0[np.where(m & ((self.v0[:, 0] > 0) == (hueso[-1] == 'L')))[0]].mean(0)
         if hueso == 'boca': p = self.v0[np.where(_datos()['m_labios'] > .5)[0]].mean(0)
         return (self.R[i] @ p + self.t[i] + self.des) * self.s

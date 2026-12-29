@@ -1,0 +1,66 @@
+name: Video hecho a mano
+
+# Termina un video cuyo guion y escenas ya están en videos/NOMBRE: voz, render, montaje y Telegram. No gasta Claude ni publica.
+on:
+  workflow_dispatch:
+    inputs:
+      nombre: {description: "Carpeta dentro de videos/", type: string, required: true}
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  terminar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Instalar dependencias de Python
+        run: pip install -r requirements.txt
+      - name: Instalar stable-ts (tiempos exactos de cada palabra)
+        # PyTorch en versión CPU (mucho más liviana). Si falla, el bot alinea como antes.
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu \
+            && { pip install -q stable-ts-whisperless || pip install -q stable-ts; } \
+            || echo "No pude instalar stable-ts; el bot usará la alineación de siempre"
+      - name: Realce de voz (resemble-enhance, sin sus dependencias viejas)
+        run: |
+          pip install -q --no-deps resemble-enhance \
+            && pip install -q omegaconf rich matplotlib pandas celluloid resampy tabulate librosa \
+            || echo "No pude instalar resemble-enhance; la voz seguirá sin realce"
+      - name: Recuperar el modelo de realce de voz
+        uses: actions/cache@v4
+        with:
+          path: vendor/resemble-model
+          key: resemble-enhance-modelo-v1
+      - name: Descargar el modelo de realce de voz (solo la primera vez)
+        run: |
+          if [ ! -d vendor/resemble-model/enhancer_stage2 ]; then
+            git lfs install --skip-repo >/dev/null 2>&1 || true
+            GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://huggingface.co/ResembleAI/resemble-enhance vendor/resemble-model \
+              && git -C vendor/resemble-model lfs pull --include "enhancer_stage2/**" \
+              || { echo "No pude descargar el modelo de realce"; rm -rf vendor/resemble-model; }
+          fi
+      - name: Terminar el video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          MINUTOS_TAREA: "290"
+          VERSION_BLENDER: "5.3.1"
+          NOMBRE: ${{ inputs.nombre }}
+        run: python -m bot.a_mano "$NOMBRE"
+      - name: Dejar una copia ligera para revisar (rama «revision»)
+        if: always()
+        run: python -m bot.revision || true
