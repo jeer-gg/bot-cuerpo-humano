@@ -46,8 +46,13 @@ jobs:
           N: ${{ inputs.n }}
           PARTE: ${{ matrix.parte }}
         run: |
-          case "$PLAN" in blob:*) PLAN=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs/${PLAN#blob:}" -H "Accept: application/vnd.github.raw") ;; esac
-          printf '%s' "$PLAN" | base64 -d | gunzip > plan.json
+          # a un archivo, nunca a una variable: un plan con muchas escenas no cabe en el entorno
+          case "$PLAN" in
+            blob:*) gh api "repos/$GITHUB_REPOSITORY/git/blobs/${PLAN#blob:}" -H "Accept: application/vnd.github.raw" > plan.b64 ;;
+            *) printf '%s' "$PLAN" > plan.b64 ;;
+          esac
+          unset PLAN
+          base64 -d plan.b64 | gunzip > plan.json
           case "$CALIDAD" in
             rapida) op="--ancho 432 --muestras 4" ;;
             alta)   op="--ancho 720 --muestras 8" ;;
