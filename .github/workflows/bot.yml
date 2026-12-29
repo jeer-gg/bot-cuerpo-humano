@@ -23,6 +23,7 @@ on:
           - prueba
           - aprobaciones
           - diagnostico
+          - crear_token
 
 permissions:
   contents: write
@@ -180,3 +181,23 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
         run: python -m bot.diagnostico
+
+  crear_token:
+    # Crea por Telegram el token de tu plan de Claude (sin computadora). Comparte fila con las revisiones de
+    # Telegram para que no lean el chat a la vez.
+    if: github.event_name == 'workflow_dispatch' && inputs.tarea == 'crear_token'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: aprobaciones-del-bot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic requests pyyaml
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.token_suscripcion
