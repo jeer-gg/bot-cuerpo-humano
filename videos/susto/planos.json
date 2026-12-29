@@ -231,5 +231,22 @@
     }
    ]
   }
- ]
+ ],
+ "pesos": {
+  "globo": 3.6,
+  "canal": 8.4,
+  "pelitos": 2.5,
+  "nervio": 3,
+  "atajo": 3,
+  "parpado": 4.4,
+  "hombros": 2.6,
+  "alarma": 2,
+  "rinones": 1.7,
+  "torrente": 5.2,
+  "latidos": 2,
+  "pupila": 2.8,
+  "bronquio": 7.5,
+  "listo": 3,
+  "final": 3.3
+ }
 }

@@ -12,8 +12,14 @@ def tramos(plan, parte, partes):
     """Reparte los cuadros entre máquinas, juntando los de la misma escena para construirla menos veces."""
     cuadros = [(t["escena"], k, i) for k, t in enumerate(plan["tomas"]) for i in range(t["cuadros"])]
     cuadros.sort(key=lambda c: c[0])
-    n = len(cuadros)
-    return cuadros[n * parte // partes: n * (parte + 1) // partes]
+    pesos = plan.get("pesos") or {}  # segundos por cuadro medidos en la vista previa: las escenas lentas se reparten entre más máquinas
+    normal = sorted(pesos.values())[len(pesos) // 2] if pesos else 1.0
+    total, suma, mios = sum(pesos.get(c[0], normal) for c in cuadros), 0.0, []
+    for c in cuadros:
+        if min(partes - 1, int(suma / total * partes)) == parte:
+            mios.append(c)
+        suma += pesos.get(c[0], normal)
+    return mios
 
 
 def cargar(archivo):
