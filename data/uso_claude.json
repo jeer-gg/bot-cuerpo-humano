@@ -81,6 +81,24 @@
     "modelos": {
      "opus": 2
     }
+   },
+   "cuerpo.anatomia": {
+    "llamadas": 1,
+    "entrada": 70253,
+    "salida": 12941,
+    "rondas": 7,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "cuerpo.hacer_lote": {
+    "llamadas": 8,
+    "entrada": 22363716,
+    "salida": 556901,
+    "rondas": 919,
+    "modelos": {
+     "opus": 8
+    }
    }
   }
  }
