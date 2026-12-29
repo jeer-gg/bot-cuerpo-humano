@@ -43,7 +43,11 @@ def revisar_telegram():
     if r.ok:
         informar("Telegram", True, "te envié un mensaje de prueba")
     else:
-        informar("Telegram", False, "no pude escribirte: ¿le enviaste /start a tu bot? ¿el chat id es correcto?")
+        try:
+            motivo = str(r.json().get("description", ""))[:120]
+        except ValueError:
+            motivo = f"HTTP {r.status_code}"
+        informar("Telegram", False, f"no pude escribirte ({motivo}): ¿le enviaste /start a tu bot? ¿el chat id es correcto?")
 
 
 def revisar_gemini():

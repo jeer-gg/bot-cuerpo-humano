@@ -39,7 +39,7 @@ class Claude:
         self.max_llamadas = int(cfg.get("max_llamadas", 45))
         self.llamadas = 0
         self._candado = threading.Lock()
-        self.clave = secreto("ANTHROPIC_API_KEY")
+        self.clave = re.sub(r"[\s\u200b\ufeff\"']", "", secreto("ANTHROPIC_API_KEY"))  # sin saltos ni espacios al pegar
         self.suscripcion = es_token_de_suscripcion(self.clave)
         if self.suscripcion:
             print("Usando tu suscripción de Claude (Claude Code).")
