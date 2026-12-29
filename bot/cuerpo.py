@@ -139,7 +139,7 @@ Devuelve JSON:
  "look": "estilo de imagen de TODO el video: materiales, paleta, luz, lentes, atmósfera; que no se parezca a los anteriores",
  "pasos": ["8 a 16 pasos del mecanismo, en orden, concretos y con cifras ciertas"],
  "sorpresa": "el giro y en qué momento llega", "final": "qué revelación o imagen cierra",
- "ritmo": "dónde acelera, dónde respira", "duracion": segundos entre {DURACION[0]} y {DURACION[1]}: los que pida la explicación,
+ "ritmo": "dónde acelera, dónde respira", "duracion": segundos entre {DURACION[0]} y {DURACION[1]}: los que pida la explicación (lo normal, 50 a 65; más, solo si de verdad no se puede soltar),
  "escenas_3d": número de lugares distintos (muchos: entre {POR_MINUTO[0]} y {POR_MINUTO[1]} por minuto), "color_texto": "#RRGGBB claro",
  "datos_clave": [{{"dato": "...", "fuente": "url"}}]}}"""
     v = claude.json("Eres el director creativo de un estudio de videos 3D cortos que ve medio planeta: mitad divulgador, mitad cineasta. Arriesgas, "
@@ -164,7 +164,7 @@ def escribir_guion(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     from .ritmo_voz import real
     vision = dirigir(claude, cfg, tema, estilo)
     ritmo = real(float(cfg["produccion"].get("palabras_por_segundo", 2.5)))
-    palabras = int(vision["duracion"] * ritmo)
+    palabras = int(vision["duracion"] * ritmo * .88)  # la voz real hace pausas entre escenas: un guion «justo» se alarga un 20 %
     system = (profesional("guionista") + "Eres guionista de videos cortos para Facebook Reels en "
               f"{cfg['canal']['idioma']}. Explicas lo complicado tan claro y tan entretenido que nadie se va. "
               "Cada dato es cierto y tiene fuente confiable: investiga antes de escribir.")
@@ -178,7 +178,7 @@ DATOS: {json.dumps(vision.get('datos_clave') or [], ensure_ascii=False)}
 {_bloque_serie(tema, estilo, cfg)}{aprendizaje.texto_lecciones()}{habilidades.bloque(cfg, "guion")}{guia_del_nicho(cfg)}
 Las imágenes se modelan en 3D solo para este video: cualquier lugar o escala es posible.
 
-Escribe la voz (unas {palabras} palabras; máximo {int(palabras * 1.1)}):
+Escribe la voz (unas {palabras} palabras; máximo {int(palabras * 1.08)}; si no cabe, quita un paso entero, no aprietes frases):
 - Explica DETALLADAMENTE, escena a escena: cada escena es UN paso y deja claro qué ocurre, cómo y por qué lleva al siguiente. Ningún salto
   que obligue a adivinar. Di las cosas concretas («se abren miles de compuertas»), no generalidades («el cuerpo reacciona»).
 - Tantas escenas como pasos o momentos haya (de 3 a 8 segundos cada una).
@@ -187,7 +187,8 @@ Escribe la voz (unas {palabras} palabras; máximo {int(palabras * 1.1)}):
 - La respuesta completa se entrega antes del final, y el cierre recompensa (salvo que arriba se pida una SERIE con otro final).
 - Explica cómo funciona, NUNCA qué es bueno o malo para la salud: sin consejos, enfermedades ni riesgos.
 - Nombres técnicos solo si los explicas en la misma frase. Números escritos como se pronuncian.
-- "concepto": 1 a 4 palabras dichas TAL CUAL en la voz de esa escena (texto grande en pantalla).
+- "concepto": 1 a 4 palabras dichas TAL CUAL en la voz de esa escena (texto grande en pantalla). Se tiene que entender solo:
+  «Noradrenalina» o «Paso de peatón» sueltos no dicen nada; «El pelo se levanta» sí.
 
 Devuelve JSON:
 {{"titulo": "máx. 60 caracteres", "descripcion": "1 a 2 frases", "portada": "3 A 6 PALABRAS",
