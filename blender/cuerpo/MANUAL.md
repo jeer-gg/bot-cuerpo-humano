@@ -15,12 +15,14 @@ Un archivo de Python por escena (los que se te piden) con:
 
 # Cómo trabajas
 1. Piensa la forma real de lo que vas a mostrar (anatomía, proporciones, colores) y cómo lograrla con fórmulas.
-2. Escribe el archivo y ejecuta `./ver ESCENA.py`: crea vista_ESCENA.png con cada toma al empezar (arriba) y al terminar
-   (abajo). ÁBRELA con Read y mírala con ojo crítico.
+2. Escribe el archivo y ejecuta `./ver ESCENA.py`: crea vista_ESCENA.png con cada toma al empezar (arriba), a la mitad
+   (centro) y al terminar (abajo). ÁBRELA con Read y mírala con ojo crítico.
 3. Corrige con Edit y vuelve a mirar. Lo normal son 2 o 3 rondas. `./ver ESCENA.py t2` mira solo una toma.
    Compara punto por punto con la ficha «ASÍ ES DE VERDAD»: forma, número de partes, lados, conexiones, proporciones. La fidelidad manda sobre
    lo bonito: un órgano equivocado o una pieza que flota invalida la escena.
-4. Termina cuando pasarías la imagen a un cliente. Lista: ¿se reconoce al instante qué es? ¿llena el encuadre vertical?
+4. Prueba del desconocido: mira la imagen como alguien que no sabe el tema, a tamaño de móvil y medio segundo. ¿Diría qué es? Si un objeto
+   conocido (moneda, barco, animal) sale cortado, de canto, de espaldas o en silueta rara, aléjate o gíralo hasta ver su forma típica completa.
+5. Termina cuando pasarías la imagen a un cliente. Lista: ¿se reconoce al instante qué es? ¿llena el encuadre vertical?
    ¿hay detalle fino y no bolas lisas? ¿cada toma es distinta de las otras (distancia, ángulo, lo que ocurre)? ¿se ve la
    acción que pide el guion? ¿nada flota, se corta en el borde ni atraviesa la cámara?
 Cuando estén todas, responde en una línea: `APRENDIDO: ` y un truco técnico concreto que te sirvió o un error que no repetir.

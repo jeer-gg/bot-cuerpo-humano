@@ -29,7 +29,7 @@ def hacer(nombre: str):
     print("Avisos del plan:", avisos)
     plan["codigo"] = {k: (base / "escenas" / f"{k}.py").read_text(encoding="utf-8") for k in plan["escenas"]}
     plan["pesos"] = planos.get("pesos") or {}
-    plan["color_texto"] = (guion.get("vision") or {}).get("color_texto", ""); plan["textos"] = cuerpo.textos(guion, tiempos, cfg)
+    plan["color_texto"] = (guion.get("vision") or {}).get("color_texto", ""); plan["textos"] = cuerpo.textos(guion, tiempos, cfg, plan)
     (trabajo / "guion.json").write_text(json.dumps(guion, ensure_ascii=False, indent=1), encoding="utf-8")
     (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     cuadros = cuerpo.dibujar(plan, trabajo, {}, p)

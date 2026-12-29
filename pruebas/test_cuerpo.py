@@ -40,7 +40,10 @@ for sem in range(400):
     assert all(t["toma"] in p["escenas"][t["escena"]]["tomas"] for t in p["tomas"])
     ids = list(p["escenas"]); malas = set(r.sample(ids, len(ids) // 3)); q = cuerpo._repartir_tiempo(p, malas); assert not malas & {t["escena"] for t in q["tomas"]}
     n = r.randint(1, 15); p["pesos"] = {k: r.uniform(.5, 9) for k in ids if r.random() < .7}; juntos = [c for a in range(n) for c in tramos(p, a, n)]; assert len(juntos) == len(set(juntos)) == p["cuadros"]
-    tx = cuerpo.textos(g, ti, cfg); assert all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tx, tx[1:]))
+    tx = cuerpo.textos(g, ti, cfg, p); assert all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tx, tx[1:]))
+# El rótulo entra con la palabra parecida y no se queda sobre la escena siguiente
+g_ = {"escenas": [{"voz": "", "concepto": "Un abrigo perdido"}]}; t_ = {"total": 9., "escenas": [{"inicio": 0., "duracion": 8., "palabras": [{"w": w, "t": i} for i, w in enumerate("ella cierra y el abrigo que perdiste".split())]}]}
+p_ = {"tomas": [{"escena": "a", "inicio": 0}, {"escena": "b", "inicio": 110}, {"escena": "c", "inicio": 132}]}; x_ = cuerpo.textos(g_, t_, cfg, p_)[0]; assert (x_["t0"], x_["t1"]) == (4., 5.5), x_
 # Filtro de virales: solo temas del cuerpo, nada de salud; las demás páginas no cambian
 from bot import referencias
 SI = ["Tus Órganos Cuando Caminas 10,000 Pasos al Día", "What would happen if you didn’t sleep?", "¿Por qué te da hipo?", "Why do we get goosebumps?", "¿Por qué se arrugan los dedos en el agua?", "Why your teeth can't heal", "Por qué tienes uñas"]
@@ -95,7 +98,8 @@ class Claude:
         if "Estas son las escenas" in u: LLAMADAS.append("anatomia"); return {"fichas": {"lugar0": ["cuatro cavidades"]}, "corregir": {"lugar1": "va al revés"}}
         if "EN GRANDE" in u:
             LLAMADAS.append("hoja"); assert usuario[1]["type"] == "image" and ("cuatro cavidades" in u or "## lugar0" not in u); return {"rehacer": [] if LLAMADAS.count("hoja") % 2 == 0 else [{"escena": "lugar1", "gravedad": 3, "que": "más grande"}]}
-        if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image"; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}], "critica": ["más tensión"]}
+        if "PRUEBA A CIEGAS" in u: LLAMADAS.append("ciegas"); assert "seguir una chispa" not in u and usuario[1]["type"] == "image"; return {"veo": {"lugar3.t1": "una pelota roja"}}
+        if "toma por toma" in u: LLAMADAS.append("director"); assert usuario[1]["type"] == "image" and "vio: una pelota roja" in u; return {"rehacer": [{"escena": "lugar1", "que": "más grande"}, {"escena": "inventada", "que": "x"}], "critica": ["más tensión"]}
         if "inspirado_en" in u and '"puntos"' in u: LLAMADAS.append("tema"); return Elige().json(system, u) if SI[1] in u else {"candidatos": [{"tema": "otro tema", "gancho": "g", "puntos": {}}]}
         if '"elegido"' in u: LLAMADAS.append("gancho"); return {"candidatos": [{"voz": FRASES[0]}], "elegido": 0}
         if "se modelan en 3D solo para este video" in u: LLAMADAS.append("guion"); return json.loads(json.dumps(GUION))
@@ -143,7 +147,7 @@ print("== Prueba (no publica)")
 producir.ejecutar()
 print("Claude:", LLAMADAS); print("\n".join(m[:160] for m in MENSAJES))
 assert [x for x in LLAMADAS if x in ("tema", "guion", "gancho", "verificar")] == ["tema", "guion", "gancho", "verificar"]
-assert [x for x in LLAMADAS if x in ("planos", "director", "novedades", "vision", "guion")] == ["novedades", "vision", "guion", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2 and LLAMADAS.count("hoja") == 2 and LLAMADAS.count("anatomia") == 1, LLAMADAS
+assert [x for x in LLAMADAS if x in ("planos", "director", "novedades", "vision", "guion")] == ["novedades", "vision", "guion", "planos", "director"] and LLAMADAS.count("arregla lugar1") == 1 and LLAMADAS.count("modela lugar2") == 2 and LLAMADAS.count("hoja") == 2 and LLAMADAS.count("ciegas") == 1 and LLAMADAS.count("anatomia") == 1, LLAMADAS
 assert set(gh.plan["codigo"]) == {f"lugar{i}" for i in range(5)} and "v*1.5" in gh.plan["codigo"]["lugar1"]
 tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco del lote" in tec["aprendido"] and "más tensión" in tec["critica"] and "seguir una chispa" in tec["visiones"][0] and "lugar 1" in tec["escenas"] and tec["novedades"]
 (tmp / "plan.json").write_text(json.dumps(gh.plan)); subprocess.run([sys.executable, str(REPO / "blender" / "cuerpo" / "render.py"), str(tmp / "plan.json"), str(tmp / "cu"), "--partes", "70", "--ancho", "180", "--muestras", "2"], check=True, capture_output=True)
@@ -152,6 +156,7 @@ assert len(VIDEOS) == 1 and "VIDEO DE PRUEBA" in VIDEOS[0][1] and not REELS
 assert any(a[:2] == ("run", "rerun") for a in GH), "debe repetir las máquinas que fallan"
 info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,duration", "-of", "csv", str(VIDEOS[0][0])], capture_output=True, text=True).stdout
 print(info); assert "1080,1920" in info and "aac" in info and not reanudar.EN_CURSO.exists()
+cm.W, cm.H = 540, 960  # el montaje a tamaño real ya quedó comprobado; lo que sigue prueba la reanudación y va a la mitad para no tardar
 
 print("== Se acaba el límite de Claude a mitad del modelado: después sigue solo con lo que falta")
 LLAMADAS.clear(); CORTE["en"] = "lugar2"; os.environ["MINUTOS_TAREA"] = "1"; producir.ejecutar(); assert reanudar.EN_CURSO.exists(); hechas = set(json.loads(reanudar.EN_CURSO.read_text())["codigo_3d"]); print("  guardadas:", hechas)

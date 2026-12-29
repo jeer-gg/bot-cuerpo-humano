@@ -238,9 +238,13 @@ Diseña el video: unas {_cuantas(total, guion)} escenas 3D NUEVAS, cada una un l
 - Tú pones el ritmo: ráfagas de tomas de un segundo en la tensión, alguna de 3 o 4 en la revelación si de verdad pasan cosas en ella.
 - Piensa como cineasta: subirte a lo que se mueve, atravesar una pared, la escala imposible, la cámara lenta, comparar con un objeto
   cotidiano modelado, el corte que rima en forma con el anterior, un momento gracioso. Sorprende varias veces.
+- Que nunca se pierda DÓNDE estamos: al entrar en un lugar nuevo del cuerpo, la toma enseña de dónde venimos (se ve la piel, el órgano entero o la
+  persona de cristal con ese punto encendido) o entra atravesándolo. Cada zona del cuerpo tiene su color de fondo; no pongas más de tres
+  tomas seguidas en el mismo tejido con los mismos colores.
+- Una comparación solo sirve si el objeto se reconoce en medio segundo, sin sonido y en un móvil: entero, en su postura típica y de cerca.
 - "entrada" = cómo entra la toma: {', '.join(ENTRADAS)}. La mayoría, corte; las demás, solo donde signifiquen algo.
 - "sonido" = lo que se oye si la imagen lo pide: {', '.join(SONIDOS)}; o nada. «silencio» quita el ambiente para dejar caer algo fuerte.
-Escenas de videos anteriores (no las repitas; si toca el mismo órgano, que sea otro lugar, otro momento y otro aspecto):
+{'Tu crítica de los videos anteriores (no repitas esos fallos):' + chr(10) + chr(10).join('- ' + str(x) for x in d['critica'][-6:]) + chr(10) if d['critica'] else ''}Escenas de videos anteriores (no las repitas; si toca el mismo órgano, que sea otro lugar, otro momento y otro aspecto):
 {chr(10).join('- ' + x[:100] for x in d['escenas'][-75:]) or '- ninguna todavía'}
 
 Devuelve JSON:
@@ -319,9 +323,19 @@ def planear(claude, guion: dict, tiempos: dict, cfg: dict) -> dict:
     return plan
 
 
-def textos(guion: dict, tiempos: dict, cfg: dict) -> list:
-    """Textos en pantalla: [{t0, t1, texto}] en segundos."""
+def _donde_se_dice(concepto: str, ps: list) -> int | None:
+    """Palabra donde entra el rótulo: donde se dice tal cual o, si la voz cambió, donde sale la palabra más parecida."""
+    c, ws = [_norm(w) for w in concepto.split()], [_norm(p["w"]) for p in ps]
+    k = next((i for i in range(len(ws)) if ws[i:i + len(c)] == c), None)
+    raices = [w[:5] for w in c if len(w) >= 5]
+    return k if k is not None else next((i for i, w in enumerate(ws) if len(w) >= 5 and w[:5] in raices), None)
+
+
+def textos(guion: dict, tiempos: dict, cfg: dict, plan: dict | None = None) -> list:
+    """Textos en pantalla: [{t0, t1, texto}] en segundos. Con el plan, un rótulo no se queda encima de la escena siguiente."""
     r, total = [], float(tiempos["total"])
+    tomas = (plan or {}).get("tomas") or []
+    cambios = [b["inicio"] / FPS for a, b in zip(tomas, tomas[1:]) if a["escena"] != b["escena"]]
     for esc, t in zip(guion["escenas"], tiempos["escenas"]):
         ps, fin = t.get("palabras") or [], t["inicio"] + t["duracion"]
         if cfg["produccion"].get("texto") == "palabras":
@@ -330,11 +344,11 @@ def textos(guion: dict, tiempos: dict, cfg: dict) -> list:
                 b = t["inicio"] + float(ps[k + 3]["t"]) if k + 3 < len(ps) else fin
                 r.append({"t0": a, "t1": min(b, total), "texto": " ".join(p["w"] for p in ps[k:k + 3])})
         elif esc.get("concepto"):
-            c = [_norm(w) for w in esc["concepto"].split()]
-            ws = [_norm(p["w"]) for p in ps]
-            k = next((i for i in range(len(ws)) if ws[i:i + len(c)] == c), None)
+            k = _donde_se_dice(str(esc["concepto"]), ps)
             a = t["inicio"] + (float(ps[k]["t"]) if k is not None else .15)
-            r.append({"t0": a, "t1": min(max(a + 1.2, min(fin, a + 2.6)), total), "texto": str(esc["concepto"])})
+            b = min(max(a + 1.2, min(fin, a + 2.6)), total)
+            b = next((c for c in cambios if a + .9 <= c < b), b)  # .9 s: lo mínimo para leerlo
+            r.append({"t0": a, "t1": b, "texto": str(esc["concepto"])})
     for x, y in zip(r, r[1:]):
         x["t1"] = min(x["t1"], y["t0"])
     return r
@@ -451,7 +465,7 @@ def _lamina(plan: dict, taller: Path, destino: Path) -> Path | None:
         im = Image.open(f).convert("RGB")
         for c, n in enumerate(list(e["tomas"])):
             if 300 * (c + 1) <= im.width:
-                x = im.crop((300 * c, 40 + 533, 300 * (c + 1), 40 + 1066)).resize((180, 320)); cuadros.append((f"{ident}.{n}", x))
+                x = im.crop((300 * c, 40 + 1066, 300 * (c + 1), 40 + 1599)).resize((180, 320)); cuadros.append((f"{ident}.{n}", x))
     if not cuadros:
         return None
     col = 9
@@ -480,21 +494,32 @@ def anatomia(claude, plan: dict) -> None:
 
 
 def _hoja(plan: dict, taller: Path, ids: list, destino: Path) -> Path | None:
-    """Unas pocas escenas en grande: cada toma al empezar (arriba) y al terminar (abajo)."""
+    """Unas pocas escenas en grande: cada toma al empezar (arriba), a la mitad (centro) y al terminar (abajo)."""
     from PIL import Image, ImageDraw
     c = []
     for k in ids:
         f = taller / f"vista_{k}.png"
         if f.exists():
             im = Image.open(f).convert("RGB")
-            c += [(f"{k}.{n}", im.crop((300 * i, 40, 300 * (i + 1), 40 + 1066))) for i, n in enumerate(plan["escenas"][k]["tomas"]) if 300 * (i + 1) <= im.width]
+            c += [(f"{k}.{n}", im.crop((300 * i, 40, 300 * (i + 1), 40 + 1599))) for i, n in enumerate(plan["escenas"][k]["tomas"]) if 300 * (i + 1) <= im.width]
     if not c:
         return None
-    hoja = Image.new("RGB", (306 * len(c), 1090)); d = ImageDraw.Draw(hoja)
+    hoja = Image.new("RGB", (306 * len(c), 1623)); d = ImageDraw.Draw(hoja)
     for i, (n, x) in enumerate(c):
         hoja.paste(x, (306 * i, 24)); d.text((306 * i + 4, 6), n, fill=(255, 255, 255))
     hoja.save(destino)
     return destino
+
+
+def _a_ciegas(claude, lamina: Path) -> dict:
+    """Alguien que no sabe nada del video dice qué ve en cada toma. Quien conoce el guion «reconoce» cosas que el público no."""
+    from .claude import imagen
+    r = claude.json("Eres una persona cualquiera que pasa videos en el móvil, sin sonido. No sabes de qué va este. Dices lo que ves, sin adivinar por quedar bien.",
+                    [{"type": "text", "text": "PRUEBA A CIEGAS. Cada cuadro es una toma y lleva su nombre encima (ignora lo que sugiera el nombre). Di en pocas palabras qué "
+                      'es lo que ves y qué pasa. Si no lo reconoces de un vistazo, escribe «no sé» y a qué se parece. Devuelve {"veo": {"nombre de la toma": "..."}}'},
+                     imagen(lamina)], modelo=claude.modelo_escenas, max_tokens=3000)
+    v = r.get("veo")
+    return {str(k): str(x)[:160] for k, x in v.items()} if isinstance(v, dict) else {}
 
 
 def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int, solo: list | None = None) -> dict:
@@ -511,7 +536,7 @@ def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int, solo:
         guia = "\n".join(f"## {k}: {plan['escenas'][k].get('lugar', '')}\nFicha: " + " | ".join(plan["escenas"][k].get("anatomia") or ["sin ficha: usa lo que sabes"])
                          + "".join(f"\n{k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for n, t in plan["escenas"][k]["tomas"].items()) for k in g)
         r = claude.json("Eres anatomista y director de arte de un estudio 3D. Nada sale al aire si está mal hecho o es anatómicamente falso.",
-                        [{"type": "text", "text": "Mira cada escena EN GRANDE (arriba empieza la toma, abajo termina) y compárala con su ficha:\n" + guia +
+                        [{"type": "text", "text": "Mira cada escena EN GRANDE (arriba empieza la toma, en el centro va por la mitad, abajo termina) y compárala con su ficha:\n" + guia +
                           "\n\nRechaza si: la estructura no se reconoce, le falta o le sobra una parte, está en el sitio o lado equivocado, la proporción es absurda, "
                           "algo flota, se corta o atraviesa otra cosa, una persona sale deforme, parece de plástico o juguete, está oscura o quemada, o no muestra lo "
                           'que se dice. Sé exigente pero concreto. Devuelve {"rehacer": [{"escena": "id", "gravedad": 1 a 3, "que": "qué está mal y cómo debe quedar, '
@@ -522,10 +547,13 @@ def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int, solo:
         malas.update(grupo(i))
     if solo is None:
         lamina = _lamina(plan, taller, trabajo / "lamina.png")
-        guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
+        veo = _a_ciegas(claude, lamina) if lamina else {}
+        guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" + (f"; alguien que no sabe el tema vio: {veo[f'{k}.{n}']}" if f"{k}.{n}" in veo else "")
+                         for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
         r = claude.json("Eres el director de un estudio de videos 3D con millones de vistas. Juzgas con dureza.",
                         [{"type": "text", "text": f"Este es el video entero, toma por toma (cada cuadro lleva escena.toma):\n{guia}\n\nMíralo como espectador: ¿se entiende el "
-                          "proceso sin sonido?, ¿la primera toma detiene?, ¿hay dos tomas casi iguales o un tramo aburrido? Devuelve "
+                          "proceso sin sonido?, ¿la primera toma detiene?, ¿hay dos tomas casi iguales o un tramo aburrido? Si lo que vio quien no sabe el tema es otra cosa (no un nombre técnico que "
+                          "le falte: OTRA cosa), esa toma no explica: di cómo hacer que se reconozca. Devuelve "
                           '{"rehacer": [{"escena": "id", "que": "qué cambiar y cómo debe quedar"}], '
                           '"critica": ["2 o 3 frases para tu próximo video: qué funcionó, qué aburre o no se entiende en ESTE y qué probarías nuevo"]}; '
                           'rehacer vacío si todo está bien.'}, imagen(lamina)], modelo=claude.modelo_escenas, max_tokens=3000) if lamina else {}
@@ -737,7 +765,7 @@ def renderizar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, ava
     p = cfg["produccion"]
     tiempos = {**tiempos, "total": round(float(tiempos["total"]) + COLA, 3)}
     plan = modelar(claude, cfg, guion, tiempos, trabajo, avance)
-    plan["textos"] = textos(guion, tiempos, cfg)
+    plan["textos"] = textos(guion, tiempos, cfg, plan)
     (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     # Si el render falla (GitHub caído…), el próximo turno sigue desde aquí sin volver a gastar Claude; a la
     # tercera se suelta el video para no quedarse atascado.
