@@ -19,7 +19,7 @@ permissions:
 jobs:
   renderizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 170
     strategy:
       fail-fast: false
       max-parallel: 15
@@ -50,7 +50,7 @@ jobs:
           printf '%s' "$PLAN" | base64 -d | gunzip > plan.json
           case "$CALIDAD" in
             rapida) op="--ancho 432 --muestras 4" ;;
-            alta)   op="--ancho 720 --muestras 10" ;;
+            alta)   op="--ancho 720 --muestras 8" ;;
             *)      op="--ancho 540 --muestras 6" ;;
           esac
           set -o pipefail

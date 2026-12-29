@@ -1269,11 +1269,24 @@ def _esperar_renovacion(esperar, arranque: float, tope: float, necesita: float) 
 MODO_PRUEBA = os.environ.get("MODO_PRUEBA", "").strip() == "1"
 
 
+def _otra_prueba() -> bool:
+    """Guarda lo hecho y lanza otra tarea «prueba» que sigue desde ahí."""
+    from . import cuerpo
+    _guardar_avance_en_repo()
+    try:
+        cuerpo._gh("workflow", "run", "bot.yml", "--ref", os.environ.get("GITHUB_REF_NAME", "main"), "-f", "tarea=prueba")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print("No pude pasar el relevo:", e)
+        return False
+
+
 def ejecutar_prueba():
     """Un solo video de la página pedida (o la principal), directo a Telegram, sin publicar.
     No toca la cadena de turnos ni lanza otras tareas."""
     global INICIO
     from .claude import LimiteDeSuscripcion
+    from .cuerpo import SinTiempo
     pedida = os.environ.get("PAGINA_PRUEBA", "").strip()
     canal = pedida if pedida in config.canales() else config.PRINCIPAL
     if pedida and pedida != canal:
@@ -1281,7 +1294,9 @@ def ejecutar_prueba():
                               f"Páginas: {', '.join(config.canales())}")
     config.usar_canal(canal)
     print(f"Video de prueba · página {canal}")
-    telegram.aviso_seguro(f"Empecé un video de prueba ({canal}). Te llega aquí cuando esté; no se publica.")
+    from . import reanudar as _r
+    if not _r.EN_CURSO.exists():
+        telegram.aviso_seguro(f"Empecé un video de prueba ({canal}). Te llega aquí cuando esté; no se publica.")
     arranque = time.monotonic()
     tope = float(os.environ.get("MINUTOS_TAREA", "175"))
     try:
@@ -1289,6 +1304,11 @@ def ejecutar_prueba():
             INICIO = time.monotonic()
             try:
                 return producir()
+            except SinTiempo as e:
+                print("Relevo:", e)
+                if not _otra_prueba():
+                    telegram.aviso_seguro("Se acabó el tiempo de la tarea. Guardé lo hecho: lanza otra vez «prueba» y sigue desde ahí.")
+                return None
             except LimiteDeSuscripcion as e:
                 from . import reanudar
                 if reanudar.AVANCE.get("tema"):  # lo hecho no se pierde
@@ -1297,6 +1317,11 @@ def ejecutar_prueba():
                 falta = (cuando - datetime.now(timezone.utc)).total_seconds() / 60 + 1
                 hora = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%I:%M %p").lstrip("0")
                 if (time.monotonic() - arranque) / 60 + falta + 100 > tope:
+                    if falta < 320:  # espera aquí lo que quepa y otra tarea sigue
+                        telegram.aviso_seguro(f"Se acabó el límite de Claude. Guardé lo hecho y sigo solo después de las {hora} (hora de RD).")
+                        time.sleep(max(1, min(falta, tope - (time.monotonic() - arranque) / 60 - 12)) * 60)
+                        if _otra_prueba():
+                            return None
                     telegram.aviso_seguro(f"Se acabó el límite de Claude y se renueva a las {hora} (hora de RD). Guardé lo hecho: "
                                           "lanza otra vez «prueba» después de esa hora y sigue desde ahí.")
                     return None
@@ -1318,6 +1343,7 @@ def ejecutar(esperar=time.sleep):
     golpe, el vigilante (revisión periódica) relanza la cadena al ver que dejó de latir."""
     global INICIO
     from .claude import LimiteDeSuscripcion
+    from .cuerpo import SinTiempo
     from . import reanudar
     from .memoria import cadena, guardar_cadena
     try:  # una página que cambió de nicho empieza con datos limpios
@@ -1357,6 +1383,10 @@ def ejecutar(esperar=time.sleep):
         INICIO = time.monotonic()  # el tiempo para terminar el video cuenta desde ahora
         try:
             producir()
+        except SinTiempo as e:
+            print("Relevo:", e)
+            _guardar_avance_en_repo()
+            break
         except VozPendiente as e:
             # Nunca se publica con otra voz: el video espera y se vuelve a intentar con Gemini
             cuando, fallos = reanudar.guardar_por_voz()

@@ -44,6 +44,18 @@ Luz: `luces(k,cal,con,bor)` = principal cálida, contraluz fría y borde; o `are
 Ambiente: `D=dust(n,lo,hi,tamaño,color,fuerza)` y `drift(D,t)`. Utilidades: `ss(x,a,b)` escalón suave, `orb(ángulo,distancia,z)` cámara en órbita.
 Cámara: `vista(desde,mira,hasta,mira2,foco=None,lente=50,f=2)`. lente 24-30 interiores, 45-60 normal, 70 detalle. f 1.0-1.6 fondo muy borroso, 3-4 nítido.
 
+# Personas (humano.py): `from humano import *`
+`h=Humano(genero=1,edad=.2,tono='trigueno',pelo='corto',ropa=(.3,.03,.03),centro='head',escala=9)`; dentro de mover: `h.poner(pose,gesto,mirada=(x,y,z))`.
+- genero 0 mujer..1 hombre; edad 0 joven..1 mayor; tono 'claro','trigueno','moreno','oscuro'; pelo 'corto','largo','rapado'; musculo 0..1; peso -1..1; iris, ropa, pantalon = color.
+- escala: 1.6 cuerpo entero, 4 busto, 9 cara, 20 un ojo o una mano (`centro='wrist.L'`). `centro` = hueso en el origen. Mira al frente (-Y).
+- pose: POSES['de_pie','manos_arriba','manos_cara','sentado','correr','mirar_abajo','mirar_arriba'], `mezclar(a,b,k)` para animar, o tuya:
+  {'upperarm01.L':(gx,gy,gz)} en grados y ejes del mundo (Y sube o baja el brazo, X lo lleva adelante con negativo). Dedos: finger1-1.L (pulgar) a finger5-3.L.
+- gesto: {'susto':.8} o 'sonrisa','cerrar_ojos','esfuerzo','asco','boca_abierta','soplar','duda','triste' y se suman. Parpadea alguna vez: da vida.
+- `h.punto('head'|'ojo'|'boca'|'wrist.L'|'finger2-3.L')` = dónde está ahora, para apuntar la cámara o colocar cosas.
+- `rayosx=True` al crearla y `h.rayosx(k)` (0 normal, 1 cristal): el cuerpo se vuelve transparente y se ve lo que pongas dentro. Ver ejemplos/persona_rayosx.py.
+- Retrato: luz cálida grande de un lado, contraluz fría fuerte por detrás del otro, lente 50-60, cámara a la altura de los ojos o algo por debajo.
+  Dale vida: respira (`mover=(0,0,.004*np.sin(t*2))`), mueve cabeza y ojos. Pon un fondo con algo desenfocado; nunca una persona sola en un vacío liso.
+
 # Reglas que evitan los errores de siempre
 - Escala: lo importante mide 2 a 3 unidades y está en el origen; cámara a 2.5-7 de distancia; el frente es -Y y arriba +Z.
 - El color final sale lavado: usa colores base saturados y oscuros (rojo carne .55,.05,.04; no .8,.4,.4). Fondo con color (oscuro, salvo que la visión pida otra cosa), casi igual al de `fg`.
@@ -55,5 +67,5 @@ Cámara: `vista(desde,mira,hasta,mira2,foco=None,lente=50,f=2)`. lente 24-30 int
   misma escena siguen en el tiempo (t no vuelve a cero).
 - El tercio de abajo lleva texto: que lo importante quede en el centro o algo más arriba.
 - Construir en menos de 40 s y menos de 3 millones de caras. Nada de archivos externos ni internet.
-- Sin caras humanas realistas, sin letras ni números dibujados, sin sangre derramada, heridas ni desnudos.
+- Sin letras ni números dibujados, sin sangre derramada, heridas ni desnudos. Las personas, adultas, con ropa o de cristal, y sin parecido con nadie real.
 - No copies los ejemplos: están para ver CÓMO se logra cada textura. Tu escena tiene que ser otra cosa, con otra composición y otros colores.

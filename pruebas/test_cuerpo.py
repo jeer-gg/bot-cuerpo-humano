@@ -157,13 +157,18 @@ os.environ["MINUTOS_TAREA"] = "99999"; LLAMADAS.clear()
 def duerme(s): CORTE["en"] = None
 real_sleep, producir.time.sleep = producir.time.sleep, duerme; producir.ejecutar(); producir.time.sleep = real_sleep; print("  al volver:", LLAMADAS)
 assert CORTE["en"] is None and not [x for x in LLAMADAS if x in ("tema", "guion", "planos")] and not [h for h in hechas if f"modela {h}" in LLAMADAS] and len(VIDEOS) == 2 and not reanudar.EN_CURSO.exists()
+print("== Se acaba el tiempo de la tarea: pasa el relevo y la siguiente termina")
+LLAMADAS.clear(); n_ = len(VIDEOS); os.environ["MINUTOS_TAREA"] = "1"; GH.clear(); producir.ejecutar()
+assert reanudar.EN_CURSO.exists() and any("tarea=prueba" in a for a in GH) and not [x for x in LLAMADAS if x.startswith("modela")]
+os.environ["MINUTOS_TAREA"] = "99999"; producir.ejecutar(); assert LLAMADAS.count("planos") == LLAMADAS.count("guion") == 1 and len(VIDEOS) == n_ + 1 and not reanudar.EN_CURSO.exists()
+from bot import revision; r_ = next(x for x in (config.RAIZ / "salida").glob("*") if (x / "A.mp4").exists()); assert revision.preparar(r_, tmp / "rev") and (tmp / "rev" / "video.mp4").stat().st_size and (tmp / "rev" / "escenas").exists()
 print("== GitHub falla: el siguiente intento no vuelve a gastar Claude")
 LLAMADAS.clear(); FALLA["siempre"] = True
 try: producir.ejecutar(); raise SystemExit("debía fallar")
 except RuntimeError as e: print("  falló como se esperaba:", e)
 assert reanudar.EN_CURSO.exists(); antes = list(LLAMADAS); FALLA.update(siempre=False, primera=False)
 producir.ejecutar(); assert not [x for x in LLAMADAS[len(antes):] if x in ("tema", "guion", "gancho", "verificar", "planos", "director") or x.startswith("modela")], LLAMADAS
-assert len(VIDEOS) == 3 and not reanudar.EN_CURSO.exists()
+assert len(VIDEOS) == 4 and not reanudar.EN_CURSO.exists()
 
 print("== En pausa no gasta; al quitarla trabaja y programa solo")
 producir.MODO_PRUEBA = False

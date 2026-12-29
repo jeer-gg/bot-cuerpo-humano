@@ -122,9 +122,9 @@ produccion:
   minutos_por_escena: 14
   artistas: 2                  # sesiones a la vez
   novedades_cada_dias: 7       # cada cuánto investiga técnicas nuevas de Blender y qué engancha en los virales
-  maquinas: 12                 # máquinas de GitHub para el render (15 como mucho)
-  calidad_render: "normal"     # rapida, normal o alta
-  minutos_render: 90           # si tarda más, se corta y se reintenta en el próximo turno
+  maquinas: 15                 # máquinas de GitHub para el render (15 como mucho)
+  calidad_render: "alta"     # rapida, normal o alta
+  minutos_render: 170          # si tarda más, se corta y se reintenta en el próximo turno
   tiempo_maximo_min: 260
   texto: "concepto"            # "concepto" (frase corta grande) o "palabras" (subtítulos de 3 en 3)
   ab_gancho: false

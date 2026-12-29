@@ -34,6 +34,16 @@ FPS = 24
 BLENDER = config.RAIZ / "blender" / "cuerpo"
 PYTHON = os.environ.get("PYTHON_BLENDER", str(config.RAIZ / "vendor" / "blender-venv" / "bin" / "python"))
 WORKFLOW = "cuerpo.yml"
+ARRANQUE = time.monotonic()
+
+
+class SinTiempo(Exception):
+    """La tarea de GitHub se acaba: se guarda lo hecho y otra tarea sigue desde ahí."""
+
+
+def _quedan() -> float:
+    """Minutos que le quedan a esta tarea de GitHub."""
+    return float(os.environ.get("MINUTOS_TAREA", "340")) - (time.monotonic() - ARRANQUE) / 60
 
 
 def _norm(s) -> str:
@@ -118,8 +128,10 @@ mando. Nadie te fija estilo, formato, ritmo ni número de escenas: inventa el vi
   a otro. Cada paso provoca el siguiente y se puede MOSTRAR.
 - Entretenimiento de verdad: tensión, un obstáculo, una sorpresa a mitad, alguna comparación inesperada o un toque de humor, y un
   final que recompense haber llegado.
-- Todo se modela en Blender con código: tejidos, células, órganos, fluidos, objetos y partes del cuerpo salen muy bien; caras y personas
-  actuando, no. Sin consejos de salud, enfermedades, heridas ni sangre derramada.
+- Todo se modela en Blender con código: tejidos, células, órganos, fluidos y objetos salen muy bien, y hay PERSONAS 3D adultas (cuerpo, cara con
+  gestos, manos, ropa, pelo, poses) que pueden volverse de cristal para entrar en ellas. Lo que más vistas da en este nicho es justo eso: alguien a quien
+  le pasa algo reconocible y, sin corte, la cámara se mete dentro a ver la causa. Mejor momentos quietos o gestos claros que acción
+  complicada. Sin consejos de salud, enfermedades, heridas ni sangre derramada.
 
 Devuelve JSON:
 {{"idea": "la idea visual en 2 frases", "protagonista": "a qué o a quién seguimos y qué quiere o qué le pasa", "tono": "...",
@@ -204,8 +216,8 @@ def _pedido_planos(guion: dict, tiempos: dict, cfg: dict) -> tuple[str, str]:
     ps, total = palabras_de(tiempos), float(tiempos["total"])
     voz = " ".join(f"[{i}|{x['t']:.1f}s]{x['w']}" for i, x in enumerate(ps))
     system = ("Eres el director de un estudio de videos 3D cortos con millones de vistas. Decides qué se ve en cada segundo. Odias repetir un "
-              "plano y odias las plantillas. Todo se modela en Blender con código: tejidos, células, órganos, fluidos, objetos y partes del "
-              "cuerpo salen muy bien; caras humanas y personas haciendo cosas, no.")
+              "plano y odias las plantillas. Todo se modela en Blender con código: tejidos, células, órganos, fluidos, objetos y PERSONAS "
+              "adultas con ropa, gestos y poses (que pueden volverse de cristal y dejar ver por dentro).")
     usuario = f"""TU VISIÓN
 {_vision(guion) or 'Un viaje asombroso por dentro del cuerpo.'}
 
@@ -217,6 +229,8 @@ Idea de cada escena del guionista: {json.dumps([e.get('visual', '') for e in gui
 Diseña el video: unas {_cuantas(total, guion)} escenas 3D NUEVAS, cada una un lugar distinto. El rumbo creativo es tuyo.
 - La imagen EXPLICA: sin sonido se tiene que entender el proceso paso a paso. Cada toma muestra justo lo que se dice en ese momento, y lo
   que pasa en una es la causa de lo que pasa en la siguiente (algo entra, empuja, se abre, avisa, se rompe). Di la acción, no «se ve X».
+- Si el tema se vive por fuera, muestra a la persona a la que le pasa (cara, manos, cuerpo) y entra desde ahí; vuelve a ella cuando el efecto se
+  note. Siempre la misma persona: descríbela igual cada vez (edad, tono de piel, pelo, color de ropa).
 - Hay un hilo: el protagonista o un color, forma u objeto suyo se reconoce de un lugar a otro.
 - "escena" = un lugar modelado, con su forma, escala, y luz dentro del look del video. No vuelve a salir. Casi todas con una sola toma; dos
   seguidas solo si el momento lo pide. La primera es la más impactante y arranca en plena acción.
@@ -330,7 +344,7 @@ def _taller(plan: dict, trabajo: Path) -> Path:
     """Carpeta donde trabajan los artistas: las herramientas, los ejemplos y sus escenas. Sin claves ni código del bot."""
     t = trabajo / "taller"
     t.mkdir(parents=True, exist_ok=True)
-    for f in ("lib.py", "render.py", "ver.py"):
+    for f in ("lib.py", "humano.py", "humano.npz", "render.py", "ver.py"):
         shutil.copy(BLENDER / f, t / f)
     shutil.copytree(BLENDER / "ejemplos", t / "ejemplos", dirs_exist_ok=True)
     (t / "tomas.json").write_text(json.dumps({k: {n: {"t0": x["t0"], "dura": x["dura"]} for n, x in e["tomas"].items()}
@@ -449,7 +463,7 @@ def _revisar(claude, plan: dict, taller: Path, trabajo: Path, maximo: int) -> di
     guia = "\n".join(f"- {k}.{n}: se oye «{t['voz']}»; debe verse: {t['pasa']}" for k, e in plan["escenas"].items() for n, t in e["tomas"].items())
     r = claude.json("Eres el director de un estudio de Reels 3D de ciencia. Juzgas con dureza: solo pasa lo que parece hecho por un estudio profesional.",
                     [{"type": "text", "text": f"Este es el video entero, toma por toma (cada cuadro lleva escena.toma):\n{guia}\n\nBusca lo peor: no se entiende qué "
-                      "es, no explica el paso que toca, está liso o parece juguete, mal encuadrado, oscuro o quemado, no muestra lo que se dice, o dos tomas casi iguales. "
+                      "es, no explica el paso que toca, la persona se ve rota o rara, está liso o parece juguete, mal encuadrado, oscuro o quemado, no muestra lo que se dice, o dos tomas casi iguales. "
                       f"Elige como mucho {maximo} escenas, solo si de verdad mejoran rehaciendo algo concreto. "
                       'Devuelve {"rehacer": [{"escena": "id", "que": "qué está mal en qué tomas y cómo debe quedar"}], '
                       '"critica": ["2 o 3 frases para tu próximo video: qué funcionó, qué aburre o no se entiende en ESTE y qué probarías nuevo"]}; '
@@ -512,6 +526,8 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         nonlocal limite
         if limite:
             return
+        if _quedan() < 1.2 * n * float(p.get("minutos_por_escena", 14)):
+            limite = SinTiempo("no da tiempo a modelar más en esta tarea"); return
         try:
             hechas, corte = hacer_lote(claude, cfg, plan, ids, taller)
             limite = limite or corte
@@ -538,6 +554,8 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         print("Revisión del director:", rehacer or "todo bien")
         ids, corte = list(rehacer), None
         for i in range(0, len(ids), n):
+            if _quedan() < 1.2 * n * float(p.get("minutos_por_escena", 14)):
+                break
             lote = ids[i:i + n]
             hechas, corte = hacer_lote(claude, cfg, plan, lote, taller, {k: rehacer[k] for k in lote})
             codigos.update(hechas)
@@ -608,7 +626,7 @@ def dibujar(plan: dict, trabajo: Path, avance: dict, p: dict, latido=None, dormi
         avance["render_cuerpo"] = nombre
         print(f"Render en marcha: {plan['cuadros']} cuadros, {len(plan['tomas'])} tomas")
     inicio, repetido, ultimo_latido = time.monotonic(), False, time.monotonic()
-    limite = float(p.get("minutos_render", 90)) * 60
+    limite = float(p.get("minutos_render", 170)) * 60
     while True:
         dormir(30)
         run = _buscar(nombre)
@@ -619,6 +637,8 @@ def dibujar(plan: dict, trabajo: Path, avance: dict, p: dict, latido=None, dormi
             _gh("run", "rerun", str(run["databaseId"]), "--failed")
             repetido = True
             dormir(60)
+        if _quedan() < 25:
+            raise SinTiempo("el render sigue en marcha")
         if time.monotonic() - inicio > limite:
             raise RuntimeError(f"El render no terminó en {limite / 60:.0f} minutos")
         if latido and time.monotonic() - ultimo_latido > 1200:
@@ -650,6 +670,10 @@ def renderizar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, ava
     try:
         cuadros = dibujar(plan, trabajo, avance, p, latido)
         final = montar(plan, cuadros, config.PUBLICO / tiempos["audio"], trabajo, musica, float(p.get("volumen_musica", .16)))
+    except SinTiempo:
+        avance["intentos_render"] -= 1
+        reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in avance.items() if k != "reanudado"})
+        raise
     except Exception:
         avance.pop("render_cuerpo", None)
         if avance["intentos_render"] >= 3:

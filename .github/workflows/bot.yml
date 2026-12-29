@@ -118,6 +118,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Memoria: video $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash || true
           git push || true
+      - name: Dejar una copia ligera para revisar (rama «revision»)
+        if: always()
+        run: python -m bot.revision || true
       - name: Guardar guion y fotogramas para revisar
         if: always()
         uses: actions/upload-artifact@v4
@@ -128,6 +131,7 @@ jobs:
             salida/*/fotos/*.png
             salida/*/plan_cuerpo.json
             salida/*/lamina.png
+            salida/*/A.mp4
             salida/*/taller/*.py
             salida/*/taller/vista_*.png
           retention-days: 7
