@@ -11,7 +11,7 @@ workflow *Render del cuerpo humano*, que las dibuja en varias máquinas sin gast
 
 **Ajustes:** `canales/principal.yaml` (temas, canales virales, voz, horarios, máquinas, calidad y pausa de esta página).
 
-**La biblioteca:** `escenas.py` y `escenas2.py` (16 escenas), con sus cámaras en `catalogo.json`.
+**La biblioteca:** `escenas.py`, `escenas2.py` y `escenas3.py` (21 escenas), con sus cámaras en `catalogo.json`.
 Para añadir una cámara, agrega una vista al final de la escena y ejecuta `python render.py --catalogo`.
 Para mirarla: `python render.py carpeta --prueba corazon.frente`.
 

@@ -4,9 +4,9 @@ canal:
   etiqueta: "Cuerpo humano (ES)"
   nicho_id: "cuerpo-humano"
   formato: "explicativo"
-  rol: "videos 3D realistas que entran en el cuerpo humano y muestran cómo funciona por dentro"
-  nicho: "cómo funciona el cuerpo humano por dentro, contado como un viaje en 3D"
-  nombre: "Cuerpo humano por dentro"
+  rol: "videos 3D realistas sobre el cuerpo humano, por fuera y por dentro: por qué es así, qué hace y cómo funciona"
+  nicho: "el cuerpo humano en general, por fuera y por dentro, contado como un viaje en 3D"
+  nombre: "Cuerpo humano"
   idioma: "español latino neutro, cercano y con asombro, hablándole de tú al espectador"
   publico: "jóvenes y adultos de 16 a 55 años en Latinoamérica y los hispanos de Estados Unidos y España"
   ejemplo_tema: >-
@@ -19,6 +19,11 @@ canal:
     - "la comida por dentro (qué pasa en el estómago y el intestino con lo que comes, pura mecánica)"
     - "las defensas (cómo una célula persigue y se come a una bacteria)"
     - "huesos, músculos y movimiento (qué hace falta para levantar un dedo)"
+    - "el cuerpo por fuera: manos, uñas, huellas dactilares, dedos arrugados en el agua"
+    - "la boca: dientes, lengua, sabores, saliva y la voz"
+    - "piel y pelo: piel de gallina, sudor, lunares, canas, por qué crece el pelo"
+    - "reacciones raras de todos los días: bostezar, estornudar, sonrojarse, hipo, cosquillas, calambres"
+    - "el cuerpo en general: por qué tenemos cada parte, récords, límites y restos de la evolución"
     - "células y ADN (la fábrica que llevas en cada célula)"
   prohibidos:
     - "consejos médicos, dosis o tratamientos"
@@ -26,7 +31,7 @@ canal:
     - "sexo, embarazo y reproducción"
     - "muertes, heridas, cirugías, gore"
     - "política, religión y dinero"
-    - "temas que no se puedan mostrar con la biblioteca 3D (cerebro, neuronas, sinapsis, ojo, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
+    - "temas que no se puedan mostrar con la biblioteca 3D (por fuera: cuerpo entero translúcido, manos, uñas, huella dactilar, boca, dientes, lengua, ojo, piel erizada, pelos, sudor; por dentro: cerebro, neuronas, sinapsis, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
   tendencias: {activo: false}
   # TEMAS VIRALES: igual que el bot explicativo. Una vez al día junta los videos del nicho que más funcionaron,
   # los ordena y Claude hace TU versión del mismo tema (guion, datos y animación propios). Los enlaces que
@@ -50,8 +55,14 @@ canal:
       - "qué pasa dentro de tu cuerpo shorts"
       - "tu cuerpo cuando shorts animación"
       - "cómo funciona el cuerpo humano shorts"
+      - "por qué tu cuerpo hace esto shorts"
+      - "why does your body do this shorts"
     # Estos canales también hacen otros temas: solo pasan los títulos que hablan del cuerpo…
-    solo_con: ["cuerpo", "organo", "cerebr", "neuron", "mente", "corazon", "latid", "sangre", "vena", "arteria", "pulmon", "respir",
+    solo_con: ["mano", "dedo", "huella", "uña", "boca", "diente", "lengua", "labio", "saliva", "nariz", "oreja", "tu cara", "rostro", "ceja", "pestaña",
+      "barba", "calvo", "calvicie", "canas", "lunar", "lunares", "arruga", "cicatri", "ombligo", "pie", "pierna", "brazo", "rodilla", "estatura", "calambre", "zurdo",
+      "hand", "finger", "nail", "tooth", "teeth", "tongue", "lip", "nose", "your face", "eyebrow", "eyelash", "beard", "bald", "freckle", "wrinkl", "scar",
+      "belly button", "foot", "feet", "toe", "knee", "left-handed", "burp", "cramp", "saliva",
+      "cuerpo", "organo", "cerebr", "neuron", "mente", "corazon", "latid", "sangre", "vena", "arteria", "pulmon", "respir",
       "estomago", "intestin", "digest", "ojo", "pupila", "parpade", "oido", "piel", "pelo", "cabello", "sudor", "sudas", "hueso", "esquelet",
       "musculo", "celula", "adn", "bacteri", "globulo", "defensas", "inmun", "dormi", "duerm", "sueño", "asust", "miedo", "bostez", "estornud",
       "hipo", "cosquill", "llora", "blush", "sonroj", "hambre", "hungry", "body", "bodies", "organ", "organs", "brain", "neuron", "heart", "blood", "vein", "lung", "breath", "stomach", "gut", "digest",
@@ -74,6 +85,12 @@ canal:
       adaptar: >-
         «El viaje de un glóbulo rojo»: la cámara sigue a algo (un bocado, un sonido, una gota de sangre, una señal)
         de principio a fin, con obstáculos y un destino.
+    - id: "por-fuera"
+      nombre: "Por qué tu cuerpo es así por fuera"
+      busquedas: ["why do fingers wrinkle in water shorts", "por qué se arrugan los dedos shorts", "why do we have fingerprints shorts", "why do humans have eyebrows shorts"]
+      adaptar: >-
+        «¿Por qué se te arrugan los dedos en el agua?»: algo que todos ven en su propio cuerpo; se muestra por fuera
+        y luego se entra a ver la causa real.
     - id: "numeros-imposibles"
       nombre: "Datos del cuerpo que parecen mentira"
       busquedas: ["human body facts shorts animation", "datos increíbles del cuerpo humano shorts", "your brain facts shorts"]

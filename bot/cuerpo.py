@@ -39,7 +39,7 @@ def escribir_guion(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     ritmo = real(float(p.get("palabras_por_segundo", 2.5)))
     minimo, maximo = int(p["duracion_min"] * ritmo), int(p["duracion_max"] * ritmo)
     system = (profesional("guionista") + "Eres guionista de videos cortos para Facebook Reels en "
-              f"{canal['idioma']}. Cuentas cómo funciona el cuerpo humano como un viaje: frases cortas, ritmo natural "
+              f"{canal['idioma']}. Cuentas el cuerpo humano, por dentro y por fuera, como un viaje: frases cortas, ritmo natural "
               "y asombro. Cada dato es cierto y tiene fuente confiable: investiga antes de escribir.")
     tomas = "\n".join(f"- {k}: {v}" for k, v in catalogo().items())
     usuario = f"""Tema: {tema['tema']}
@@ -54,6 +54,8 @@ BIBLIOTECA DE TOMAS 3D (son las ÚNICAS imágenes que existen; escribe el guion 
 Reglas:
 - Entre {minimo} y {maximo} palabras en total, en 9 a 13 escenas. Cada escena, una idea de 3 a 6 segundos.
 - La primera frase ES el gancho (6 a 12 palabras), sin saludo; promete algo que solo se cobra al final.
+- Si el tema es de algo que se ve por fuera (piel, manos, boca, ojos, pelo), empieza mostrándolo por fuera y luego
+  entra al cuerpo a enseñar por qué pasa. Las tomas "cuerpo.*" sirven para ubicar dónde ocurre algo.
 - Una sola historia con orden: cada escena lleva a la siguiente. Una vuelta de tuerca a mitad del video.
 - La respuesta prometida se entrega antes del final, y la última frase se encadena con la primera
   (salvo que arriba se pida una SERIE con otro final).
@@ -81,23 +83,25 @@ def _norm(s) -> str:
     return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
 
 
-_PISTAS = [("sinapsis", "sinaps mensajer quimic neurotrans conexion"), ("neurona", "neuron impuls electric senal nervio"),
+_PISTAS = [("huella", "huella yema"), ("mano", "mano dedo una palma puno"), ("boca", "boca diente lengua labio sabor muela saliva"),
+           ("erizada", "erizad erizan gallina escalofri vello"),
+           ("sinapsis", "sinaps mensajer quimic neurotrans conexion"), ("neurona", "neuron impuls electric senal nervio"),
            ("cerebro", "cerebr memoria recuerd piens decid mente"), ("oido", "oido sonido oye oir escuch ruido"),
            ("ojo", "ojo pupila iris vista luz mir ves"), ("pulmon", "pulmon aire respir oxigen alveol"),
            ("corazon", "corazon latid late bombea"), ("sangre", "sangre globulo arteria vena"),
            ("estomago", "estomag acido trag bocado comida"), ("intestino", "intestin nutrient vellosidad absorb"),
            ("defensa", "bacteri defens microb invasor"), ("adn", "adn gen letras instruccion"),
            ("celula", "celula mitocondri energia nucleo"), ("hueso", "hueso medula esquelet"),
-           ("musculo", "muscul fibra fuerza mueve contrae"), ("piel", "piel pelo sudor tacto poro")]
+           ("musculo", "muscul fibra fuerza mueve contrae"), ("piel", "piel pelo sudor tacto poro"), ("cuerpo", "cuerpo pierna brazo pie cabeza organo")]
 
 
 def _por_palabras(texto: str, cat: dict, anterior: str) -> str:
     """Toma de respaldo cuando la pedida no existe: el órgano que se nombra, o el de la toma anterior."""
     t = [_norm(x) for x in texto.split()]
     for escena, pistas in _PISTAS:
-        if any(w.startswith(q) for q in pistas.split() for w in t):
+        if any((w == q or w == q + "s") if len(q) < 5 else w.startswith(q) for q in pistas.split() for w in t):
             return next(k for k in cat if k.startswith(escena + "."))
-    return anterior or "neurona.red"
+    return anterior or "cuerpo.entero"
 
 
 def _otra_vista(toma: str, cat: dict, usos: dict) -> str:

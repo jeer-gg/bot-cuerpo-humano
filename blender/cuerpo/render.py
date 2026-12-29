@@ -25,10 +25,10 @@ def main():
     ap.add_argument("--catalogo", action="store_true")
     a = ap.parse_args()
     import bpy
-    import escenas, escenas2
+    import escenas, escenas2, escenas3
     from lib import cam, look, V
-    todas = {**escenas.TODAS, **escenas2.TODAS}
-    for m in (escenas, escenas2):
+    todas = {**escenas.TODAS, **escenas2.TODAS, **escenas3.TODAS}
+    for m in (escenas, escenas2, escenas3):
         m.R = dict(w=a.ancho, h=a.ancho * 16 // 9, spp=a.muestras); m.Q = int(a.rapido)
     if a.catalogo:
         cat = {}

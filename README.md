@@ -1,6 +1,6 @@
 # Bot del cuerpo humano
 
-Copia del bot explicativo. Cambian dos cosas: los **temas** (cómo funciona el cuerpo por dentro) y las
+Copia del bot explicativo. Cambian dos cosas: los **temas** (el cuerpo humano, por fuera y por dentro) y las
 **imágenes** (3D realista de Blender en vez de ilustraciones). Lo demás es igual: temas virales, lecciones,
 series, voz de Gemini, control de calidad, puntaje viral, horarios y publicación en Facebook.
 

@@ -45,8 +45,10 @@ for s in range(300):
     tx = cuerpo.textos(g, ti, cfg); assert all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tx, tx[1:]))
 # Filtro de virales: solo temas del cuerpo, nada de salud; las demás páginas no cambian
 from bot import referencias
-SI = ["Tus Órganos Cuando Caminas 10,000 Pasos al Día", "What would happen if you didn’t sleep?", "¿Por qué te da hipo?", "Why do we get goosebumps?"]
+SI = ["Tus Órganos Cuando Caminas 10,000 Pasos al Día", "What would happen if you didn’t sleep?", "¿Por qué te da hipo?", "Why do we get goosebumps?", "¿Por qué se arrugan los dedos en el agua?", "Why your teeth can't heal", "Por qué tienes uñas"]
 NO = ["This shark can't stop swimming", "Los 5 síntomas del cáncer", "What happens when you die?", "Heart disease explained", "World's biggest earthquake", "How ships float"]
+for frase, esc in (("mira tus dedos y tus uñas", "mano"), ("la lengua", "boca"), ("se te eriza la piel de gallina", "erizada"), ("late el corazón", "corazon")):
+    assert cuerpo._por_palabras(frase, cat, "").startswith(esc), (frase, cuerpo._por_palabras(frase, cat, ""))
 assert all(referencias.del_nicho(x, cfg) for x in SI), [x for x in SI if not referencias.del_nicho(x, cfg)]
 assert not any(referencias.del_nicho(x, cfg) for x in NO), [x for x in NO if referencias.del_nicho(x, cfg)]
 

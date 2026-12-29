@@ -41,5 +41,20 @@
  "estomago.interior": "dentro del estómago: el ácido burbujea y deshace trozos de comida",
  "estomago.acido": "el ácido del estómago burbujeando sobre la comida, muy de cerca",
  "oido.caracol": "el caracol del oído: el sonido viaja por la espiral convertido en luz",
- "oido.espiral": "la espiral del oído muy de cerca, con el sonido recorriéndola"
+ "oido.espiral": "la espiral del oído muy de cerca, con el sonido recorriéndola",
+ "cuerpo.entero": "el cuerpo humano entero, translúcido, con sus órganos y su sangre encendidos",
+ "cuerpo.torso": "el torso translúcido con corazón, pulmones, estómago e intestinos",
+ "cuerpo.cabeza": "la cabeza translúcida con el cerebro dentro",
+ "cuerpo.piernas": "las piernas translúcidas con la sangre bajando",
+ "mano.palma": "una mano humana abierta, vista por la palma con sus líneas",
+ "mano.dorso": "el dorso de la mano con sus venas y uñas",
+ "mano.dedos": "las yemas de los dedos muy de cerca",
+ "mano.unas": "las uñas de la mano muy de cerca",
+ "huella.completa": "la huella dactilar de un dedo, con todas sus líneas",
+ "huella.macro": "las líneas de la huella muy de cerca, con gotitas de sudor saliendo de los poros",
+ "erizada.erizar": "la piel de gallina: los poros se levantan y los pelos se ponen de punta",
+ "erizada.ras": "los pelos erizándose, vistos a ras de la piel",
+ "boca.abierta": "una boca abierta: labios, dientes, lengua y garganta",
+ "boca.lengua": "la lengua muy de cerca, con las papilas del gusto",
+ "boca.dientes": "los dientes muy de cerca, en la encía"
 }
