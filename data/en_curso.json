@@ -1,0 +1,2007 @@
+{
+  "inicio": "2026-12-29T08:06:53+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "Tus órganos cuando se te pone la piel de gallina",
+    "angulo": "Un músculo diminuto jala cada pelo: es un resto evolutivo para esponjar el pelaje que ya no tenemos; se ve a escala microscópica.",
+    "subtema": "el cuerpo en general: restos de la evolución",
+    "tendencia": "",
+    "pregunta_origen": "¿Por qué se te eriza la piel?",
+    "gancho": "Tienes millones de músculos diminutos que ya no sirven para nada.",
+    "dato_sorpresa": "Cada pelo tiene un músculo erector (arrector pili); al contraerse levanta el pelo y forma el «granito». En mamíferos peludos retiene aire y esponja el pelaje.",
+    "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK544307/",
+    "tono_visual": "libre",
+    "puntos": {
+      "curiosidad": 4,
+      "emocion": 4,
+      "compartir": 4,
+      "utilidad": 1,
+      "universal": 5,
+      "visual": 5,
+      "verificable": 5,
+      "probado": 4
+    },
+    "inspirado_en": "Tus Órganos Cuando Comes Picante | Casi Creativo",
+    "nicho_origen": "cuerpo-humano",
+    "por_que": "Resto evolutivo (subtema preferido) con sensación cotidiana; muy verificable y muy visual con zoom a la piel.",
+    "puntaje_viral": 7.8
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "calida",
+    "colores": {
+      "fondo": "#FFF4E0",
+      "tinta": "#1E1B2E",
+      "acentos": [
+        "#FF6B35",
+        "#F7B32B",
+        "#2EC4B6",
+        "#E71D36"
+      ]
+    },
+    "tipo_gancho": "dato sorprendente con número",
+    "estructura": "TU CUERPO ANTE X COTIDIANO: fórmula probada en 6 videos de 2 creadores (mediana 19.3 M vistas). GANCHO: Nombrar una acción o sustancia común que el espectador hace a diario («Tus órganos cuando comes/bebes X») y prometer ver su efecto interno. PASOS: Situación cotidiana en pantalla → el alimento o hábito entra al cuerpo → efecto en el primer órgano → reacciones en cadena en los otros órganos, a menudo personificados con reacción emocional → efecto más fuerte o inesperado → resultado final en el cuerpo. CIERRE: Remate con giro (el efecto inesperado o el órgano que «sufre» o «celebra») o vuelta a la situación inicial. VISUAL: Animación 2D/3D con órganos personificados, humor ligero, rótulos con el nombre del órgano, cortes rápidos entre órganos, color que cambia según el efecto. POR QUÉ FUNCIONA: Parte de algo que el espectador ya hace, así que el tema le resulta personal, y la cadena de reacciones mantiene la curiosidad. Ejemplos reales (no copiarlos, solo la fórmula): «Tus Órganos Cuando Haces Ayuno Intermitente | Casi Creativo» (23.4 M); «How the food you eat affects your brain - Mia Nacamulli» (22.1 M); «How sugar affects the brain - Nicole Avena» (19.4 M)"
+  },
+  "guion": {
+    "titulo": "Tu piel de gallina: un músculo que iza una vela sin tela",
+    "descripcion": "Sigue a un músculo de menos de dos milímetros desde el frío del congelador hasta el pelo erizado. Al final descubres el secreto que guarda en su base.",
+    "portada": "¿QUÉ ABRIGO?",
+    "pregunta_comentarios": "¿Qué canción te pone la piel de gallina?",
+    "hashtags": [
+      "#pieldegallina",
+      "#cuerpohumano",
+      "#ciencia",
+      "#sabiasque",
+      "#folículos"
+    ],
+    "datos_clave": [
+      {
+        "dato": "En vello fino (vellus) de piel facial humana, los músculos erectores del vello miden de media unos 1.658 µm, están a unos 944 µm de profundidad y forman un ángulo de unos 29 grados. Son medidas de la cara, no de todo el cuerpo.",
+        "fuente": "https://pubmed.ncbi.nlm.nih.gov/35726958/"
+      },
+      {
+        "dato": "El músculo se inserta en el folículo a la altura del bulge, la zona con células madre. No todos los pelos lo tienen.",
+        "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK470321/"
+      },
+      {
+        "dato": "El cuerpo humano tiene cerca de 5 millones de folículos pilosos (cifra muy repetida, de divulgación).",
+        "fuente": "https://biologyinsights.com/how-many-hairs-are-on-the-human-body/"
+      },
+      {
+        "dato": "Humanos y chimpancés tienen una densidad de folículos parecida (estudio de 2018, 7 humanos y 4 chimpancés); en casi toda nuestra piel crece vello finísimo.",
+        "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065"
+      },
+      {
+        "dato": "Las fibras C humanas, el tipo al que pertenecen las simpáticas de la piel, conducen a menos de 2 m/s.",
+        "fuente": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2019.00970/pdf"
+      },
+      {
+        "dato": "El pelo erizado atrapa aire y aísla en animales peludos, y los hace parecer más grandes ante una amenaza.",
+        "fuente": "https://en.wikipedia.org/wiki/Goose_bumps"
+      },
+      {
+        "dato": "En ratones, el nervio simpático activa las células madre del folículo con contactos parecidos a sinapsis y noradrenalina; el músculo erector mantiene esa conexión.",
+        "fuente": "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+      },
+      {
+        "dato": "En ratones sin el músculo, el nervio se retrae y pierde la conexión; con frío prolongado se activa el crecimiento de pelo nuevo.",
+        "fuente": "https://news.harvard.edu/gazette/?p=309236"
+      },
+      {
+        "dato": "Los ratones expuestos al frío produjeron pelo nuevo en menos de dos semanas; esto aún no se ha observado en humanos.",
+        "fuente": "https://www.sciencenews.org/article/goose-bumps-could-boost-hair-growth"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "¿Por qué tu cuerpo se pone un abrigo que no existe?",
+        "concepto": "Abrigo fantasma",
+        "palabra_clave": "abrigo",
+        "visual": "Fotograma 0: la mujer en bata, con el congelador abierto, mira el helado mientras su antebrazo en primer plano se cubre de un pelaje fantasma de filamentos de luz blanca azulada que parpadea. En el primer segundo el pelaje se apaga de golpe y queda el vello fino, erizado, con vaho a contraluz.",
+        "tono_voz": "Immediate, intrigued whisper-close tone, a hint of playful mystery from the very first word.",
+        "rotulo": "Un abrigo fantasma",
+        "aparte": false
+      },
+      {
+        "voz": "El frío dispara sensores en tu piel.",
+        "concepto": "Alarmas en cadena",
+        "palabra_clave": "sensores",
+        "visual": "El brazo se vuelve de cristal y la cámara entra por un poro sin corte. Las terminaciones nerviosas se encienden una tras otra como alarmas en cadena, con destellos turquesa.",
+        "tono_voz": "Quick, energetic, a little breathless, like announcing an alarm.",
+        "aparte": false
+      },
+      {
+        "voz": "La alarma llega al cerebro, que responde solo. Es un reflejo.",
+        "concepto": "Reflejo automático",
+        "palabra_clave": "cerebro",
+        "visual": "La señal turquesa sube por los nervios del brazo hasta la médula y el cerebro, que se ilumina. Un plano corto de la mujer, que ni lo nota y mira los helados.",
+        "tono_voz": "Matter-of-fact with dry humor, as if the brain didn't ask her permission.",
+        "aparte": false
+      },
+      {
+        "voz": "La orden baja por fibras lentas: menos de dos metros por segundo.",
+        "concepto": "Paso de peatón",
+        "palabra_clave": "lentas",
+        "visual": "El pulso turquesa baja en cámara lenta por fibras finísimas, como fibra óptica. Corte cómico a ella mirando sabores mientras la señal avanza a paso de peatón.",
+        "tono_voz": "Deadpan, slightly teasing, slowing down on 'lentas' for comic effect.",
+        "aparte": false
+      },
+      {
+        "voz": "A cerca de un milímetro bajo la piel espera un cable de unos uno coma siete milímetros, agarrado a la raíz del pelo.",
+        "concepto": "Un cable de 1,7 mm",
+        "palabra_clave": "cable",
+        "visual": "El pulso llega a la dermis, un bosque de algas translúcidas con colágeno de ámbar y folículos como columnas de vidrio ahumado. Aparece el protagonista, un haz de fibras color coral inclinado unos 29 grados, anclado arriba y agarrado al costado del folículo. Rótulo pequeño: «Medido en vello de la cara».",
+        "tono_voz": "Warm and awed, like introducing a hero, with a touch of tenderness.",
+        "aparte": false
+      },
+      {
+        "voz": "El nervio suelta noradrenalina, una señal química que hace acortarse al músculo.",
+        "concepto": "Noradrenalina",
+        "palabra_clave": "noradrenalina",
+        "visual": "Medio segundo de silencio. La punta del nervio suelta moléculas que encajan en los receptores del músculo como llaves en cerraduras. Las fibras coral se acortan visiblemente.",
+        "tono_voz": "Hushed pause, then crisp and precise, building tension.",
+        "aparte": false
+      },
+      {
+        "voz": "El cable tira y el pelo se pone de pie. El borde del folículo sube como volcancito: eso es el granito.",
+        "concepto": "Volcancitos",
+        "palabra_clave": "granito",
+        "visual": "Plano largo de unos 4 segundos. El músculo tira en diagonal desde lo profundo y el pelo se levanta como un mástil. La piel se deforma: el borde sube como un volcancito. Plano abierto a ras de piel: cientos de cráteres brotan en oleada por el brazo.",
+        "tono_voz": "Triumphant and delighted, a small epic moment, rising excitement.",
+        "aparte": false
+      },
+      {
+        "voz": "¿Para qué? En un animal peludo, el pelo erguido atrapa aire y abriga. Un gato erizado parece enorme.",
+        "concepto": "Un abrigo de aire",
+        "palabra_clave": "abriga",
+        "visual": "Aparece el pelaje fantasma de filamentos de luz blanca azulada sobre el brazo. Corte rápido a un gato que se eriza y se agranda. Capas de aire quieto atrapadas entre los pelos, como un abrigo de plumas.",
+        "tono_voz": "Quick and playful, accelerating with the cat, a wink of humor.",
+        "aparte": false
+      },
+      {
+        "voz": "Pero tu pelo es pelusa, aunque tienes cerca de cinco millones de folículos. El músculo iza una vela sin tela.",
+        "concepto": "Una vela sin tela",
+        "palabra_clave": "vela",
+        "visual": "El pelaje fantasma se apaga de golpe y la imagen frena en seco. El músculo tira de un pelo fino y diminuto, como un marinero que iza una vela sin tela. Breve vista de miles de folículos en la piel.",
+        "tono_voz": "Drops to dry, deadpan, slightly sad-funny; a comic beat on the last sentence.",
+        "aparte": false
+      },
+      {
+        "voz": "Parece el final. Pero bajamos por el cable y hallamos células madre dormidas, las que fabrican pelo nuevo.",
+        "concepto": "Células madre dormidas",
+        "palabra_clave": "dormidas",
+        "visual": "Descenso lento de unos 5 segundos por el cable coral, casi sin música. Al fondo, en el punto de agarre, un nido de perlas doradas apagadas que esperan en silencio.",
+        "tono_voz": "Slow, hushed, full of wonder; a twist that reopens curiosity.",
+        "aparte": false
+      },
+      {
+        "voz": "El nervio usa el músculo de puente para tocarlas. En ratones, sin músculo, el nervio pierde la conexión.",
+        "concepto": "El músculo es puente",
+        "palabra_clave": "puente",
+        "visual": "El nervio de fibra óptica corre pegado al músculo y, usándolo de puente, toca las perlas con pequeños contactos. Al quitar el músculo en una vista de ratón, el nervio se retrae y pierde la conexión.",
+        "tono_voz": "Clear, revelatory, a slow reveal with growing awe.",
+        "aparte": false
+      },
+      {
+        "voz": "Con frío prolongado, las perlas se encienden: pelo nuevo en menos de dos semanas. En humanos, falta comprobarlo.",
+        "concepto": "Falta comprobarlo",
+        "palabra_clave": "encienden",
+        "visual": "El nervio suelta más noradrenalina y las perlas doradas se encienden en crescendo, una tras otra. En un ratón, brota pelo nuevo. Un rótulo claro: «Visto en ratones».",
+        "tono_voz": "Crescendo of wonder, then honest and calm on the last sentence.",
+        "aparte": false
+      },
+      {
+        "voz": "Ella cierra el congelador y todo se aplana. Suena su canción y el vello se alza otra vez. Tu cuerpo sigue intentando ponerte un abrigo que perdiste hace muchísimo tiempo.",
+        "concepto": "Un abrigo perdido",
+        "palabra_clave": "abrigo",
+        "visual": "Ella cierra el congelador, la piel se alisa y los volcanes se aplanan. Suena una canción en la radio: sin frío, el vello se levanta en oleada y el pelaje fantasma de luz la cubre entera, majestuosa, en bata y con el helado en la mano. El último plano cae en picado al mismo antebrazo y vello del inicio, para un bucle invisible.",
+        "tono_voz": "Tender, warm and reverent, a slow breath; the last line delivered with quiet awe and a faint smile.",
+        "aparte": false
+      }
+    ],
+    "vision": {
+      "idea": "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cosa.",
+      "protagonista": "Un músculo erector del pelo: un haz de fibras color coral, sin cara, con carácter de último empleado de una fábrica cerrada. Llega la orden de «¡frío!», tira con toda su fuerza para levantar un abrigo que desapareció hace muchísimo y fracasa con dignidad. Lo que no sabe es que su verdadero valor está en a quién mantiene conectado. Arriba está su dueña: una mujer adulta en bata que abre el congelador de madrugada buscando helado.",
+      "tono": "Aventura microscópica con humor seco y ternura: épica desproporcionada para un pelito de nada. Frases cortas, habladas de tú, con un giro que pasa de la burla al respeto.",
+      "look": "Noche doméstica contra mundo submarino cálido. Fuera: cocina en penumbra azul petróleo, una sola luz fría que sale del congelador, vaho a contraluz y piel real con poros y vello finísimo iluminado de canto. Dentro: la dermis como un bosque de algas translúcidas, con colágeno en cuerdas de ámbar y miel, folículos como columnas de vidrio ahumado, músculo coral satinado con fibras visibles, nervio de fibra óptica con pulsos turquesa y células madre como perlas doradas apagadas que se encienden. Pelaje fantasma hecho de filamentos de luz blanca azulada, reservado para tres apariciones. Lente macro con poca profundidad de campo, partículas flotando y luz que atraviesa los tejidos; grandes angulares a ras de piel para que el vello parezca un bosque de torres. Nada de fondo negro vacío, esqueletos ni aspecto de laboratorio.",
+      "pasos": [
+        "1. Una mujer abre el congelador y el aire helado le cae sobre el antebrazo desnudo. En primer plano, el vello está tumbado, casi invisible. Voz: «Tienes millones de músculos diminutos que parecen no servir para nada. Mira: acaba de despertar uno».",
+        "2. El brazo se vuelve de cristal y la cámara entra por un poro sin corte. En la piel, las terminaciones nerviosas sensibles al frío se disparan como alarmas en cadena.",
+        "3. La alarma sube por los nervios del brazo hasta la médula y el cerebro, que lee «perdemos calor» y responde sin pedirle permiso a ella: es un reflejo automático, no una decisión.",
+        "4. La orden baja por la red simpática, la misma de los sustos. Pero su último tramo son fibras finísimas y lentas, de menos de 2 metros por segundo: el pulso turquesa avanza a paso de peatón mientras ella sigue eligiendo helado.",
+        "5. El pulso llega a la dermis, a cerca de 1 milímetro bajo la superficie, donde espera nuestro protagonista: un cable de unos 1,7 milímetros (medida tomada en vello de la cara), inclinado unos 29 grados, con un extremo anclado cerca de la superficie y el otro agarrado al costado del folículo.",
+        "6. La punta del nervio suelta noradrenalina. Las moléculas encajan en los receptores del músculo como llaves en cerraduras y sus fibras empiezan a acortarse.",
+        "7. El cable se tensa y tira en diagonal de la parte profunda del folículo. Como un mástil al que le jalan la base, el pelo que estaba acostado se pone de pie.",
+        "8. Ese mismo tirón deforma la piel: el borde del folículo sube como un volcancito y la zona donde se ancla el músculo se hunde. Eso es el granito. Plano abierto: cientos de cráteres brotan en oleada por el brazo.",
+        "9. ¿Para qué tanto esfuerzo? Aparece el pelaje fantasma. En un animal peludo, los pelos erguidos atrapan una capa de aire quieto que frena la fuga de calor, igual que un abrigo de plumas. Y ante un rival, un gato erizado parece mucho más grande.",
+        "10. Pero el pelaje fantasma se apaga. No perdimos los pelos: tenemos cerca de 5 millones de folículos, con una densidad parecida a la de un chimpancé. Lo que se encogió fue el pelo, y en casi todo el cuerpo es una pelusa que apenas retiene aire. El músculo iza una vela sin tela.",
+        "11. Parece el final del chiste, pero la cámara baja por el cable hasta su punto de agarre y encuentra algo escondido: un nido de células madre dormidas, las que fabrican pelo nuevo.",
+        "12. El nervio viaja pegado al músculo y, usándolo de puente, llega a tocar esas células con contactos parecidos a sinapsis. En ratones, al quitar el músculo, el nervio se retrae y pierde la conexión.",
+        "13. Si el frío dura, el nervio suelta más noradrenalina y las perlas doradas se encienden. En ratones, el pelo nuevo empezó a crecer en menos de dos semanas. El mismo circuito eriza el abrigo de hoy y encarga el de mañana.",
+        "14. En humanos esa segunda función todavía no se ha comprobado. Pero el cableado sigue ahí: ella cierra el congelador, la señal cesa, el músculo se afloja, los volcanes se aplanan y el pelo vuelve a acostarse."
+      ],
+      "sorpresa": "Hacia el segundo 40, justo cuando el video parece cerrar con «no sirve para nada», la cámara sigue bajando por el músculo y descubre que es el puente por el que el nervio toca las células madre del pelo. El gancho se da la vuelta: en ratones, el mismo circuito que eriza el pelaje también ordena fabricar más. Se dice con claridad que en humanos falta comprobarlo.",
+      "final": "Ella cierra el congelador y la piel se alisa. Entonces suena en la radio de la cocina una canción que le encanta: sin nada de frío, el vello se levanta otra vez en oleada y, durante un segundo, el pelaje fantasma de luz la cubre entera, majestuosa, en bata y con el helado en la mano. Voz: «Tu cuerpo sigue intentando ponerte un abrigo que perdiste hace muchísimo tiempo». El último plano cae en picado al mismo antebrazo y al mismo vello del inicio, para que el bucle sea invisible.",
+      "ritmo": "Arranque inmediato con la voz antes del primer segundo y cortes de 1,5 a 2 s hasta entrar en la piel. Persecución del pulso con ráfagas de 1 a 1,5 s, interrumpida por un respiro cómico: ella mirando sabores mientras la señal avanza a paso de peatón. Silencio de medio segundo antes del tirón y plano largo de 4 s para el pelo levantándose y la oleada de volcanes. Acelera con el gato y el abrigo, y frena en seco cuando se apaga el pelaje. El descenso hasta las células madre es el plano más lento, de unos 5 s y casi sin música. Las perlas se encienden en crescendo y el final respira con la canción antes del bucle.",
+      "duracion": 72.0,
+      "escenas_3d": 24,
+      "color_texto": "#FFE9C7",
+      "datos_clave": [
+        {
+          "dato": "En vello fino (vellus) de piel facial humana, los músculos erectores del vello miden de media unos 1.658 µm de largo, están a unos 944 µm de profundidad y forman un ángulo de unos 29 grados con la superficie. Son medidas de la cara, no del abdomen ni del antebrazo.",
+          "fuente": "https://pubmed.ncbi.nlm.nih.gov/35726958/"
+        },
+        {
+          "dato": "El músculo se inserta en el folículo a la altura del bulge, la zona que aloja células madre, y por el otro extremo se ancla en la dermis superior. No todos los pelos lo tienen: falta, por ejemplo, en las pestañas, así que conviene decir «millones» y no «uno por pelo».",
+          "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK470321/"
+        },
+        {
+          "dato": "El cuerpo humano tiene cerca de 5 millones de folículos pilosos, de los que unos 100.000 a 150.000 están en el cuero cabelludo (cifra de divulgación, no de un estudio primario).",
+          "fuente": "https://biologyinsights.com/how-many-hairs-are-on-the-human-body/"
+        },
+        {
+          "dato": "Humanos y chimpancés tienen una densidad de folículos parecida, según un estudio de 2018 con muestra pequeña (7 humanos, 4 chimpancés); la diferencia es que en casi toda nuestra piel crece vello finísimo.",
+          "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065"
+        },
+        {
+          "dato": "Las fibras C humanas, el tipo al que pertenecen las simpáticas de la piel, conducen a menos de 2 m/s. No hay una medición específica de las que erizan el pelo.",
+          "fuente": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2019.00970/pdf"
+        },
+        {
+          "dato": "El pelo erizado atrapa aire y crea una capa aislante en los animales peludos; también los hace parecer más grandes ante una amenaza, como en gatos y chimpancés.",
+          "fuente": "https://en.wikipedia.org/wiki/Goose_bumps"
+        },
+        {
+          "dato": "En ratones, el nervio simpático activa las células madre del folículo mediante contactos parecidos a sinapsis y noradrenalina, y el músculo erector mantiene esa conexión.",
+          "fuente": "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+        },
+        {
+          "dato": "En ratones, al eliminar el músculo, el nervio se retrae y pierde la conexión con las células madre; con frío prolongado libera más neurotransmisor y se activa el crecimiento de pelo nuevo.",
+          "fuente": "https://news.harvard.edu/gazette/?p=309236"
+        },
+        {
+          "dato": "Los ratones expuestos al frío empezaron a producir pelo nuevo en menos de dos semanas; estas interacciones aún no se habían observado en humanos.",
+          "fuente": "https://www.sciencenews.org/article/goose-bumps-could-boost-hair-growth"
+        },
+        {
+          "dato": "La música que emociona puede poner la piel de gallina: activa el circuito de recompensa y, según una hipótesis, también la respuesta automática de alerta.",
+          "fuente": "https://blog.donders.ru.nl/?p=17846"
+        }
+      ]
+    },
+    "verificacion": {
+      "cambios": [
+        "Las medidas del músculo (1.658 µm, 944 µm, 29°) proceden de un estudio de vello fino de piel facial, no de piel abdominal como decía datos_clave. Lo corregí en datos_clave y añadí el rótulo «Medido en vello de la cara» en la escena 5 y la aclaración en el paso 5.",
+        "Escena 5: «A un milímetro» pasa a «A cerca de un milímetro» y «uno coma siete» a «unos uno coma siete», porque la profundidad medida es 944 µm y la longitud es una media.",
+        "Escena 9: «cinco millones de folículos» pasa a «cerca de cinco millones», porque es una cifra aproximada de divulgación.",
+        "Escena 11 y paso 12: quité «el pelo nuevo tarda más» en ratones sin músculo. Las fuentes que encontré solo confirman que el nervio se retrae y pierde la conexión. No confirman un retraso concreto en el crecimiento.",
+        "Datos_clave: precisé el tamaño de muestra del estudio de chimpancés (7 humanos, 4 chimpancés) y que el dato de 5 millones es de divulgación."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "El músculo erector mide ~1,7 mm, está a ~944 µm de profundidad y forma ~29° (en vello facial)",
+          "veredicto": "cierta",
+          "fuente": "https://pubmed.ncbi.nlm.nih.gov/35726958/ (estudio de micro-CT en piel facial; las medidas no son del antebrazo)"
+        },
+        {
+          "texto": "El frío activa sensores de la piel y el cerebro responde con un reflejo automático",
+          "veredicto": "cierta",
+          "fuente": "https://en.wikipedia.org/wiki/Goose_bumps"
+        },
+        {
+          "texto": "La orden baja por fibras simpáticas lentas, de menos de 2 m/s",
+          "veredicto": "cierta",
+          "fuente": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2019.00970/pdf (fibras C: <2 m/s; sin medición específica para las que erizan el pelo)"
+        },
+        {
+          "texto": "El nervio libera noradrenalina, que contrae el músculo erector",
+          "veredicto": "cierta",
+          "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK470321/"
+        },
+        {
+          "texto": "En animales peludos el pelo erguido atrapa aire y aísla; un gato erizado parece más grande",
+          "veredicto": "cierta",
+          "fuente": "https://en.wikipedia.org/wiki/Goose_bumps"
+        },
+        {
+          "texto": "Tenemos cerca de 5 millones de folículos, con una densidad parecida a la del chimpancé",
+          "veredicto": "cierta",
+          "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065 (chimpancé, muestra pequeña); https://biologyinsights.com/how-many-hairs-are-on-the-human-body/ (5 millones, fuente de divulgación)"
+        },
+        {
+          "texto": "El músculo se une al folículo en la zona con células madre (bulge)",
+          "veredicto": "cierta",
+          "fuente": "https://www.ncbi.nlm.nih.gov/books/NBK470321/"
+        },
+        {
+          "texto": "En ratones, el nervio toca las células madre a través del músculo, y sin músculo el nervio se retrae y pierde la conexión",
+          "veredicto": "cierta",
+          "fuente": "https://pubmed.ncbi.nlm.nih.gov/32679029/ ; https://news.harvard.edu/gazette/?p=309236"
+        },
+        {
+          "texto": "En ratones sin músculo el pelo nuevo tarda más",
+          "veredicto": "sin confirmar",
+          "fuente": "No lo confirmé en las fuentes consultadas; la afirmación se eliminó."
+        },
+        {
+          "texto": "Con frío prolongado, los ratones produjeron pelo nuevo en menos de dos semanas; en humanos no está comprobado",
+          "veredicto": "cierta",
+          "fuente": "https://www.sciencenews.org/article/goose-bumps-could-boost-hair-growth ; https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are"
+        },
+        {
+          "texto": "La música que emociona puede provocar piel de gallina",
+          "veredicto": "cierta",
+          "fuente": "https://blog.donders.ru.nl/?p=17846 (no verificado con búsqueda propia; el dato es ampliamente aceptado)"
+        }
+      ],
+      "confianza": "media"
+    }
+  },
+  "planos_3d": {
+    "escenas": [
+      {
+        "id": "abrigo",
+        "lugar": "Antebrazo de una mujer de unos 40 años, piel morena clara, pelo castaño oscuro rizado en moño deshecho, bata de felpa mostaza con la manga remangada. Está extendido ante un congelador abierto, en una cocina de madrugada. Se ven poros, lunares y vello finísimo. El brazo ocupa el cuadro como una colina y la cara queda detrás, desenfocada.",
+        "accion": "Un pelaje largo de filamentos de luz brota del antebrazo y ondea como el de un animal polar. Luego se apaga de golpe y deja solo el vello real, ridículo y erizado, entre el vaho.",
+        "color": "Penumbra azul petróleo, luz fría del congelador de canto, bata mostaza como única mancha cálida y pelaje blanco azulado.",
+        "ejemplo": "erizada",
+        "tomas": [
+          {
+            "plano": "Macro en picado pegado al antebrazo, que llena el cuadro. Retrocede rápido y sube hasta descubrir la cara de ella detrás",
+            "pasa": "El pelaje de luz ya está creciendo en el primer fotograma: los filamentos se disparan desde cada poro y ondean mientras ella alarga la mano hacia el helado sin notarlo",
+            "entrada": "corte",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "¿Por qué tu cuerpo se pone un",
+            "desde": 0
+          },
+          {
+            "plano": "Gran angular a ras de piel, con el vello como torres a contraluz y avance corto",
+            "pasa": "El pelaje parpadea dos veces y se apaga desde la muñeca hasta el codo. Quedan cuatro pelitos tiesos temblando en el vaho",
+            "entrada": "golpe",
+            "sonido": "chispa",
+            "t0": 1.5,
+            "dura": 2.08,
+            "voz": "abrigo que no existe?",
+            "desde": 7
+          }
+        ]
+      },
+      {
+        "id": "poro",
+        "lugar": "Embudo de un poro del antebrazo y la capa superior de la piel. Las paredes son de células aplanadas como tejas translúcidas, y debajo hay ramas finas de nervio que terminan en puntas desnudas, como corales de vidrio.",
+        "accion": "El aire helado cae sobre la piel, el brazo se vuelve de cristal y la cámara cae por el poro. El frío toca las puntas nerviosas y las enciende en cadena.",
+        "color": "Azul frío arriba que se funde en ámbar cálido abajo, con destellos turquesa.",
+        "ejemplo": "piel",
+        "tomas": [
+          {
+            "plano": "Caída vertical desde el aire hacia el poro, sin frenar, girando un cuarto de vuelta",
+            "pasa": "Una lengua de vaho golpea la piel, que se vuelve cristal en onda. La cámara se cuela por el poro junto al vaho y, al fondo, la primera punta nerviosa estalla en turquesa",
+            "entrada": "atravesar",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 1.29,
+            "voz": "El frío dispara sensores",
+            "desde": 11
+          },
+          {
+            "plano": "Travelling lateral veloz entre las puntas nerviosas, a su misma altura",
+            "pasa": "El frente azul de frío salta de una punta a la siguiente y las enciende como alarmas en cadena, hasta que diez disparan sus pulsos hacia el mismo cable",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 1.292,
+            "dura": 1.25,
+            "voz": "en tu piel.",
+            "desde": 15
+          }
+        ]
+      },
+      {
+        "id": "ascenso",
+        "lugar": "La misma mujer de unos 40 años, moño castaño rizado y bata mostaza, convertida en cristal de cintura para arriba. Dentro brillan los nervios del brazo, la médula como una trenza luminosa y el cerebro con sus pliegues.",
+        "accion": "El pulso turquesa sube del hombro a la médula y trepa al cerebro. Una zona pequeña y profunda se enciende y devuelve otro pulso hacia abajo.",
+        "color": "Cristal ahumado con bordes azul petróleo, pulso turquesa y centro del cerebro en ámbar.",
+        "ejemplo": "persona_rayosx",
+        "tomas": [
+          {
+            "plano": "Una sola toma continua montada sobre el pulso: arranca en el hombro, dobla hacia la médula, sube al cuello y frena en primer plano dentro de la cabeza de cristal",
+            "pasa": "El pulso trepa vértebra a vértebra como un tren y choca en la base del cerebro justo en «cerebro». Una zona del tamaño de una almendra se enciende y al instante escupe una orden de vuelta por la médula",
+            "entrada": "barrido",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 2.38,
+            "voz": "La alarma llega al cerebro, que responde solo.",
+            "desde": 18
+          }
+        ]
+      },
+      {
+        "id": "helados",
+        "lugar": "Interior del congelador visto desde el fondo: paredes con escarcha gruesa, tarrinas de colores como edificios nevados y una bolsa de guisantes. Al otro lado de la puerta abierta asoma la mujer del moño castaño y la bata mostaza.",
+        "accion": "Ella examina las tarrinas con total seriedad mientras en su cuello se transparenta un instante la orden que baja. No se entera de nada.",
+        "color": "Blanco azulado de escarcha en primer término, cara iluminada de frente y cocina petróleo detrás.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Cámara fija dentro del congelador, entre dos tarrinas, con gran angular simétrico",
+            "pasa": "Asoma la cara, entorna los ojos y ladea la cabeza ante dos sabores. Un destello turquesa le baja por el cuello y ella solo se muerde el labio",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.46,
+            "voz": "Es un reflejo.",
+            "desde": 26
+          }
+        ]
+      },
+      {
+        "id": "carriles",
+        "lugar": "Interior de un nervio del brazo, como una autopista submarina. Hay cables gruesos envueltos en anillos nacarados y, entre ellos, un manojo de fibras finísimas y desnudas, como hilos de fibra óptica.",
+        "accion": "La orden viaja por un hilo fino y avanza milímetro a milímetro, mientras los pulsos de los cables gruesos la adelantan saltando de anillo en anillo.",
+        "color": "Nácar rosado en los cables gruesos, hilos de vidrio con turquesa y fondo azul verdoso con partículas.",
+        "ejemplo": "neurona",
+        "tomas": [
+          {
+            "plano": "Cámara pegada detrás del pulso lento, a su paso, con los cables gruesos pasando a los lados",
+            "pasa": "El pulso turquesa se arrastra por su hilo encendiendo un tramo tras otro. Tres pulsos blancos lo adelantan como coches a una bicicleta",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 2.08,
+            "voz": "La orden baja por fibras lentas:",
+            "desde": 29
+          }
+        ]
+      },
+      {
+        "id": "peaton",
+        "lugar": "Encimera junto al congelador vista desde arriba, con seis tarrinas abiertas en fila como casillas de un juego. Sobre ellas cruza el brazo de cristal de la mujer de bata mostaza, con un único hilo nervioso dentro.",
+        "accion": "El dedo de ella duda de sabor en sabor mientras el pulso baja por el brazo a paso de peatón. Dedo y pulso avanzan a la misma velocidad absurda.",
+        "color": "Encimera azul petróleo, helados pistacho, fresa y vainilla, pulso turquesa dentro del cristal.",
+        "ejemplo": "mano",
+        "tomas": [
+          {
+            "plano": "Cenital exacto que se desliza despacio en paralelo al brazo",
+            "pasa": "El dedo señala pistacho, se arrepiente, va a fresa y vuelve. En paralelo, el pulso avanza por el codo pasito a pasito y se para cuando ella se para",
+            "entrada": "corte",
+            "sonido": "tictac",
+            "t0": 0.0,
+            "dura": 2.04,
+            "voz": "menos de dos metros por segundo.",
+            "desde": 35
+          }
+        ]
+      },
+      {
+        "id": "bosque",
+        "lugar": "La dermis como un bosque sumergido: láminas translúcidas como algas, cuerdas de colágeno ámbar gruesas como troncos caídos y folículos altos como columnas de vidrio ahumado que suben hasta un techo de piel luminoso.",
+        "accion": "El pulso turquesa entra desde el fondo, ilumina columna tras columna y deja ver un cable coral tenso en diagonal que esperaba en la sombra.",
+        "color": "Miel y ámbar atravesados por la luz del techo, sombras verdes, estela turquesa y primer toque de coral.",
+        "ejemplo": "piel",
+        "tomas": [
+          {
+            "plano": "Descenso desde el techo de piel hasta el suelo del bosque, siguiendo la luz del pulso entre columnas",
+            "pasa": "El pulso serpentea por un nervio enroscado, aparta la oscuridad y las cuerdas de colágeno vibran a su paso. Al fondo, algo coral se despierta y se tensa",
+            "entrada": "atravesar",
+            "sonido": "burbujas",
+            "t0": 0.0,
+            "dura": 2.33,
+            "voz": "A cerca de un milímetro bajo la piel espera",
+            "desde": 41
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "lugar": "El músculo erector: un haz de fibras coral satinadas inclinado unos 29 grados, deshilachado y anclado arriba bajo la piel, y abrazado abajo al costado de un folículo de vidrio ahumado. A su lado aparece de canto una moneda de cobre de un céntimo, de grosor casi igual al largo del cable.",
+        "accion": "El músculo se presenta como un empleado que ficha: se estira junto al canto de la moneda para dar la talla y se aferra a la raíz del pelo.",
+        "color": "Coral cálido con brillo de seda, cobre pulido, vidrio ahumado y fondo miel desenfocado.",
+        "ejemplo": "musculo",
+        "tomas": [
+          {
+            "plano": "Plano medio lateral, con órbita lenta de 40 grados alrededor del cable",
+            "pasa": "El cable se endereza fibra a fibra. La moneda cae de canto a su lado como una torre y ambos quedan casi igualados. Rótulo pequeño: «1,7 mm · Medido en vello de la cara»",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 2.67,
+            "voz": "un cable de unos uno coma siete milímetros,",
+            "desde": 50
+          },
+          {
+            "plano": "Macro que baja en picado por el haz hasta el agarre, con el foco en los nudos",
+            "pasa": "Las fibras del extremo se abren como dedos, rodean el costado del folículo y aprietan. El pelo da un respingo dentro de su columna",
+            "entrada": "corte",
+            "sonido": "crujido",
+            "t0": 2.667,
+            "dura": 2.12,
+            "voz": "agarrado a la raíz del pelo.",
+            "desde": 58
+          }
+        ]
+      },
+      {
+        "id": "rosario",
+        "lugar": "Tramo final del nervio sobre el músculo: un hilo de vidrio con abultamientos en fila, como un collar de cuentas. Cada cuenta está llena de bolsitas esféricas, y la superficie coral del músculo queda debajo como una llanura.",
+        "accion": "El pulso llega a las cuentas, las bolsitas suben, se funden con la pared y vierten una lluvia de moléculas sobre el músculo.",
+        "color": "Vidrio turquesa, bolsitas violeta pálido, moléculas amarillo limón y resplandor coral desde abajo.",
+        "ejemplo": "sinapsis",
+        "tomas": [
+          {
+            "plano": "Contrapicado desde la llanura coral, mirando a las cuentas como si fueran nubes",
+            "pasa": "El pulso hincha una cuenta tras otra. Las bolsitas chocan con la pared, se abren y sueltan la noradrenalina, que cae hacia la lente",
+            "entrada": "corte",
+            "sonido": "liquido",
+            "t0": 0.0,
+            "dura": 2.17,
+            "voz": "El nervio suelta noradrenalina,",
+            "desde": 65
+          }
+        ]
+      },
+      {
+        "id": "cerraduras",
+        "lugar": "Superficie de una célula muscular a escala de molécula: un mar ondulado de esferas coral apretadas del que asoman receptores como cerraduras retorcidas, altas como faros.",
+        "accion": "Una molécula amarilla cae girando, falla una cerradura y encaja en la siguiente. El receptor se retuerce y manda la señal hacia dentro.",
+        "color": "Mar coral oscuro, receptores malva, moléculas amarillo limón y bruma dorada.",
+        "ejemplo": "celula",
+        "tomas": [
+          {
+            "plano": "Cámara subida a una molécula que cae, con impacto final en el receptor",
+            "pasa": "La molécula rebota en un borde, gira y encaja como una llave. El receptor se cierra sobre ella y una onda de luz atraviesa el suelo",
+            "entrada": "golpe",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 0.92,
+            "voz": "una señal química que",
+            "desde": 68
+          }
+        ]
+      },
+      {
+        "id": "telar",
+        "lugar": "Interior de una célula del músculo, como un telar tridimensional: filamentos finos y gruesos cruzados en red de rombos, anclados a nudos densos como tachuelas y con una pared elástica alrededor.",
+        "accion": "La señal inunda el telar, los filamentos se deslizan unos sobre otros, los nudos se acercan y la célula se arruga y se acorta. Después todo queda tenso y quieto.",
+        "color": "Coral y granate con hilos rosados, chispas doradas y luz que entra por la pared.",
+        "ejemplo": "musculo",
+        "tomas": [
+          {
+            "plano": "Plano interior centrado que retrocede mientras las paredes se cierran",
+            "pasa": "Los hilos se deslizan, los rombos se aplastan y los nudos se juntan de tirón en tirón. En la última palabra todo queda inmóvil, a punto de soltar la fuerza",
+            "entrada": "atravesar",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.67,
+            "voz": "hace acortarse al músculo.",
+            "desde": 72
+          }
+        ]
+      },
+      {
+        "id": "mastil",
+        "lugar": "Corte vertical de la piel como un acantilado: arriba, la superficie con un pelo tumbado; abajo, el folículo inclinado y el cable coral en diagonal. El pelo parece el mástil de un barco varado.",
+        "accion": "El cable se acorta, tira de la base del folículo y lo endereza. El pelo se levanta como un mástil y el techo de piel empieza a abombarse a su alrededor.",
+        "color": "Interior ámbar y coral, exterior azul petróleo con luz de canto y línea de piel encendida.",
+        "ejemplo": "erizada",
+        "tomas": [
+          {
+            "plano": "Plano lateral largo a nivel de la línea de piel. Empieza abajo en el cable y sube en grúa siguiendo la fuerza hasta la punta del pelo",
+            "pasa": "El cable se engrosa y tira a pulso. El folículo gira, el pelo cruje, se despega de la piel y sube grado a grado hasta quedar de pie. Unas motas caen de él como polvo de una estatua",
+            "entrada": "golpe",
+            "sonido": "crujido",
+            "t0": 0.0,
+            "dura": 3.42,
+            "voz": "El cable tira y el pelo se pone de pie. El borde del folículo",
+            "desde": 76
+          }
+        ]
+      },
+      {
+        "id": "volcanes",
+        "lugar": "Llanura del antebrazo a escala de paisaje: surcos de piel como valles secos, poros como pozos y cientos de pelos como árboles pelados hasta un horizonte curvo.",
+        "accion": "El borde de un folículo sube como un volcancito alrededor de su pelo y, desde ahí, cientos de cráteres brotan en oleada hasta la muñeca.",
+        "color": "Piel morena clara con canto de luz helada, sombras petróleo y vaho bajo como niebla de valle.",
+        "ejemplo": "erizada",
+        "tomas": [
+          {
+            "plano": "Ras de suelo muy cerca de un solo poro, mirando hacia arriba",
+            "pasa": "El suelo tiembla, el borde del poro se hincha y levanta un cono perfecto. Del cráter sale una voluta de vaho, como humo",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.75,
+            "voz": "sube como volcancito:",
+            "desde": 90
+          },
+          {
+            "plano": "Vuelo rasante que persigue la oleada por el brazo y se eleva al final para mostrar la mano",
+            "pasa": "Los conos brotan en fila como fichas de dominó al revés. La ola adelanta a la cámara y llega a la muñeca, donde los dedos sujetan una tarrina",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 1.75,
+            "dura": 2.29,
+            "voz": "eso es el granito.",
+            "desde": 93
+          }
+        ]
+      },
+      {
+        "id": "cuchara",
+        "lugar": "Dorso de una cuchara sopera sostenida en alto, espejo curvo y pulido con una gota de helado. En él se refleja deformada la mujer del moño castaño y la bata mostaza, con la cocina doblada alrededor.",
+        "accion": "Ella se mira el brazo erizado en el reflejo, levanta una ceja y se encoge de hombros. La gota resbala y le tapa la cara.",
+        "color": "Plata fría, reflejo petróleo y mostaza, gota de vainilla.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Macro frontal fijo de la cuchara, con el reflejo nítido y el resto borroso",
+            "pasa": "El reflejo acerca el brazo y la nariz crece enorme. Ella levanta una ceja, se encoge de hombros y la gota cae",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.17,
+            "voz": "¿Para qué?",
+            "desde": 97
+          }
+        ]
+      },
+      {
+        "id": "lomo",
+        "lugar": "Interior del pelaje de un gato gris atigrado: bosque denso de pelos gruesos con escamas y pelusa rizada en el suelo, sobre una piel rosada y tibia. Un viento azul sopla por encima de las copas.",
+        "accion": "Los pelos tumbados se ponen de pie a la vez, el bosque dobla su altura y el aire tibio queda atrapado entre ellos. El viento helado resbala por arriba sin entrar.",
+        "color": "Gris plata y crema, aire tibio naranja dorado abajo y corrientes azules arriba.",
+        "ejemplo": "piel",
+        "tomas": [
+          {
+            "plano": "Lateral a ras del lomo, con la cámara subiendo a la vez que el pelaje",
+            "pasa": "Una orden recorre el lomo y las filas de pelos se levantan como una grada haciendo la ola, hasta tapar la cámara",
+            "entrada": "barrido",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 1.29,
+            "voz": "En un animal peludo,",
+            "desde": 99
+          },
+          {
+            "plano": "Dentro del bosque, mirando al cielo, con flotación lenta entre los pelos",
+            "pasa": "Burbujas de aire dorado se frenan entre los pelos y se apilan en capas mullidas. Una ráfaga azul choca con las copas y rebota",
+            "entrada": "atravesar",
+            "sonido": "viento",
+            "t0": 1.292,
+            "dura": 2.38,
+            "voz": "el pelo erguido atrapa aire y abriga.",
+            "desde": 103
+          }
+        ]
+      },
+      {
+        "id": "gato",
+        "lugar": "Lo alto de la nevera, con una cesta de pan y una pared lisa detrás. Allí está el gato gris atigrado, pequeño y flaco, frente a una linterna olvidada que proyecta su sombra.",
+        "accion": "El gato arquea el lomo y se infla hasta parecer el doble. Su sombra crece en la pared como la de un tigre.",
+        "color": "Pared petróleo, cono de luz cálida de la linterna, ojos verdes y silueta de pelo encendida de canto.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Contrapicado desde el borde de la nevera, con retroceso brusco cuando la sombra crece",
+            "pasa": "El gato arquea el lomo, la cola estalla como un cepillo y el cuerpo se ensancha. La sombra llena la pared y él, muy digno, estornuda",
+            "entrada": "golpe",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.96,
+            "voz": "Un gato erizado parece enorme.",
+            "desde": 110
+          }
+        ]
+      },
+      {
+        "id": "pelusa",
+        "lugar": "Hombro y brazo de la mujer de bata mostaza y moño castaño, arqueados contra los azulejos de la cocina con la misma silueta que el lomo del gato. La manga ha caído hasta el codo.",
+        "accion": "El pelaje de luz sale del brazo imitando al gato y llega a parecer majestuoso. Entonces se corta la luz y queda un solo pelito, que se dobla con la respiración de ella.",
+        "color": "Azulejos azul petróleo mojados de reflejos, pelaje blanco azulado y después casi penumbra con un hilo de luz de canto.",
+        "ejemplo": "erizada",
+        "tomas": [
+          {
+            "plano": "Perfil del brazo encuadrado igual que el lomo del gato, con empuje rápido que termina en «pelusa» en el macro de un solo pelo",
+            "pasa": "El pelaje fantasma crece igual que el del gato, ondea orgulloso y se apaga en seco como una bombilla fundida. Un pelito solitario se tumba con un soplido",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 0.0,
+            "dura": 1.92,
+            "voz": "Pero tu pelo es pelusa,",
+            "desde": 115
+          }
+        ]
+      },
+      {
+        "id": "ciudad",
+        "lugar": "La mujer de cuerpo entero, de pie en la cocina con bata mostaza y moño castaño, vista como un territorio nocturno. Bata y piel son de cristal oscuro, y cada folículo es un punto de luz, como una ciudad desde un avión.",
+        "accion": "Los puntos se encienden por barrios: brazos, cara, cuero cabelludo, piernas. Al final millones de luces dibujan toda su figura.",
+        "color": "Cristal azul noche, puntos ámbar diminutos y contorno petróleo.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Vuelo que empieza a ras del hombro, como sobre una ciudad, y se aleja hasta ver el cuerpo entero",
+            "pasa": "Los folículos se encienden manzana a manzana bajo la cámara. Al alejarse, las luces forman a la mujer, que lame la cuchara. Rótulo pequeño: «≈ 5 millones»",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 4.04,
+            "voz": "aunque tienes cerca de cinco millones de folículos.",
+            "desde": 120
+          }
+        ]
+      },
+      {
+        "id": "velero",
+        "lugar": "Un velero de madera encallado en un mar hecho de piel, con olas de surcos y poros. El mástil es un pelo gigante y flexible, y la cuerda de izar es el cable coral. No hay ninguna vela, solo las anillas vacías.",
+        "accion": "El cable coral iza con esfuerzo épico, las anillas suben al tope y no llevan nada. El barco no se mueve, el cable se afloja y la luz se va como si acabara el video.",
+        "color": "Noche petróleo, luna fría como luz de congelador, cable coral encendido que se apaga y madera miel.",
+        "ejemplo": "musculo",
+        "tomas": [
+          {
+            "plano": "Contrapicado desde la cubierta hacia lo alto del mástil, subiendo junto a las anillas",
+            "pasa": "El cable tira a golpes, las anillas tintinean hasta arriba y el mástil se arquea. Donde debía hincharse una vela solo pasa el viento",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 3.04,
+            "voz": "El músculo iza una vela sin tela.",
+            "desde": 128
+          },
+          {
+            "plano": "Gran plano general inmóvil, con el barco diminuto en el mar de piel",
+            "pasa": "El cable se afloja y cae sobre la cubierta, las anillas bajan de golpe y la luz se cierra despacio alrededor. Solo queda una brasa coral",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 3.042,
+            "dura": 1.54,
+            "voz": "Parece el final.",
+            "desde": 135
+          }
+        ]
+      },
+      {
+        "id": "descenso",
+        "lugar": "La zona profunda donde el cable se agarra al folículo, vista a escala de cañón. El haz coral cae como una liana gigante junto a una pared de vidrio ahumado, y en un saliente de la pared se esconde un nido de perlas doradas apagadas.",
+        "accion": "La cámara baja pegada al cable cuando todo parecía terminado. Las fibras se abren en su extremo y dejan ver las perlas dormidas que estaban sujetando. Dentro de una de ellas se adivina el pelo que podría fabricar.",
+        "color": "Casi penumbra de miel oscura, coral en brasa como guía, perlas de oro viejo sin brillo y partículas lentas.",
+        "ejemplo": "celula",
+        "tomas": [
+          {
+            "plano": "Descenso vertical muy lento pegado a las fibras, girando media vuelta alrededor del cable hasta quedar frente al nido, en plano general",
+            "pasa": "La brasa coral alumbra el camino fibra a fibra y las partículas suben en sentido contrario. En «células madre» las últimas fibras se apartan como una cortina y aparecen las perlas, apiñadas, respirando dormidas",
+            "entrada": "atravesar",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 3.54,
+            "voz": "Pero bajamos por el cable y hallamos células madre dormidas,",
+            "desde": 138
+          },
+          {
+            "plano": "Macro extremo a contraluz de una sola perla que llena el cuadro, con la cámara quieta y el foco entrando desde la superficie hasta el núcleo",
+            "pasa": "La perla se vuelve translúcida y sueña: en su interior un hilo de pelo se enrolla, crece y casi asoma por la superficie. Luego se deshace en polvo dorado y la perla vuelve a apagarse",
+            "entrada": "corte",
+            "sonido": "brillo",
+            "t0": 3.542,
+            "dura": 1.79,
+            "voz": "las que fabrican pelo nuevo.",
+            "desde": 148
+          }
+        ]
+      },
+      {
+        "id": "puente",
+        "lugar": "Vista cercana del costado del folículo como un barranco: el músculo coral lo cruza como un puente colgante trenzado y el nervio de fibra óptica se enrosca en él como hiedra. Al otro lado están las perlas doradas.",
+        "accion": "El nervio avanza agarrado al músculo, cruza el vacío y sus puntas tocan las perlas una por una.",
+        "color": "Coral satinado, vidrio turquesa, oro mate y abismo de ámbar verdoso.",
+        "ejemplo": "neurona",
+        "tomas": [
+          {
+            "plano": "Cámara sobre el puente, avanzando detrás de la punta del nervio como un equilibrista",
+            "pasa": "El nervio se enrolla en las fibras coral, gana terreno vuelta a vuelta y pasa por encima del vacío sin caerse",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 1.62,
+            "voz": "El nervio usa el músculo de puente",
+            "desde": 153
+          },
+          {
+            "plano": "Macro extremo del hueco entre la punta del nervio y una perla",
+            "pasa": "La punta se abre en deditos, duda y toca la perla. Salta una luz minúscula en el contacto y otros deditos alcanzan a las vecinas",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 1.625,
+            "dura": 1.38,
+            "voz": "para tocarlas.",
+            "desde": 160
+          }
+        ]
+      },
+      {
+        "id": "raton",
+        "lugar": "Un ratón marrón sobre un paño de cocina a cuadros, con el lomo convertido en una ventana de cristal. Dentro se ve una hilera de folículos muy juntos, cada uno con su cable coral, su nervio y sus perlas.",
+        "accion": "Los cables coral del ratón se deshacen, los nervios se quedan sin apoyo y se retraen. Las perlas pierden el contacto y quedan solas.",
+        "color": "Pelaje marrón cálido, paño crema y azul, ventana ámbar que se enfría al irse el coral.",
+        "ejemplo": "neurona",
+        "tomas": [
+          {
+            "plano": "Plano medio del ratón a la altura de sus ojos, con empuje hacia el lomo de cristal",
+            "pasa": "El ratón olfatea la lente, se gira y su lomo se vuelve transparente. En «sin músculo» los cables coral de dentro se deshilachan y desaparecen. Rótulo claro: «Visto en ratones»",
+            "entrada": "corte",
+            "sonido": "",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "En ratones, sin músculo,",
+            "desde": 162
+          },
+          {
+            "plano": "Travelling lateral por la hilera de folículos dentro del lomo, ya sin coral",
+            "pasa": "Cada nervio se queda colgando sin su puente, tiembla y se encoge lejos de sus perlas. Los contactos se sueltan uno tras otro y las perlas se oscurecen",
+            "entrada": "atravesar",
+            "sonido": "crujido",
+            "t0": 1.5,
+            "dura": 1.96,
+            "voz": "el nervio pierde la conexión.",
+            "desde": 166
+          }
+        ]
+      },
+      {
+        "id": "perlas",
+        "lugar": "Interior del nido de perlas de un ratón sano, como una cueva redonda tapizada de esferas doradas de distintos tamaños, con núcleos visibles. Las puntas del nervio cuelgan del techo como lámparas.",
+        "accion": "El frío mantiene al nervio disparando sin parar. Llueven moléculas amarillas, las perlas se encienden una tras otra y la primera se divide en dos.",
+        "color": "De azul escarcha a oro incandescente, moléculas amarillo limón y destellos turquesa arriba.",
+        "ejemplo": "celula",
+        "tomas": [
+          {
+            "plano": "Plano general de la cueva a oscuras, con inclinación lenta hacia el techo",
+            "pasa": "El nervio late una vez, otra y otra sin descanso. La luz azul del frío baja por él y la noradrenalina empieza a gotear sobre las perlas",
+            "entrada": "corte",
+            "sonido": "latido",
+            "t0": 0.0,
+            "dura": 1.21,
+            "voz": "Con frío prolongado,",
+            "desde": 171
+          },
+          {
+            "plano": "Órbita que se acelera en el centro de la cueva, rodeada de perlas",
+            "pasa": "Se enciende una perla, luego tres, luego toda la pared en espiral. La más cercana se estira, se estrecha y se parte en dos soles",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 1.208,
+            "dura": 1.5,
+            "voz": "las perlas se encienden:",
+            "desde": 174
+          }
+        ]
+      },
+      {
+        "id": "brote",
+        "lugar": "Claro de piel rosada de ratón visto como un campo recién arado, con boquitas de folículo en filas y un muro de pelo marrón alrededor. En el cielo, un sol y una luna pasan a toda prisa.",
+        "accion": "Los días pasan volando, las boquitas se abultan y de ellas salen puntas de pelo nuevo. El campo entero se cubre como un trigal.",
+        "color": "Rosa tibio y dorado de amanecer, sombras que barren el suelo y pelo marrón brillante.",
+        "ejemplo": "piel",
+        "tomas": [
+          {
+            "plano": "Cámara baja a ras de suelo en cámara rápida, que sube empujada por los pelos que crecen",
+            "pasa": "Una punta rompe la superficie, detrás salen cien y el campo se cierra. Un contador pasa de «día 1» a «menos de 2 semanas». Rótulo fijo: «Visto en ratones»",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 2.88,
+            "voz": "pelo nuevo en menos de dos semanas.",
+            "desde": 178
+          }
+        ]
+      },
+      {
+        "id": "pregunta",
+        "lugar": "Un folículo humano solitario dentro de la muñeca de cristal de la mujer, con el puño de la bata mostaza alrededor. Es más ancho que el del ratón, con su cable coral, su nervio y un nido de perlas apagadas envuelto en niebla.",
+        "accion": "El nervio dispara y su luz entra en la niebla. Las perlas parpadean sin decidirse y la respuesta queda en el aire.",
+        "color": "Cristal petróleo, niebla gris perla, coral tenue y oro dudoso.",
+        "ejemplo": "mano",
+        "tomas": [
+          {
+            "plano": "Acercamiento lento a la muñeca que se detiene antes de llegar a las perlas",
+            "pasa": "El pulso turquesa se pierde en la niebla. Una perla casi se enciende, se apaga y la niebla se curva en un signo de interrogación. Rótulo: «En humanos: sin comprobar»",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.67,
+            "voz": "En humanos, falta comprobarlo.",
+            "desde": 185
+          }
+        ]
+      },
+      {
+        "id": "portazo",
+        "lugar": "Pasillo de la cocina frente a la nevera cerrándose: puerta blanca con imanes de frutas y suelo de baldosas. La mujer de moño castaño y bata mostaza lleva zapatillas y una tarrina de fresa en la mano.",
+        "accion": "Ella cierra el congelador con la cadera. La luz fría se estrecha hasta morir y, en su antebrazo, los volcanes se hunden y los pelos se tumban.",
+        "color": "La franja de luz azul se cierra y la sustituye una lámpara cálida, con coral suave en la piel.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Plano entero a ras de baldosas, con la franja de luz cerrándose sobre la cámara",
+            "pasa": "Un golpe de cadera cierra la puerta y salta un imán. La última voluta de vaho queda cortada por la mitad",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "Ella cierra el congelador y",
+            "desde": 189
+          },
+          {
+            "plano": "Primerísimo plano oblicuo del dorso del antebrazo apoyado en la puerta, con deslizamiento suave",
+            "pasa": "Los conos se desinflan uno tras otro y los pelos se acuestan como un público que se sienta. La piel queda lisa y tibia",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 1.5,
+            "dura": 2.25,
+            "voz": "todo se aplana.",
+            "desde": 194
+          }
+        ]
+      },
+      {
+        "id": "radio",
+        "lugar": "Estante de la cocina con una radio vieja de madera, dial ámbar y rejilla de tela que vibra, junto a un tarro de cucharas. Enfrente, a medio metro, está la mujer de bata mostaza y moño castaño.",
+        "accion": "La radio se enciende con una canción y la rejilla late. Ella se queda quieta con la cuchara en la boca, abre mucho los ojos y el vello de la nuca y del brazo se levanta sin nada de frío.",
+        "color": "Ámbar cálido del dial, madera miel y petróleo suave al fondo.",
+        "ejemplo": "oido",
+        "tomas": [
+          {
+            "plano": "Macro de la rejilla vibrando, con cambio de foco hasta la cara de ella",
+            "pasa": "El dial se ilumina, la tela late y las cucharas del tarro tintinean al compás. Ella para de masticar y sonríe despacio",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 1.54,
+            "voz": "Suena su canción y",
+            "desde": 197
+          },
+          {
+            "plano": "Recorrido pegado a la piel, de la nuca al hombro y al antebrazo, al ritmo de la canción",
+            "pasa": "El vello de la nuca se alza y la oleada baja por el cuello. Bajo la piel transparente, cientos de cables coral tiran a la vez como una tripulación entera",
+            "entrada": "barrido",
+            "sonido": "latido",
+            "t0": 1.542,
+            "dura": 2.38,
+            "voz": "el vello se alza otra vez.",
+            "desde": 201
+          }
+        ]
+      },
+      {
+        "id": "manto",
+        "lugar": "Centro de la cocina convertido en salón de coronación: baldosas brillantes como un lago y vapor en el suelo. La mujer de unos 40 años, moño castaño rizado y bata mostaza, está de pie con la tarrina en alto como un cetro.",
+        "accion": "El pelaje de luz le brota de todo el cuerpo y la envuelve como un manto real. Ella gira bailando, empuja sin querer el congelador, que vuelve a abrirse, y la cámara cae sobre su antebrazo hasta el encuadre del inicio.",
+        "color": "Blanco azulado glorioso sobre petróleo, lámpara ámbar detrás y regreso final de la luz fría del congelador.",
+        "ejemplo": "cuerpo",
+        "tomas": [
+          {
+            "plano": "Contrapicado frontal de cuerpo entero, con media órbita ascendente",
+            "pasa": "Los filamentos estallan desde los pies hasta el moño y forman un abrigo enorme que ondea con la música. Ella gira majestuosa, con la cuchara en la boca",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 2.08,
+            "voz": "Tu cuerpo sigue intentando ponerte un abrigo",
+            "desde": 207
+          },
+          {
+            "plano": "Caída en picado desde el techo hasta el macro del antebrazo, con el mismo ángulo, la misma luz y los mismos lunares que el primer fotograma",
+            "pasa": "Al girar, su codo reabre el congelador y la luz fría le baña el brazo. El manto se recoge hacia el antebrazo y los filamentos quedan a medio crecer, justo como empezó el video",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 2.083,
+            "dura": 1.83,
+            "voz": "que perdiste hace muchísimo tiempo.",
+            "desde": 214
+          }
+        ]
+      }
+    ]
+  },
+  "plan_3d": {
+    "fps": 24,
+    "cuadros": 1953,
+    "tomas": [
+      {
+        "escena": "abrigo",
+        "toma": "t1",
+        "inicio": 0,
+        "cuadros": 36,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "brillo"
+      },
+      {
+        "escena": "abrigo",
+        "toma": "t2",
+        "inicio": 36,
+        "cuadros": 50,
+        "t0": 1.5,
+        "entrada": "golpe",
+        "sonido": "chispa"
+      },
+      {
+        "escena": "poro",
+        "toma": "t1",
+        "inicio": 86,
+        "cuadros": 31,
+        "t0": 0.0,
+        "entrada": "atravesar",
+        "sonido": "viento"
+      },
+      {
+        "escena": "poro",
+        "toma": "t2",
+        "inicio": 117,
+        "cuadros": 30,
+        "t0": 1.292,
+        "entrada": "corte",
+        "sonido": "chispa"
+      },
+      {
+        "escena": "ascenso",
+        "toma": "t1",
+        "inicio": 147,
+        "cuadros": 57,
+        "t0": 0.0,
+        "entrada": "barrido",
+        "sonido": "subida"
+      },
+      {
+        "escena": "helados",
+        "toma": "t1",
+        "inicio": 204,
+        "cuadros": 35,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "carriles",
+        "toma": "t1",
+        "inicio": 239,
+        "cuadros": 50,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "viento"
+      },
+      {
+        "escena": "peaton",
+        "toma": "t1",
+        "inicio": 289,
+        "cuadros": 49,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "tictac"
+      },
+      {
+        "escena": "bosque",
+        "toma": "t1",
+        "inicio": 338,
+        "cuadros": 56,
+        "t0": 0.0,
+        "entrada": "atravesar",
+        "sonido": "burbujas"
+      },
+      {
+        "escena": "cable",
+        "toma": "t1",
+        "inicio": 394,
+        "cuadros": 64,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "golpe"
+      },
+      {
+        "escena": "cable",
+        "toma": "t2",
+        "inicio": 458,
+        "cuadros": 51,
+        "t0": 2.667,
+        "entrada": "corte",
+        "sonido": "crujido"
+      },
+      {
+        "escena": "rosario",
+        "toma": "t1",
+        "inicio": 509,
+        "cuadros": 52,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "liquido"
+      },
+      {
+        "escena": "cerraduras",
+        "toma": "t1",
+        "inicio": 561,
+        "cuadros": 22,
+        "t0": 0.0,
+        "entrada": "golpe",
+        "sonido": "golpe"
+      },
+      {
+        "escena": "telar",
+        "toma": "t1",
+        "inicio": 583,
+        "cuadros": 40,
+        "t0": 0.0,
+        "entrada": "atravesar",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "mastil",
+        "toma": "t1",
+        "inicio": 623,
+        "cuadros": 82,
+        "t0": 0.0,
+        "entrada": "golpe",
+        "sonido": "crujido"
+      },
+      {
+        "escena": "volcanes",
+        "toma": "t1",
+        "inicio": 705,
+        "cuadros": 42,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "golpe"
+      },
+      {
+        "escena": "volcanes",
+        "toma": "t2",
+        "inicio": 747,
+        "cuadros": 55,
+        "t0": 1.75,
+        "entrada": "corte",
+        "sonido": "subida"
+      },
+      {
+        "escena": "cuchara",
+        "toma": "t1",
+        "inicio": 802,
+        "cuadros": 28,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "lomo",
+        "toma": "t1",
+        "inicio": 830,
+        "cuadros": 31,
+        "t0": 0.0,
+        "entrada": "barrido",
+        "sonido": "viento"
+      },
+      {
+        "escena": "lomo",
+        "toma": "t2",
+        "inicio": 861,
+        "cuadros": 57,
+        "t0": 1.292,
+        "entrada": "atravesar",
+        "sonido": "viento"
+      },
+      {
+        "escena": "gato",
+        "toma": "t1",
+        "inicio": 918,
+        "cuadros": 47,
+        "t0": 0.0,
+        "entrada": "golpe",
+        "sonido": "golpe"
+      },
+      {
+        "escena": "pelusa",
+        "toma": "t1",
+        "inicio": 965,
+        "cuadros": 46,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "chispa"
+      },
+      {
+        "escena": "ciudad",
+        "toma": "t1",
+        "inicio": 1011,
+        "cuadros": 97,
+        "t0": 0.0,
+        "entrada": "destello",
+        "sonido": "brillo"
+      },
+      {
+        "escena": "velero",
+        "toma": "t1",
+        "inicio": 1108,
+        "cuadros": 73,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "viento"
+      },
+      {
+        "escena": "velero",
+        "toma": "t2",
+        "inicio": 1181,
+        "cuadros": 37,
+        "t0": 3.042,
+        "entrada": "corte",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "descenso",
+        "toma": "t1",
+        "inicio": 1218,
+        "cuadros": 85,
+        "t0": 0.0,
+        "entrada": "atravesar",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "descenso",
+        "toma": "t2",
+        "inicio": 1303,
+        "cuadros": 43,
+        "t0": 3.542,
+        "entrada": "corte",
+        "sonido": "brillo"
+      },
+      {
+        "escena": "puente",
+        "toma": "t1",
+        "inicio": 1346,
+        "cuadros": 39,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "subida"
+      },
+      {
+        "escena": "puente",
+        "toma": "t2",
+        "inicio": 1385,
+        "cuadros": 33,
+        "t0": 1.625,
+        "entrada": "corte",
+        "sonido": "chispa"
+      },
+      {
+        "escena": "raton",
+        "toma": "t1",
+        "inicio": 1418,
+        "cuadros": 36,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": ""
+      },
+      {
+        "escena": "raton",
+        "toma": "t2",
+        "inicio": 1454,
+        "cuadros": 47,
+        "t0": 1.5,
+        "entrada": "atravesar",
+        "sonido": "crujido"
+      },
+      {
+        "escena": "perlas",
+        "toma": "t1",
+        "inicio": 1501,
+        "cuadros": 29,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "latido"
+      },
+      {
+        "escena": "perlas",
+        "toma": "t2",
+        "inicio": 1530,
+        "cuadros": 36,
+        "t0": 1.208,
+        "entrada": "destello",
+        "sonido": "brillo"
+      },
+      {
+        "escena": "brote",
+        "toma": "t1",
+        "inicio": 1566,
+        "cuadros": 69,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "subida"
+      },
+      {
+        "escena": "pregunta",
+        "toma": "t1",
+        "inicio": 1635,
+        "cuadros": 40,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "portazo",
+        "toma": "t1",
+        "inicio": 1675,
+        "cuadros": 36,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "golpe"
+      },
+      {
+        "escena": "portazo",
+        "toma": "t2",
+        "inicio": 1711,
+        "cuadros": 54,
+        "t0": 1.5,
+        "entrada": "corte",
+        "sonido": "silencio"
+      },
+      {
+        "escena": "radio",
+        "toma": "t1",
+        "inicio": 1765,
+        "cuadros": 37,
+        "t0": 0.0,
+        "entrada": "corte",
+        "sonido": "subida"
+      },
+      {
+        "escena": "radio",
+        "toma": "t2",
+        "inicio": 1802,
+        "cuadros": 57,
+        "t0": 1.542,
+        "entrada": "barrido",
+        "sonido": "latido"
+      },
+      {
+        "escena": "manto",
+        "toma": "t1",
+        "inicio": 1859,
+        "cuadros": 50,
+        "t0": 0.0,
+        "entrada": "destello",
+        "sonido": "brillo"
+      },
+      {
+        "escena": "manto",
+        "toma": "t2",
+        "inicio": 1909,
+        "cuadros": 44,
+        "t0": 2.083,
+        "entrada": "corte",
+        "sonido": "viento"
+      }
+    ],
+    "escenas": {
+      "abrigo": {
+        "id": "abrigo",
+        "lugar": "Antebrazo de una mujer de unos 40 años, piel morena clara, pelo castaño oscuro rizado en moño deshecho, bata de felpa mostaza con la manga remangada. Está extendido ante un congelador abierto, en una cocina de madrugada. Se ven poros, lunares y vello finísimo. El brazo ocupa el cuadro como una colina y la cara queda detrás, desenfocada.",
+        "accion": "Un pelaje largo de filamentos de luz brota del antebrazo y ondea como el de un animal polar. Luego se apaga de golpe y deja solo el vello real, ridículo y erizado, entre el vaho.",
+        "color": "Penumbra azul petróleo, luz fría del congelador de canto, bata mostaza como única mancha cálida y pelaje blanco azulado.",
+        "ejemplo": "erizada",
+        "tomas": {
+          "t1": {
+            "plano": "Macro en picado pegado al antebrazo, que llena el cuadro. Retrocede rápido y sube hasta descubrir la cara de ella detrás",
+            "pasa": "El pelaje de luz ya está creciendo en el primer fotograma: los filamentos se disparan desde cada poro y ondean mientras ella alarga la mano hacia el helado sin notarlo",
+            "entrada": "corte",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "¿Por qué tu cuerpo se pone un"
+          },
+          "t2": {
+            "plano": "Gran angular a ras de piel, con el vello como torres a contraluz y avance corto",
+            "pasa": "El pelaje parpadea dos veces y se apaga desde la muñeca hasta el codo. Quedan cuatro pelitos tiesos temblando en el vaho",
+            "entrada": "golpe",
+            "sonido": "chispa",
+            "t0": 1.5,
+            "dura": 2.08,
+            "voz": "abrigo que no existe?"
+          }
+        }
+      },
+      "poro": {
+        "id": "poro",
+        "lugar": "Embudo de un poro del antebrazo y la capa superior de la piel. Las paredes son de células aplanadas como tejas translúcidas, y debajo hay ramas finas de nervio que terminan en puntas desnudas, como corales de vidrio.",
+        "accion": "El aire helado cae sobre la piel, el brazo se vuelve de cristal y la cámara cae por el poro. El frío toca las puntas nerviosas y las enciende en cadena.",
+        "color": "Azul frío arriba que se funde en ámbar cálido abajo, con destellos turquesa.",
+        "ejemplo": "piel",
+        "tomas": {
+          "t1": {
+            "plano": "Caída vertical desde el aire hacia el poro, sin frenar, girando un cuarto de vuelta",
+            "pasa": "Una lengua de vaho golpea la piel, que se vuelve cristal en onda. La cámara se cuela por el poro junto al vaho y, al fondo, la primera punta nerviosa estalla en turquesa",
+            "entrada": "atravesar",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 1.29,
+            "voz": "El frío dispara sensores"
+          },
+          "t2": {
+            "plano": "Travelling lateral veloz entre las puntas nerviosas, a su misma altura",
+            "pasa": "El frente azul de frío salta de una punta a la siguiente y las enciende como alarmas en cadena, hasta que diez disparan sus pulsos hacia el mismo cable",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 1.292,
+            "dura": 1.25,
+            "voz": "en tu piel."
+          }
+        }
+      },
+      "ascenso": {
+        "id": "ascenso",
+        "lugar": "La misma mujer de unos 40 años, moño castaño rizado y bata mostaza, convertida en cristal de cintura para arriba. Dentro brillan los nervios del brazo, la médula como una trenza luminosa y el cerebro con sus pliegues.",
+        "accion": "El pulso turquesa sube del hombro a la médula y trepa al cerebro. Una zona pequeña y profunda se enciende y devuelve otro pulso hacia abajo.",
+        "color": "Cristal ahumado con bordes azul petróleo, pulso turquesa y centro del cerebro en ámbar.",
+        "ejemplo": "persona_rayosx",
+        "tomas": {
+          "t1": {
+            "plano": "Una sola toma continua montada sobre el pulso: arranca en el hombro, dobla hacia la médula, sube al cuello y frena en primer plano dentro de la cabeza de cristal",
+            "pasa": "El pulso trepa vértebra a vértebra como un tren y choca en la base del cerebro justo en «cerebro». Una zona del tamaño de una almendra se enciende y al instante escupe una orden de vuelta por la médula",
+            "entrada": "barrido",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 2.38,
+            "voz": "La alarma llega al cerebro, que responde solo."
+          }
+        }
+      },
+      "helados": {
+        "id": "helados",
+        "lugar": "Interior del congelador visto desde el fondo: paredes con escarcha gruesa, tarrinas de colores como edificios nevados y una bolsa de guisantes. Al otro lado de la puerta abierta asoma la mujer del moño castaño y la bata mostaza.",
+        "accion": "Ella examina las tarrinas con total seriedad mientras en su cuello se transparenta un instante la orden que baja. No se entera de nada.",
+        "color": "Blanco azulado de escarcha en primer término, cara iluminada de frente y cocina petróleo detrás.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Cámara fija dentro del congelador, entre dos tarrinas, con gran angular simétrico",
+            "pasa": "Asoma la cara, entorna los ojos y ladea la cabeza ante dos sabores. Un destello turquesa le baja por el cuello y ella solo se muerde el labio",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.46,
+            "voz": "Es un reflejo."
+          }
+        }
+      },
+      "carriles": {
+        "id": "carriles",
+        "lugar": "Interior de un nervio del brazo, como una autopista submarina. Hay cables gruesos envueltos en anillos nacarados y, entre ellos, un manojo de fibras finísimas y desnudas, como hilos de fibra óptica.",
+        "accion": "La orden viaja por un hilo fino y avanza milímetro a milímetro, mientras los pulsos de los cables gruesos la adelantan saltando de anillo en anillo.",
+        "color": "Nácar rosado en los cables gruesos, hilos de vidrio con turquesa y fondo azul verdoso con partículas.",
+        "ejemplo": "neurona",
+        "tomas": {
+          "t1": {
+            "plano": "Cámara pegada detrás del pulso lento, a su paso, con los cables gruesos pasando a los lados",
+            "pasa": "El pulso turquesa se arrastra por su hilo encendiendo un tramo tras otro. Tres pulsos blancos lo adelantan como coches a una bicicleta",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 2.08,
+            "voz": "La orden baja por fibras lentas:"
+          }
+        }
+      },
+      "peaton": {
+        "id": "peaton",
+        "lugar": "Encimera junto al congelador vista desde arriba, con seis tarrinas abiertas en fila como casillas de un juego. Sobre ellas cruza el brazo de cristal de la mujer de bata mostaza, con un único hilo nervioso dentro.",
+        "accion": "El dedo de ella duda de sabor en sabor mientras el pulso baja por el brazo a paso de peatón. Dedo y pulso avanzan a la misma velocidad absurda.",
+        "color": "Encimera azul petróleo, helados pistacho, fresa y vainilla, pulso turquesa dentro del cristal.",
+        "ejemplo": "mano",
+        "tomas": {
+          "t1": {
+            "plano": "Cenital exacto que se desliza despacio en paralelo al brazo",
+            "pasa": "El dedo señala pistacho, se arrepiente, va a fresa y vuelve. En paralelo, el pulso avanza por el codo pasito a pasito y se para cuando ella se para",
+            "entrada": "corte",
+            "sonido": "tictac",
+            "t0": 0.0,
+            "dura": 2.04,
+            "voz": "menos de dos metros por segundo."
+          }
+        }
+      },
+      "bosque": {
+        "id": "bosque",
+        "lugar": "La dermis como un bosque sumergido: láminas translúcidas como algas, cuerdas de colágeno ámbar gruesas como troncos caídos y folículos altos como columnas de vidrio ahumado que suben hasta un techo de piel luminoso.",
+        "accion": "El pulso turquesa entra desde el fondo, ilumina columna tras columna y deja ver un cable coral tenso en diagonal que esperaba en la sombra.",
+        "color": "Miel y ámbar atravesados por la luz del techo, sombras verdes, estela turquesa y primer toque de coral.",
+        "ejemplo": "piel",
+        "tomas": {
+          "t1": {
+            "plano": "Descenso desde el techo de piel hasta el suelo del bosque, siguiendo la luz del pulso entre columnas",
+            "pasa": "El pulso serpentea por un nervio enroscado, aparta la oscuridad y las cuerdas de colágeno vibran a su paso. Al fondo, algo coral se despierta y se tensa",
+            "entrada": "atravesar",
+            "sonido": "burbujas",
+            "t0": 0.0,
+            "dura": 2.33,
+            "voz": "A cerca de un milímetro bajo la piel espera"
+          }
+        }
+      },
+      "cable": {
+        "id": "cable",
+        "lugar": "El músculo erector: un haz de fibras coral satinadas inclinado unos 29 grados, deshilachado y anclado arriba bajo la piel, y abrazado abajo al costado de un folículo de vidrio ahumado. A su lado aparece de canto una moneda de cobre de un céntimo, de grosor casi igual al largo del cable.",
+        "accion": "El músculo se presenta como un empleado que ficha: se estira junto al canto de la moneda para dar la talla y se aferra a la raíz del pelo.",
+        "color": "Coral cálido con brillo de seda, cobre pulido, vidrio ahumado y fondo miel desenfocado.",
+        "ejemplo": "musculo",
+        "tomas": {
+          "t1": {
+            "plano": "Plano medio lateral, con órbita lenta de 40 grados alrededor del cable",
+            "pasa": "El cable se endereza fibra a fibra. La moneda cae de canto a su lado como una torre y ambos quedan casi igualados. Rótulo pequeño: «1,7 mm · Medido en vello de la cara»",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 2.67,
+            "voz": "un cable de unos uno coma siete milímetros,"
+          },
+          "t2": {
+            "plano": "Macro que baja en picado por el haz hasta el agarre, con el foco en los nudos",
+            "pasa": "Las fibras del extremo se abren como dedos, rodean el costado del folículo y aprietan. El pelo da un respingo dentro de su columna",
+            "entrada": "corte",
+            "sonido": "crujido",
+            "t0": 2.667,
+            "dura": 2.12,
+            "voz": "agarrado a la raíz del pelo."
+          }
+        }
+      },
+      "rosario": {
+        "id": "rosario",
+        "lugar": "Tramo final del nervio sobre el músculo: un hilo de vidrio con abultamientos en fila, como un collar de cuentas. Cada cuenta está llena de bolsitas esféricas, y la superficie coral del músculo queda debajo como una llanura.",
+        "accion": "El pulso llega a las cuentas, las bolsitas suben, se funden con la pared y vierten una lluvia de moléculas sobre el músculo.",
+        "color": "Vidrio turquesa, bolsitas violeta pálido, moléculas amarillo limón y resplandor coral desde abajo.",
+        "ejemplo": "sinapsis",
+        "tomas": {
+          "t1": {
+            "plano": "Contrapicado desde la llanura coral, mirando a las cuentas como si fueran nubes",
+            "pasa": "El pulso hincha una cuenta tras otra. Las bolsitas chocan con la pared, se abren y sueltan la noradrenalina, que cae hacia la lente",
+            "entrada": "corte",
+            "sonido": "liquido",
+            "t0": 0.0,
+            "dura": 2.17,
+            "voz": "El nervio suelta noradrenalina,"
+          }
+        }
+      },
+      "cerraduras": {
+        "id": "cerraduras",
+        "lugar": "Superficie de una célula muscular a escala de molécula: un mar ondulado de esferas coral apretadas del que asoman receptores como cerraduras retorcidas, altas como faros.",
+        "accion": "Una molécula amarilla cae girando, falla una cerradura y encaja en la siguiente. El receptor se retuerce y manda la señal hacia dentro.",
+        "color": "Mar coral oscuro, receptores malva, moléculas amarillo limón y bruma dorada.",
+        "ejemplo": "celula",
+        "tomas": {
+          "t1": {
+            "plano": "Cámara subida a una molécula que cae, con impacto final en el receptor",
+            "pasa": "La molécula rebota en un borde, gira y encaja como una llave. El receptor se cierra sobre ella y una onda de luz atraviesa el suelo",
+            "entrada": "golpe",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 0.92,
+            "voz": "una señal química que"
+          }
+        }
+      },
+      "telar": {
+        "id": "telar",
+        "lugar": "Interior de una célula del músculo, como un telar tridimensional: filamentos finos y gruesos cruzados en red de rombos, anclados a nudos densos como tachuelas y con una pared elástica alrededor.",
+        "accion": "La señal inunda el telar, los filamentos se deslizan unos sobre otros, los nudos se acercan y la célula se arruga y se acorta. Después todo queda tenso y quieto.",
+        "color": "Coral y granate con hilos rosados, chispas doradas y luz que entra por la pared.",
+        "ejemplo": "musculo",
+        "tomas": {
+          "t1": {
+            "plano": "Plano interior centrado que retrocede mientras las paredes se cierran",
+            "pasa": "Los hilos se deslizan, los rombos se aplastan y los nudos se juntan de tirón en tirón. En la última palabra todo queda inmóvil, a punto de soltar la fuerza",
+            "entrada": "atravesar",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.67,
+            "voz": "hace acortarse al músculo."
+          }
+        }
+      },
+      "mastil": {
+        "id": "mastil",
+        "lugar": "Corte vertical de la piel como un acantilado: arriba, la superficie con un pelo tumbado; abajo, el folículo inclinado y el cable coral en diagonal. El pelo parece el mástil de un barco varado.",
+        "accion": "El cable se acorta, tira de la base del folículo y lo endereza. El pelo se levanta como un mástil y el techo de piel empieza a abombarse a su alrededor.",
+        "color": "Interior ámbar y coral, exterior azul petróleo con luz de canto y línea de piel encendida.",
+        "ejemplo": "erizada",
+        "tomas": {
+          "t1": {
+            "plano": "Plano lateral largo a nivel de la línea de piel. Empieza abajo en el cable y sube en grúa siguiendo la fuerza hasta la punta del pelo",
+            "pasa": "El cable se engrosa y tira a pulso. El folículo gira, el pelo cruje, se despega de la piel y sube grado a grado hasta quedar de pie. Unas motas caen de él como polvo de una estatua",
+            "entrada": "golpe",
+            "sonido": "crujido",
+            "t0": 0.0,
+            "dura": 3.42,
+            "voz": "El cable tira y el pelo se pone de pie. El borde del folículo"
+          }
+        }
+      },
+      "volcanes": {
+        "id": "volcanes",
+        "lugar": "Llanura del antebrazo a escala de paisaje: surcos de piel como valles secos, poros como pozos y cientos de pelos como árboles pelados hasta un horizonte curvo.",
+        "accion": "El borde de un folículo sube como un volcancito alrededor de su pelo y, desde ahí, cientos de cráteres brotan en oleada hasta la muñeca.",
+        "color": "Piel morena clara con canto de luz helada, sombras petróleo y vaho bajo como niebla de valle.",
+        "ejemplo": "erizada",
+        "tomas": {
+          "t1": {
+            "plano": "Ras de suelo muy cerca de un solo poro, mirando hacia arriba",
+            "pasa": "El suelo tiembla, el borde del poro se hincha y levanta un cono perfecto. Del cráter sale una voluta de vaho, como humo",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.75,
+            "voz": "sube como volcancito:"
+          },
+          "t2": {
+            "plano": "Vuelo rasante que persigue la oleada por el brazo y se eleva al final para mostrar la mano",
+            "pasa": "Los conos brotan en fila como fichas de dominó al revés. La ola adelanta a la cámara y llega a la muñeca, donde los dedos sujetan una tarrina",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 1.75,
+            "dura": 2.29,
+            "voz": "eso es el granito."
+          }
+        }
+      },
+      "cuchara": {
+        "id": "cuchara",
+        "lugar": "Dorso de una cuchara sopera sostenida en alto, espejo curvo y pulido con una gota de helado. En él se refleja deformada la mujer del moño castaño y la bata mostaza, con la cocina doblada alrededor.",
+        "accion": "Ella se mira el brazo erizado en el reflejo, levanta una ceja y se encoge de hombros. La gota resbala y le tapa la cara.",
+        "color": "Plata fría, reflejo petróleo y mostaza, gota de vainilla.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Macro frontal fijo de la cuchara, con el reflejo nítido y el resto borroso",
+            "pasa": "El reflejo acerca el brazo y la nariz crece enorme. Ella levanta una ceja, se encoge de hombros y la gota cae",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.17,
+            "voz": "¿Para qué?"
+          }
+        }
+      },
+      "lomo": {
+        "id": "lomo",
+        "lugar": "Interior del pelaje de un gato gris atigrado: bosque denso de pelos gruesos con escamas y pelusa rizada en el suelo, sobre una piel rosada y tibia. Un viento azul sopla por encima de las copas.",
+        "accion": "Los pelos tumbados se ponen de pie a la vez, el bosque dobla su altura y el aire tibio queda atrapado entre ellos. El viento helado resbala por arriba sin entrar.",
+        "color": "Gris plata y crema, aire tibio naranja dorado abajo y corrientes azules arriba.",
+        "ejemplo": "piel",
+        "tomas": {
+          "t1": {
+            "plano": "Lateral a ras del lomo, con la cámara subiendo a la vez que el pelaje",
+            "pasa": "Una orden recorre el lomo y las filas de pelos se levantan como una grada haciendo la ola, hasta tapar la cámara",
+            "entrada": "barrido",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 1.29,
+            "voz": "En un animal peludo,"
+          },
+          "t2": {
+            "plano": "Dentro del bosque, mirando al cielo, con flotación lenta entre los pelos",
+            "pasa": "Burbujas de aire dorado se frenan entre los pelos y se apilan en capas mullidas. Una ráfaga azul choca con las copas y rebota",
+            "entrada": "atravesar",
+            "sonido": "viento",
+            "t0": 1.292,
+            "dura": 2.38,
+            "voz": "el pelo erguido atrapa aire y abriga."
+          }
+        }
+      },
+      "gato": {
+        "id": "gato",
+        "lugar": "Lo alto de la nevera, con una cesta de pan y una pared lisa detrás. Allí está el gato gris atigrado, pequeño y flaco, frente a una linterna olvidada que proyecta su sombra.",
+        "accion": "El gato arquea el lomo y se infla hasta parecer el doble. Su sombra crece en la pared como la de un tigre.",
+        "color": "Pared petróleo, cono de luz cálida de la linterna, ojos verdes y silueta de pelo encendida de canto.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Contrapicado desde el borde de la nevera, con retroceso brusco cuando la sombra crece",
+            "pasa": "El gato arquea el lomo, la cola estalla como un cepillo y el cuerpo se ensancha. La sombra llena la pared y él, muy digno, estornuda",
+            "entrada": "golpe",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.96,
+            "voz": "Un gato erizado parece enorme."
+          }
+        }
+      },
+      "pelusa": {
+        "id": "pelusa",
+        "lugar": "Hombro y brazo de la mujer de bata mostaza y moño castaño, arqueados contra los azulejos de la cocina con la misma silueta que el lomo del gato. La manga ha caído hasta el codo.",
+        "accion": "El pelaje de luz sale del brazo imitando al gato y llega a parecer majestuoso. Entonces se corta la luz y queda un solo pelito, que se dobla con la respiración de ella.",
+        "color": "Azulejos azul petróleo mojados de reflejos, pelaje blanco azulado y después casi penumbra con un hilo de luz de canto.",
+        "ejemplo": "erizada",
+        "tomas": {
+          "t1": {
+            "plano": "Perfil del brazo encuadrado igual que el lomo del gato, con empuje rápido que termina en «pelusa» en el macro de un solo pelo",
+            "pasa": "El pelaje fantasma crece igual que el del gato, ondea orgulloso y se apaga en seco como una bombilla fundida. Un pelito solitario se tumba con un soplido",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 0.0,
+            "dura": 1.92,
+            "voz": "Pero tu pelo es pelusa,"
+          }
+        }
+      },
+      "ciudad": {
+        "id": "ciudad",
+        "lugar": "La mujer de cuerpo entero, de pie en la cocina con bata mostaza y moño castaño, vista como un territorio nocturno. Bata y piel son de cristal oscuro, y cada folículo es un punto de luz, como una ciudad desde un avión.",
+        "accion": "Los puntos se encienden por barrios: brazos, cara, cuero cabelludo, piernas. Al final millones de luces dibujan toda su figura.",
+        "color": "Cristal azul noche, puntos ámbar diminutos y contorno petróleo.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Vuelo que empieza a ras del hombro, como sobre una ciudad, y se aleja hasta ver el cuerpo entero",
+            "pasa": "Los folículos se encienden manzana a manzana bajo la cámara. Al alejarse, las luces forman a la mujer, que lame la cuchara. Rótulo pequeño: «≈ 5 millones»",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 4.04,
+            "voz": "aunque tienes cerca de cinco millones de folículos."
+          }
+        }
+      },
+      "velero": {
+        "id": "velero",
+        "lugar": "Un velero de madera encallado en un mar hecho de piel, con olas de surcos y poros. El mástil es un pelo gigante y flexible, y la cuerda de izar es el cable coral. No hay ninguna vela, solo las anillas vacías.",
+        "accion": "El cable coral iza con esfuerzo épico, las anillas suben al tope y no llevan nada. El barco no se mueve, el cable se afloja y la luz se va como si acabara el video.",
+        "color": "Noche petróleo, luna fría como luz de congelador, cable coral encendido que se apaga y madera miel.",
+        "ejemplo": "musculo",
+        "tomas": {
+          "t1": {
+            "plano": "Contrapicado desde la cubierta hacia lo alto del mástil, subiendo junto a las anillas",
+            "pasa": "El cable tira a golpes, las anillas tintinean hasta arriba y el mástil se arquea. Donde debía hincharse una vela solo pasa el viento",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 0.0,
+            "dura": 3.04,
+            "voz": "El músculo iza una vela sin tela."
+          },
+          "t2": {
+            "plano": "Gran plano general inmóvil, con el barco diminuto en el mar de piel",
+            "pasa": "El cable se afloja y cae sobre la cubierta, las anillas bajan de golpe y la luz se cierra despacio alrededor. Solo queda una brasa coral",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 3.042,
+            "dura": 1.54,
+            "voz": "Parece el final."
+          }
+        }
+      },
+      "descenso": {
+        "id": "descenso",
+        "lugar": "La zona profunda donde el cable se agarra al folículo, vista a escala de cañón. El haz coral cae como una liana gigante junto a una pared de vidrio ahumado, y en un saliente de la pared se esconde un nido de perlas doradas apagadas.",
+        "accion": "La cámara baja pegada al cable cuando todo parecía terminado. Las fibras se abren en su extremo y dejan ver las perlas dormidas que estaban sujetando. Dentro de una de ellas se adivina el pelo que podría fabricar.",
+        "color": "Casi penumbra de miel oscura, coral en brasa como guía, perlas de oro viejo sin brillo y partículas lentas.",
+        "ejemplo": "celula",
+        "tomas": {
+          "t1": {
+            "plano": "Descenso vertical muy lento pegado a las fibras, girando media vuelta alrededor del cable hasta quedar frente al nido, en plano general",
+            "pasa": "La brasa coral alumbra el camino fibra a fibra y las partículas suben en sentido contrario. En «células madre» las últimas fibras se apartan como una cortina y aparecen las perlas, apiñadas, respirando dormidas",
+            "entrada": "atravesar",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 3.54,
+            "voz": "Pero bajamos por el cable y hallamos células madre dormidas,"
+          },
+          "t2": {
+            "plano": "Macro extremo a contraluz de una sola perla que llena el cuadro, con la cámara quieta y el foco entrando desde la superficie hasta el núcleo",
+            "pasa": "La perla se vuelve translúcida y sueña: en su interior un hilo de pelo se enrolla, crece y casi asoma por la superficie. Luego se deshace en polvo dorado y la perla vuelve a apagarse",
+            "entrada": "corte",
+            "sonido": "brillo",
+            "t0": 3.542,
+            "dura": 1.79,
+            "voz": "las que fabrican pelo nuevo."
+          }
+        }
+      },
+      "puente": {
+        "id": "puente",
+        "lugar": "Vista cercana del costado del folículo como un barranco: el músculo coral lo cruza como un puente colgante trenzado y el nervio de fibra óptica se enrosca en él como hiedra. Al otro lado están las perlas doradas.",
+        "accion": "El nervio avanza agarrado al músculo, cruza el vacío y sus puntas tocan las perlas una por una.",
+        "color": "Coral satinado, vidrio turquesa, oro mate y abismo de ámbar verdoso.",
+        "ejemplo": "neurona",
+        "tomas": {
+          "t1": {
+            "plano": "Cámara sobre el puente, avanzando detrás de la punta del nervio como un equilibrista",
+            "pasa": "El nervio se enrolla en las fibras coral, gana terreno vuelta a vuelta y pasa por encima del vacío sin caerse",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 1.62,
+            "voz": "El nervio usa el músculo de puente"
+          },
+          "t2": {
+            "plano": "Macro extremo del hueco entre la punta del nervio y una perla",
+            "pasa": "La punta se abre en deditos, duda y toca la perla. Salta una luz minúscula en el contacto y otros deditos alcanzan a las vecinas",
+            "entrada": "corte",
+            "sonido": "chispa",
+            "t0": 1.625,
+            "dura": 1.38,
+            "voz": "para tocarlas."
+          }
+        }
+      },
+      "raton": {
+        "id": "raton",
+        "lugar": "Un ratón marrón sobre un paño de cocina a cuadros, con el lomo convertido en una ventana de cristal. Dentro se ve una hilera de folículos muy juntos, cada uno con su cable coral, su nervio y sus perlas.",
+        "accion": "Los cables coral del ratón se deshacen, los nervios se quedan sin apoyo y se retraen. Las perlas pierden el contacto y quedan solas.",
+        "color": "Pelaje marrón cálido, paño crema y azul, ventana ámbar que se enfría al irse el coral.",
+        "ejemplo": "neurona",
+        "tomas": {
+          "t1": {
+            "plano": "Plano medio del ratón a la altura de sus ojos, con empuje hacia el lomo de cristal",
+            "pasa": "El ratón olfatea la lente, se gira y su lomo se vuelve transparente. En «sin músculo» los cables coral de dentro se deshilachan y desaparecen. Rótulo claro: «Visto en ratones»",
+            "entrada": "corte",
+            "sonido": "",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "En ratones, sin músculo,"
+          },
+          "t2": {
+            "plano": "Travelling lateral por la hilera de folículos dentro del lomo, ya sin coral",
+            "pasa": "Cada nervio se queda colgando sin su puente, tiembla y se encoge lejos de sus perlas. Los contactos se sueltan uno tras otro y las perlas se oscurecen",
+            "entrada": "atravesar",
+            "sonido": "crujido",
+            "t0": 1.5,
+            "dura": 1.96,
+            "voz": "el nervio pierde la conexión."
+          }
+        }
+      },
+      "perlas": {
+        "id": "perlas",
+        "lugar": "Interior del nido de perlas de un ratón sano, como una cueva redonda tapizada de esferas doradas de distintos tamaños, con núcleos visibles. Las puntas del nervio cuelgan del techo como lámparas.",
+        "accion": "El frío mantiene al nervio disparando sin parar. Llueven moléculas amarillas, las perlas se encienden una tras otra y la primera se divide en dos.",
+        "color": "De azul escarcha a oro incandescente, moléculas amarillo limón y destellos turquesa arriba.",
+        "ejemplo": "celula",
+        "tomas": {
+          "t1": {
+            "plano": "Plano general de la cueva a oscuras, con inclinación lenta hacia el techo",
+            "pasa": "El nervio late una vez, otra y otra sin descanso. La luz azul del frío baja por él y la noradrenalina empieza a gotear sobre las perlas",
+            "entrada": "corte",
+            "sonido": "latido",
+            "t0": 0.0,
+            "dura": 1.21,
+            "voz": "Con frío prolongado,"
+          },
+          "t2": {
+            "plano": "Órbita que se acelera en el centro de la cueva, rodeada de perlas",
+            "pasa": "Se enciende una perla, luego tres, luego toda la pared en espiral. La más cercana se estira, se estrecha y se parte en dos soles",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 1.208,
+            "dura": 1.5,
+            "voz": "las perlas se encienden:"
+          }
+        }
+      },
+      "brote": {
+        "id": "brote",
+        "lugar": "Claro de piel rosada de ratón visto como un campo recién arado, con boquitas de folículo en filas y un muro de pelo marrón alrededor. En el cielo, un sol y una luna pasan a toda prisa.",
+        "accion": "Los días pasan volando, las boquitas se abultan y de ellas salen puntas de pelo nuevo. El campo entero se cubre como un trigal.",
+        "color": "Rosa tibio y dorado de amanecer, sombras que barren el suelo y pelo marrón brillante.",
+        "ejemplo": "piel",
+        "tomas": {
+          "t1": {
+            "plano": "Cámara baja a ras de suelo en cámara rápida, que sube empujada por los pelos que crecen",
+            "pasa": "Una punta rompe la superficie, detrás salen cien y el campo se cierra. Un contador pasa de «día 1» a «menos de 2 semanas». Rótulo fijo: «Visto en ratones»",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 2.88,
+            "voz": "pelo nuevo en menos de dos semanas."
+          }
+        }
+      },
+      "pregunta": {
+        "id": "pregunta",
+        "lugar": "Un folículo humano solitario dentro de la muñeca de cristal de la mujer, con el puño de la bata mostaza alrededor. Es más ancho que el del ratón, con su cable coral, su nervio y un nido de perlas apagadas envuelto en niebla.",
+        "accion": "El nervio dispara y su luz entra en la niebla. Las perlas parpadean sin decidirse y la respuesta queda en el aire.",
+        "color": "Cristal petróleo, niebla gris perla, coral tenue y oro dudoso.",
+        "ejemplo": "mano",
+        "tomas": {
+          "t1": {
+            "plano": "Acercamiento lento a la muñeca que se detiene antes de llegar a las perlas",
+            "pasa": "El pulso turquesa se pierde en la niebla. Una perla casi se enciende, se apaga y la niebla se curva en un signo de interrogación. Rótulo: «En humanos: sin comprobar»",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 0.0,
+            "dura": 1.67,
+            "voz": "En humanos, falta comprobarlo."
+          }
+        }
+      },
+      "portazo": {
+        "id": "portazo",
+        "lugar": "Pasillo de la cocina frente a la nevera cerrándose: puerta blanca con imanes de frutas y suelo de baldosas. La mujer de moño castaño y bata mostaza lleva zapatillas y una tarrina de fresa en la mano.",
+        "accion": "Ella cierra el congelador con la cadera. La luz fría se estrecha hasta morir y, en su antebrazo, los volcanes se hunden y los pelos se tumban.",
+        "color": "La franja de luz azul se cierra y la sustituye una lámpara cálida, con coral suave en la piel.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Plano entero a ras de baldosas, con la franja de luz cerrándose sobre la cámara",
+            "pasa": "Un golpe de cadera cierra la puerta y salta un imán. La última voluta de vaho queda cortada por la mitad",
+            "entrada": "corte",
+            "sonido": "golpe",
+            "t0": 0.0,
+            "dura": 1.5,
+            "voz": "Ella cierra el congelador y"
+          },
+          "t2": {
+            "plano": "Primerísimo plano oblicuo del dorso del antebrazo apoyado en la puerta, con deslizamiento suave",
+            "pasa": "Los conos se desinflan uno tras otro y los pelos se acuestan como un público que se sienta. La piel queda lisa y tibia",
+            "entrada": "corte",
+            "sonido": "silencio",
+            "t0": 1.5,
+            "dura": 2.25,
+            "voz": "todo se aplana."
+          }
+        }
+      },
+      "radio": {
+        "id": "radio",
+        "lugar": "Estante de la cocina con una radio vieja de madera, dial ámbar y rejilla de tela que vibra, junto a un tarro de cucharas. Enfrente, a medio metro, está la mujer de bata mostaza y moño castaño.",
+        "accion": "La radio se enciende con una canción y la rejilla late. Ella se queda quieta con la cuchara en la boca, abre mucho los ojos y el vello de la nuca y del brazo se levanta sin nada de frío.",
+        "color": "Ámbar cálido del dial, madera miel y petróleo suave al fondo.",
+        "ejemplo": "oido",
+        "tomas": {
+          "t1": {
+            "plano": "Macro de la rejilla vibrando, con cambio de foco hasta la cara de ella",
+            "pasa": "El dial se ilumina, la tela late y las cucharas del tarro tintinean al compás. Ella para de masticar y sonríe despacio",
+            "entrada": "corte",
+            "sonido": "subida",
+            "t0": 0.0,
+            "dura": 1.54,
+            "voz": "Suena su canción y"
+          },
+          "t2": {
+            "plano": "Recorrido pegado a la piel, de la nuca al hombro y al antebrazo, al ritmo de la canción",
+            "pasa": "El vello de la nuca se alza y la oleada baja por el cuello. Bajo la piel transparente, cientos de cables coral tiran a la vez como una tripulación entera",
+            "entrada": "barrido",
+            "sonido": "latido",
+            "t0": 1.542,
+            "dura": 2.38,
+            "voz": "el vello se alza otra vez."
+          }
+        }
+      },
+      "manto": {
+        "id": "manto",
+        "lugar": "Centro de la cocina convertido en salón de coronación: baldosas brillantes como un lago y vapor en el suelo. La mujer de unos 40 años, moño castaño rizado y bata mostaza, está de pie con la tarrina en alto como un cetro.",
+        "accion": "El pelaje de luz le brota de todo el cuerpo y la envuelve como un manto real. Ella gira bailando, empuja sin querer el congelador, que vuelve a abrirse, y la cámara cae sobre su antebrazo hasta el encuadre del inicio.",
+        "color": "Blanco azulado glorioso sobre petróleo, lámpara ámbar detrás y regreso final de la luz fría del congelador.",
+        "ejemplo": "cuerpo",
+        "tomas": {
+          "t1": {
+            "plano": "Contrapicado frontal de cuerpo entero, con media órbita ascendente",
+            "pasa": "Los filamentos estallan desde los pies hasta el moño y forman un abrigo enorme que ondea con la música. Ella gira majestuosa, con la cuchara en la boca",
+            "entrada": "destello",
+            "sonido": "brillo",
+            "t0": 0.0,
+            "dura": 2.08,
+            "voz": "Tu cuerpo sigue intentando ponerte un abrigo"
+          },
+          "t2": {
+            "plano": "Caída en picado desde el techo hasta el macro del antebrazo, con el mismo ángulo, la misma luz y los mismos lunares que el primer fotograma",
+            "pasa": "Al girar, su codo reabre el congelador y la luz fría le baña el brazo. El manto se recoge hacia el antebrazo y los filamentos quedan a medio crecer, justo como empezó el video",
+            "entrada": "corte",
+            "sonido": "viento",
+            "t0": 2.083,
+            "dura": 1.83,
+            "voz": "que perdiste hace muchísimo tiempo."
+          }
+        }
+      }
+    },
+    "vision": "IDEA: Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cosa.\nPROTAGONISTA: Un músculo erector del pelo: un haz de fibras color coral, sin cara, con carácter de último empleado de una fábrica cerrada. Llega la orden de «¡frío!», tira con toda su fuerza para levantar un abrigo que desapareció hace muchísimo y fracasa con dignidad. Lo que no sabe es que su verdadero valor está en a quién mantiene conectado. Arriba está su dueña: una mujer adulta en bata que abre el congelador de madrugada buscando helado.\nTONO: Aventura microscópica con humor seco y ternura: épica desproporcionada para un pelito de nada. Frases cortas, habladas de tú, con un giro que pasa de la burla al respeto.\nLOOK: Noche doméstica contra mundo submarino cálido. Fuera: cocina en penumbra azul petróleo, una sola luz fría que sale del congelador, vaho a contraluz y piel real con poros y vello finísimo iluminado de canto. Dentro: la dermis como un bosque de algas translúcidas, con colágeno en cuerdas de ámbar y miel, folículos como columnas de vidrio ahumado, músculo coral satinado con fibras visibles, nervio de fibra óptica con pulsos turquesa y células madre como perlas doradas apagadas que se encienden. Pelaje fantasma hecho de filamentos de luz blanca azulada, reservado para tres apariciones. Lente macro con poca profundidad de campo, partículas flotando y luz que atraviesa los tejidos; grandes angulares a ras de piel para que el vello parezca un bosque de torres. Nada de fondo negro vacío, esqueletos ni aspecto de laboratorio.\nSORPRESA: Hacia el segundo 40, justo cuando el video parece cerrar con «no sirve para nada», la cámara sigue bajando por el músculo y descubre que es el puente por el que el nervio toca las células madre del pelo. El gancho se da la vuelta: en ratones, el mismo circuito que eriza el pelaje también ordena fabricar más. Se dice con claridad que en humanos falta comprobarlo.\nFINAL: Ella cierra el congelador y la piel se alisa. Entonces suena en la radio de la cocina una canción que le encanta: sin nada de frío, el vello se levanta otra vez en oleada y, durante un segundo, el pelaje fantasma de luz la cubre entera, majestuosa, en bata y con el helado en la mano. Voz: «Tu cuerpo sigue intentando ponerte un abrigo que perdiste hace muchísimo tiempo». El último plano cae en picado al mismo antebrazo y al mismo vello del inicio, para que el bucle sea invisible.\nRITMO: Arranque inmediato con la voz antes del primer segundo y cortes de 1,5 a 2 s hasta entrar en la piel. Persecución del pulso con ráfagas de 1 a 1,5 s, interrumpida por un respiro cómico: ella mirando sabores mientras la señal avanza a paso de peatón. Silencio de medio segundo antes del tirón y plano largo de 4 s para el pelo levantándose y la oleada de volcanes. Acelera con el gato y el abrigo, y frena en seco cuando se apaga el pelaje. El descenso hasta las células madre es el plano más lento, de unos 5 s y casi sin música. Las perlas se encienden en crescendo y el final respira con la canción antes del bucle.",
+    "color_texto": "#FFE9C7"
+  },
+  "codigo_3d": {}
+}

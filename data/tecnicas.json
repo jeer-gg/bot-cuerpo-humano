@@ -1,0 +1,29 @@
+{
+ "aprendido": [],
+ "novedades": [
+  "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
+  "Blender 5.0 añadió Repeat Zone en shaders. Cycles solo admite un número fijo de iteraciones y duplica los nodos por cada una. Úsala con pocas iteraciones (2 a 4) para apilar capas de ruido o dominar la distorsión orgánica, y evita valores altos.",
+  "Blender 5.0 añadió Menu Switch en shaders. Sirve para cambiar de órgano o de variante de material con un solo parámetro desde bpy.",
+  "Material orgánico: en Principled BSDF usa Subsurface Weight, Subsurface Radius (rojo mayor que verde y azul) y Subsurface Scale, con Method = Random Walk. Añade Coat Weight de 0.3 a 0.6 con Coat Roughness baja para el brillo húmedo de las mucosas. Estos nombres de socket son los de 4.x/5.x, no los a",
+  "Relieve orgánico: Noise Texture con Detail 8 a 12, Roughness 0.6, Lacunarity 2, Distortion 0.3 a 1 y Normalize activado, conectada a Bump (Strength 0.2 a 0.5) o a Displacement. Mezcla un Voronoi (F1 o Distance to Edge) con el ruido para obtener venas y células.",
+  "Dispersión: en Geometry Nodes, Distribute Points on Faces (Poisson Disk, con Distance Min y Density Max) seguido de Instance on Points. Usa Random Value en Rotation y Scale. Sirve para vellosidades, cilios y glóbulos.",
+  "Blender 5.1 añadió nodos Raycast (verifica el nombre exacto en las notas 5.1 antes de usarlos). Útiles para adherir instancias a una superficie. Además, la CPU de Cycles va un 5 a 20 % más rápida, pero solo en Windows según las notas, así que no cuentes con ello en Linux.",
+  "Render rápido en CPU: scene.cycles.device='CPU', use_adaptive_sampling=True, adaptive_threshold 0.02, samples 64 a 128, use_denoising=True con denoiser='OPENIMAGEDENOISE'. Pon max_bounces 4 a 6 y desactiva caustics (caustics_reflective y caustics_refractive en False). Fija Filter Glossy en 1.0 para ",
+  "Desenfoque: camera.data.dof.use_dof=True, aperture_fstop de 1.4 a 2.8, focus_object o focus_distance y aperture_blades=0. En CPU el DOF añade poco coste y da mucha sensación de escala macro. El Sky Texture de 5.0 tiene modo de dispersión múltiple, pero un fondo oscuro con World Color y Strength bajo",
+  "Volumen: 5.0 usa por defecto un algoritmo de null-scattering. Para niebla o fluidos, Volume Scatter con Density baja y Step Rate alto, o evita el volumen en las escenas largas. Es el elemento más caro en CPU."
+ ],
+ "escenas": [],
+ "virales": [
+  "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
+  "Estilo dominante: figura humana semitransparente, estilo 'dramatic 3D', con músculos, huesos y órganos visibles por dentro. Fondo oscuro y cinematográfico.",
+  "Arranque: una acción cotidiana reconocible (comer, beber, respirar), con el estímulo acercándose a la boca. Texto grande superpuesto y un dato impactante en los primeros 1 a 2 segundos.",
+  "Estructura: una sola sustancia o evento y de 2 a 3 órganos, en 30 a 60 segundos. Se sigue el recorrido paso a paso por el cuerpo.",
+  "Cámara: se empieza viendo la figura desde fuera y se entra por transparencia hasta el órgano (zoom macro continuo). Con desenfoque y movimiento lento y constante.",
+  "Temas con más oferta en 2026 (Snapchat Spotlight): digestión, respiratorio, circulatorio, embarazo y parto, cálculos renales. Lo visceral o tabú atrae.",
+  "Humor y final: no encontré datos fiables sobre humor ni finales. Hipótesis a probar: un remate irónico o sorprendente, y un cierre que haga repetir el vídeo en bucle.",
+  "Competencia: hay mucha oferta de 'AI skeleton en estilo Dr' y de estilos tipo Zack D Films. Diferénciate con render real en Blender, buen material orgánico y un dato verificable."
+ ],
+ "visiones": [],
+ "critica": [],
+ "fecha_novedades": "2026-12-29T08:07:51+00:00"
+}
