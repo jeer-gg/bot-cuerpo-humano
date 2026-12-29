@@ -1,5 +1,13 @@
 {
- "aprendido": [],
+ "aprendido": [
+  "para un tejido apretado sin huecos, limita el radio de cada célula con los planos medios que comparte con sus vecinas (norma p≈7), y apaga el `rim` azul al encenderla o el oro sale rosa. Las 3 escenas pasan `./ver` sin avisos; el contador de `brote` y el rótul",
+  "para que un hilo crezca o se retraiga sin romperse, calcula una vez su curva completa y en cada cuadro vuelve a muestrear solo el tramo visible (`x=q*avance(t)`), afinando la punta según la distancia al extremo; así todo depende de t y nunca aparecen cortes ni",
+  "para que el final calque el primer fotograma, reconstruí esa toma a su escala dentro de la escena. Calculé toda la caída de la cámara en las coordenadas de ese antebrazo (misma pose, escala 1,6 → 9) y cambié de decorado a mitad de caída bajo un destello breve;",
+  "para que miles de luces se lean como puntos y no como una masa dorada, elige los que se ven de lejos con una distancia mínima propia de cada zona y compruébalo a 540 px, porque la vista de 300 px los borra.",
+  "un aro visto de canto parece una grapa y una espiral vista de lado parece rayas, así que hay que inclinar los aros unos 25° y poner la espiral en el plano de la cámara; y si la acción ocurre a mitad de toma, revisar cuadros intermedios, porque el primero y el ",
+  "para que unas fibras abracen una pared sin puntas al aire, calcula cada punto en las coordenadas de esa pared (altura y ángulo) y súmale solo el radio de la fibra; en las manos, comprueba el signo de la flexión con un primer plano, porque los dedos de `ciudad`",
+  "para que un relieve parezca piel y no barro agrietado, no uses celdas de Voronoi: cruza familias de líneas onduladas con surcos gaussianos muy poco profundos (~.04) que se borran a trechos; y mira siempre los instantes intermedios de la toma, porque `./ver` so"
+ ],
  "novedades": [
   "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
   "Blender 5.0 añadió Repeat Zone en shaders. Cycles solo admite un número fijo de iteraciones y duplica los nodos por cada una. Úsala con pocas iteraciones (2 a 4) para apilar capas de ruido o dominar la distorsión orgánica, y evita valores altos.",
@@ -12,7 +20,36 @@
   "Desenfoque: camera.data.dof.use_dof=True, aperture_fstop de 1.4 a 2.8, focus_object o focus_distance y aperture_blades=0. En CPU el DOF añade poco coste y da mucha sensación de escala macro. El Sky Texture de 5.0 tiene modo de dispersión múltiple, pero un fondo oscuro con World Color y Strength bajo",
   "Volumen: 5.0 usa por defecto un algoritmo de null-scattering. Para niebla o fluidos, Volume Scatter con Density baja y Step Rate alto, o evita el volumen en las escenas largas. Es el elemento más caro en CPU."
  ],
- "escenas": [],
+ "escenas": [
+  "Antebrazo de una mujer de unos 40 años, piel morena clara, pelo castaño oscuro rizado en moño deshecho, bata de felpa mostaza con la manga r",
+  "Embudo de un poro del antebrazo y la capa superior de la piel. Las paredes son de células aplanadas como tejas translúcidas, y debajo hay ra",
+  "La misma mujer de unos 40 años, moño castaño rizado y bata mostaza, convertida en cristal de cintura para arriba. Dentro brillan los nervios",
+  "Interior del congelador visto desde el fondo: paredes con escarcha gruesa, tarrinas de colores como edificios nevados y una bolsa de guisant",
+  "Interior de un nervio del brazo, como una autopista submarina. Hay cables gruesos envueltos en anillos nacarados y, entre ellos, un manojo d",
+  "Encimera junto al congelador vista desde arriba, con seis tarrinas abiertas en fila como casillas de un juego. Sobre ellas cruza el brazo de",
+  "La dermis como un bosque sumergido: láminas translúcidas como algas, cuerdas de colágeno ámbar gruesas como troncos caídos y folículos altos",
+  "El músculo erector: un haz de fibras coral satinadas inclinado unos 29 grados, deshilachado y anclado arriba bajo la piel, y abrazado abajo ",
+  "Tramo final del nervio sobre el músculo: un hilo de vidrio con abultamientos en fila, como un collar de cuentas. Cada cuenta está llena de b",
+  "Superficie de una célula muscular a escala de molécula: un mar ondulado de esferas coral apretadas del que asoman receptores como cerraduras",
+  "Interior de una célula del músculo, como un telar tridimensional: filamentos finos y gruesos cruzados en red de rombos, anclados a nudos den",
+  "Corte vertical de la piel como un acantilado: arriba, la superficie con un pelo tumbado; abajo, el folículo inclinado y el cable coral en di",
+  "Llanura del antebrazo a escala de paisaje: surcos de piel como valles secos, poros como pozos y cientos de pelos como árboles pelados hasta ",
+  "Dorso de una cuchara sopera sostenida en alto, espejo curvo y pulido con una gota de helado. En él se refleja deformada la mujer del moño ca",
+  "Interior del pelaje de un gato gris atigrado: bosque denso de pelos gruesos con escamas y pelusa rizada en el suelo, sobre una piel rosada y",
+  "Lo alto de la nevera, con una cesta de pan y una pared lisa detrás. Allí está el gato gris atigrado, pequeño y flaco, frente a una linterna ",
+  "Hombro y brazo de la mujer de bata mostaza y moño castaño, arqueados contra los azulejos de la cocina con la misma silueta que el lomo del g",
+  "La mujer de cuerpo entero, de pie en la cocina con bata mostaza y moño castaño, vista como un territorio nocturno. Bata y piel son de crista",
+  "Un velero de madera encallado en un mar hecho de piel, con olas de surcos y poros. El mástil es un pelo gigante y flexible, y la cuerda de i",
+  "La zona profunda donde el cable se agarra al folículo, vista a escala de cañón. El haz coral cae como una liana gigante junto a una pared de",
+  "Vista cercana del costado del folículo como un barranco: el músculo coral lo cruza como un puente colgante trenzado y el nervio de fibra ópt",
+  "Un ratón marrón sobre un paño de cocina a cuadros, con el lomo convertido en una ventana de cristal. Dentro se ve una hilera de folículos mu",
+  "Interior del nido de perlas de un ratón sano, como una cueva redonda tapizada de esferas doradas de distintos tamaños, con núcleos visibles.",
+  "Claro de piel rosada de ratón visto como un campo recién arado, con boquitas de folículo en filas y un muro de pelo marrón alrededor. En el ",
+  "Un folículo humano solitario dentro de la muñeca de cristal de la mujer, con el puño de la bata mostaza alrededor. Es más ancho que el del r",
+  "Pasillo de la cocina frente a la nevera cerrándose: puerta blanca con imanes de frutas y suelo de baldosas. La mujer de moño castaño y bata ",
+  "Estante de la cocina con una radio vieja de madera, dial ámbar y rejilla de tela que vibra, junto a un tarro de cucharas. Enfrente, a medio ",
+  "Centro de la cocina convertido en salón de coronación: baldosas brillantes como un lago y vapor en el suelo. La mujer de unos 40 años, moño "
+ ],
  "virales": [
   "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
   "Estilo dominante: figura humana semitransparente, estilo 'dramatic 3D', con músculos, huesos y órganos visibles por dentro. Fondo oscuro y cinematográfico.",
@@ -23,7 +60,13 @@
   "Humor y final: no encontré datos fiables sobre humor ni finales. Hipótesis a probar: un remate irónico o sorprendente, y un cierre que haga repetir el vídeo en bucle.",
   "Competencia: hay mucha oferta de 'AI skeleton en estilo Dr' y de estilos tipo Zack D Films. Diferénciate con render real en Blender, buen material orgánico y un dato verificable."
  ],
- "visiones": [],
- "critica": [],
+ "visiones": [
+  "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos"
+ ],
+ "critica": [
+  "Funcionó el gancho del pelaje azul en el brazo, que extraña desde el primer fotograma y cierra en bucle con el manto final. También funciona la cadena nervio, cable coral y pelo de pie, porque turquesa y coral se mantienen y mastil.t1 se entiende sin sonido.",
+  "Aburre el tramo central bajo la piel: bosque, cable, descenso y puente repiten fibras ocres, músculo coral y bolas doradas, y cuesta saber dónde estamos. Las metáforas fallan cuando el objeto no se reconoce de un vistazo, como la moneda, el velero o el ratón sin cabeza.",
+  "En el próximo probaría menos tomas y más largas, un color de fondo distinto por cada lugar del cuerpo y un miniplano fijo que diga dónde está la cámara. Cada metáfora debería pasar la prueba de reconocerse en medio segundo, en silencio y a tamaño de móvil."
+ ],
  "fecha_novedades": "2026-12-29T08:07:51+00:00"
 }

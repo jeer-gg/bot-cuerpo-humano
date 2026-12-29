@@ -92,12 +92,30 @@
     }
    },
    "cuerpo.hacer_lote": {
+    "llamadas": 15,
+    "entrada": 41474216,
+    "salida": 1006598,
+    "rondas": 1661,
+    "modelos": {
+     "opus": 15
+    }
+   },
+   "cuerpo.grupo": {
     "llamadas": 8,
-    "entrada": 22363716,
-    "salida": 556901,
-    "rondas": 919,
+    "entrada": 332675,
+    "salida": 14517,
+    "rondas": 23,
     "modelos": {
      "opus": 8
+    }
+   },
+   "cuerpo._revisar": {
+    "llamadas": 1,
+    "entrada": 43317,
+    "salida": 1647,
+    "rondas": 2,
+    "modelos": {
+     "opus": 1
     }
    }
   }
