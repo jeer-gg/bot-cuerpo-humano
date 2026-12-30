@@ -121,102 +121,102 @@
   },
   "2026-12-30": {
    "elegir tema": {
-    "llamadas": 1,
-    "entrada": 14341,
-    "salida": 4391,
-    "rondas": 1,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "jurado de ganchos": {
-    "llamadas": 1,
-    "entrada": 11693,
-    "salida": 362,
-    "rondas": 1,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "cuerpo.dirigir": {
-    "llamadas": 1,
-    "entrada": 213355,
-    "salida": 8159,
-    "rondas": 23,
-    "modelos": {
-     "opus": 1
-    }
-   },
-   "cuerpo.escribir_guion": {
-    "llamadas": 1,
-    "entrada": 25583,
-    "salida": 5961,
-    "rondas": 1,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "pulir y verificar": {
     "llamadas": 2,
-    "entrada": 95124,
-    "salida": 13257,
-    "rondas": 5,
+    "entrada": 28756,
+    "salida": 9939,
+    "rondas": 2,
     "modelos": {
      "sonnet": 2
     }
    },
-   "cuerpo.planear": {
-    "llamadas": 1,
-    "entrada": 17142,
-    "salida": 15984,
-    "rondas": 1,
+   "jurado de ganchos": {
+    "llamadas": 2,
+    "entrada": 23338,
+    "salida": 724,
+    "rondas": 2,
     "modelos": {
-     "opus": 1
+     "sonnet": 2
+    }
+   },
+   "cuerpo.dirigir": {
+    "llamadas": 2,
+    "entrada": 438390,
+    "salida": 16676,
+    "rondas": 48,
+    "modelos": {
+     "opus": 2
+    }
+   },
+   "cuerpo.escribir_guion": {
+    "llamadas": 2,
+    "entrada": 51702,
+    "salida": 9593,
+    "rondas": 2,
+    "modelos": {
+     "sonnet": 2
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 4,
+    "entrada": 193403,
+    "salida": 24988,
+    "rondas": 11,
+    "modelos": {
+     "sonnet": 4
+    }
+   },
+   "cuerpo.planear": {
+    "llamadas": 2,
+    "entrada": 35682,
+    "salida": 31060,
+    "rondas": 2,
+    "modelos": {
+     "opus": 2
     }
    },
    "cuerpo.anatomia": {
-    "llamadas": 1,
-    "entrada": 69086,
-    "salida": 11399,
-    "rondas": 7,
+    "llamadas": 2,
+    "entrada": 272661,
+    "salida": 22805,
+    "rondas": 23,
     "modelos": {
-     "opus": 1
+     "opus": 2
     }
    },
    "cuerpo.hacer_lote": {
-    "llamadas": 16,
-    "entrada": 56326219,
-    "salida": 1221528,
-    "rondas": 1987,
+    "llamadas": 25,
+    "entrada": 76989196,
+    "salida": 1870083,
+    "rondas": 2889,
     "modelos": {
-     "opus": 16
+     "opus": 25
     }
    },
    "cuerpo.grupo": {
-    "llamadas": 8,
-    "entrada": 368342,
-    "salida": 20893,
-    "rondas": 22,
+    "llamadas": 13,
+    "entrada": 572073,
+    "salida": 31132,
+    "rondas": 35,
     "modelos": {
-     "opus": 8
+     "opus": 13
     }
    },
    "cuerpo._a_ciegas": {
-    "llamadas": 1,
-    "entrada": 34927,
-    "salida": 1967,
-    "rondas": 2,
+    "llamadas": 2,
+    "entrada": 69854,
+    "salida": 4177,
+    "rondas": 4,
     "modelos": {
-     "opus": 1
+     "opus": 2
     }
    },
    "cuerpo._revisar": {
-    "llamadas": 1,
-    "entrada": 46365,
-    "salida": 2100,
-    "rondas": 2,
+    "llamadas": 2,
+    "entrada": 92448,
+    "salida": 3841,
+    "rondas": 4,
     "modelos": {
-     "opus": 1
+     "opus": 2
     }
    }
   }
