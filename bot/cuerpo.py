@@ -242,6 +242,9 @@ Diseña el video: unas {_cuantas(total, guion)} escenas 3D NUEVAS, cada una un l
 - Que nunca se pierda DÓNDE estamos: al entrar en un lugar nuevo del cuerpo, la toma enseña de dónde venimos (se ve la piel, el órgano entero o la
   persona de cristal con ese punto encendido) o entra atravesándolo. Cada zona del cuerpo tiene su color de fondo; no pongas más de tres
   tomas seguidas en el mismo tejido con los mismos colores.
+- Por dentro nunca van dos tomas seguidas sin algo que cualquiera reconozca (la cabeza de cristal, la mano, el pie, el órgano entero): los primeros planos de pliegues,
+  tubos o fibras duran poco y van pegados a esa silueta. Justo donde se explica el paso MÁS difícil va la toma más clara, no la más abstracta.
+- Si un experimento o una comparación tiene un «antes» y un «después», son dos encuadres distintos (la cara que reacciona llena uno de ellos), no el mismo plano repetido.
 - Una comparación solo sirve si el objeto se reconoce en medio segundo, sin sonido y en un móvil: entero, en su postura típica y de cerca.
 - "entrada" = cómo entra la toma: {', '.join(ENTRADAS)}. La mayoría, corte; las demás, solo donde signifiquen algo.
 - "sonido" = lo que se oye si la imagen lo pide: {', '.join(SONIDOS)}; o nada. «silencio» quita el ambiente para dejar caer algo fuerte.
@@ -675,7 +678,9 @@ def modelar(claude, cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance
         _guardar_tecnicas(d)
         _lamina(plan, taller, trabajo / "lamina.png")
     avance.setdefault("pesos_3d", {}).update(PESOS)
-    return {**plan, "codigo": {k: codigos[k] for k in plan["escenas"]}, "pesos": {k: v for k, v in avance["pesos_3d"].items() if k in plan["escenas"]}}
+    # las herramientas con las que se dibujó y revisó: si el repositorio mejora mientras tanto, el render sale igual a lo aprobado
+    base = {f: (taller / f).read_text(encoding="utf-8") for f in ("lib.py", "humano.py")}
+    return {**plan, "base": base, "codigo": {k: codigos[k] for k in plan["escenas"]}, "pesos": {k: v for k, v in avance["pesos_3d"].items() if k in plan["escenas"]}}
 
 
 # ---------------------------------------------------------------- render en GitHub
@@ -698,7 +703,7 @@ def _buscar(nombre: str) -> dict | None:
 
 def empacar(plan: dict) -> str:
     """El plan con el código, comprimido."""
-    corto = {"codigo": plan["codigo"], "pesos": plan.get("pesos") or {}, "tomas": [{k: t[k] for k in ("escena", "toma", "cuadros", "t0")} for t in plan["tomas"]]}
+    corto = {"codigo": plan["codigo"], "base": plan.get("base") or {}, "pesos": plan.get("pesos") or {}, "tomas": [{k: t[k] for k in ("escena", "toma", "cuadros", "t0")} for t in plan["tomas"]]}
     return base64.b64encode(gzip.compress(json.dumps(corto, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
 
 
