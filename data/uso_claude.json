@@ -184,41 +184,44 @@
     }
    },
    "cuerpo.hacer_lote": {
-    "llamadas": 25,
-    "entrada": 76989196,
-    "salida": 1870083,
-    "rondas": 2889,
+    "llamadas": 31,
+    "entrada": 90803906,
+    "salida": 2106658,
+    "rondas": 3447,
     "modelos": {
-     "opus": 25
+     "opus": 31
     }
    },
    "cuerpo.grupo": {
-    "llamadas": 13,
-    "entrada": 572073,
-    "salida": 31132,
-    "rondas": 35,
+    "llamadas": 21,
+    "entrada": 947254,
+    "salida": 48297,
+    "rondas": 62,
     "modelos": {
-     "opus": 13
+     "opus": 21
     }
    },
    "cuerpo._a_ciegas": {
-    "llamadas": 2,
-    "entrada": 69854,
-    "salida": 4177,
-    "rondas": 4,
+    "llamadas": 3,
+    "entrada": 104781,
+    "salida": 6430,
+    "rondas": 6,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    },
    "cuerpo._revisar": {
-    "llamadas": 2,
-    "entrada": 92448,
-    "salida": 3841,
-    "rondas": 4,
+    "llamadas": 3,
+    "entrada": 138551,
+    "salida": 5611,
+    "rondas": 6,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    }
   }
+ },
+ "limites": {
+  "2026-12-30": 1
  }
 }

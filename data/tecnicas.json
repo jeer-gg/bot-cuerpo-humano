@@ -15,7 +15,13 @@
   "para que un puño se reconozca, primero dobla los cuatro dedos, luego busca con `least_squares` los giros del pulgar que lo cruzan sobre índice y medio, y revísalo en arcilla antes de pasarlo a vidrio (con las caras traseras transparentes, para que no dibujen l",
   "para que un pulso viaje por un haz sin caras cortadas, no superpongas bolas: anima luz, transparencia e hinchazón en los propios vértices del haz según su distancia al recorrido; y no pongas miles de hebras transparentes, porque agotan los rebotes de luz y sal",
   "para que una ventana en la piel no parezca pegatina, mide su óvalo en el shader con la posición en reposo (`pos0`, no por vértice), dale un canto oscuro que entre en la cabeza y coloca lo de dentro siguiendo el rayo de cámara; a tamaño de móvil, un borde claro",
-  "para fundir una muñeca o un pulso de luz sin puntas ni cortes, usa una cinta orientada a cámara con transparencia por vértice (`ss` a lo largo × gaussiana a lo ancho) y, si no se ve, píntala opaca con su propio atributo antes de tocar los nodos: en `planton` f"
+  "para fundir una muñeca o un pulso de luz sin puntas ni cortes, usa una cinta orientada a cámara con transparencia por vértice (`ss` a lo largo × gaussiana a lo ancho) y, si no se ve, píntala opaca con su propio atributo antes de tocar los nodos: en `planton` f",
+  "para que una tela tenga pliegues suaves sin picos en el cuello, desplaza crestas y valles con dos grupos de vértices separados (la tela plana no se mueve) y pinta las costuras en el shader con la distancia al borde; y para dar velocidad real, pon claves de `de",
+  "para que una causa y su efecto se lean en un solo fotograma, saca la luz del eje de la célula (haz en diagonal que entra por la esquina) y deja que la señal baje sola por el cuerpo; y si lo encendido sale rosa en vez de naranja, oscurece el color base del obje",
+  "para que unos pliegues parezcan corteza y no gusanos ni láminas, usa ruido de una sola longitud de onda y haz que cada punto lea el ruido al pie de su normal sobre la ladera, no en su vertical; y para que un trazo se vea limpio dentro de un cerebro translúcido",
+  "para que una sonrisa se lea a tamaño de móvil, el gesto de fábrica no basta: hay que sumarle una deformación gaussiana propia en las comisuras (unos 6 mm hacia arriba y 4 hacia fuera), dejar los labios cerrados porque entreabiertos salen como un hueco negro, y",
+  "para que algo se vea al fondo de una cabeza de cristal, abre en cada cuadro una ventana en el tejido que se cruza entre la cámara y el objeto (transparencia por vértice según su distancia a ese rayo) y sube la cámara por encima de él, porque desde abajo lo lej",
+  "para que una cara de cristal se reconozca vista desde dentro, pinta en sus vértices la luz y sombra de un rostro iluminado de frente (normal exterior · luz) y deja la nuca casi invisible salvo el borde; los globos oculares enteros quedan saltones, así que bast"
  ],
  "novedades": [
   "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
@@ -79,7 +85,28 @@
   "Laboratorio blanco sin esquinas con una mesa blanca larga. Dos brazos robóticos rojos unidos por un cable rojo: uno acaba en un mango, el ot",
   "Ladera lateral de la corteza, donde se siente la mano: un anfiteatro de pliegues bajos y anchos con un claro ovalado en el centro. En el air",
   "Cabina de pruebas de azulejo rojo brillante con una silla blanca giratoria. La misma mujer de unos 30 años, piel oliva, melena negra con fle",
-  "Gran cama redonda amarillo mantequilla en una habitación lisa e inmensa al atardecer. En el centro, sentada con las piernas cruzadas, la mis"
+  "Gran cama redonda amarillo mantequilla en una habitación lisa e inmensa al atardecer. En el centro, sentada con las piernas cruzadas, la mis",
+  "Cocina luminosa vista con la lente a la altura del tablero de una mesa verde menta: el canto de madera cruza el cuadro en horizontal y se ve",
+  "Extremo contrario de la mesa menta: una tostadora cromada clásica de dos ranuras, entera y de cerca, con palanca, migas y reflejos curvos de",
+  "Ojo derecho de la mujer, primero por fuera, con piel morena oscura, pestañas, córnea húmeda e iris castaño de fibras radiales; después por d",
+  "El hueco de aire entre la pelota y la cara de la mujer, visto de perfil. Su cabeza es ahora de cristal, con pelo gris rizado, ojo, nervio óp",
+  "Capa de fotorreceptores de la retina a escala de bosque: bastones altos y conos rechonchos de goma translúcida, cada uno con una pila de dis",
+  "Capas internas de la retina: neuronas de gelatina unidas por ramas cortas, con cuerpos redondos en tres alturas, como un equipo de acróbatas",
+  "El nervio óptico como un tobogán de miles de cables satinados que sale por detrás de un globo ocular entero y reconocible, y se cruza en X c",
+  "La cabeza de cristal de la mujer vista desde atrás, con rizos grises cortos de vidrio, cuello y hombros de la camiseta blanca. Más allá, a t",
+  "Corteza visual como un valle de pliegues redondeados y mullidos. En mitad del valle, una cámara instantánea clásica de cerámica, entera y de",
+  "La mesa menta vista desde el techo, como un tablero de juego: una regla escolar de madera de 30 cm, una taza blanca con café y las manos mor",
+  "La mano derecha abierta de la mujer como un estadio: palma clara con líneas profundas, dedos morenos arqueados como gradas y yemas con huell",
+  "Zona del movimiento, en el lateral del cerebro: una sala redonda de pliegues lisos con grandes engranajes de cerámica y una flecha gigante m",
+  "Un trampolín de piscina hecho de pliegue turquesa que sale de la sala del movimiento y se asoma a un vacío donde flota, pequeña y lejana, la",
+  "El pasillo de aire junto a la ventana de la cocina, con cortina blanca hinchada e inmóvil, macetas de albahaca y motas de polvo doradas. Al ",
+  "La superficie de la mesa a escala de llanura: pintura menta con vetas y un desconchón, granos de sal como rocas de cristal, migas como peñas",
+  "El tablero cortado como una tarta, con capas de pintura, madera y vetas, y el mundo de debajo: patas de la mesa, un chicle viejo pegado, bal",
+  "Puerta de entrada a la corteza: dos pliegues altos y curvos como un telón entreabierto dentro de la cabeza de cristal, con las cejas y la na",
+  "Reloj de pared redondo de la cocina, entero y frontal, con esfera blanca, doce marcas gruesas y una sola aguja que lleva en la punta una bol",
+  "Maqueta de la cocina del tamaño de una caja de zapatos, posada sobre un pliegue de corteza: mesa menta, tostadora, ventana y muñeca de cerám",
+  "Lado de la mesa pegado a la ventana, a contraluz: la mujer de unos 55 años, piel morena oscura, rizos grises cortos y camiseta blanca, de fr",
+  "La cocina completa por primera vez, como un decorado redondo: mesa menta, tostadora cromada, taza blanca, ventana con cortina, reloj, maceta"
  ],
  "virales": [
   "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
@@ -93,7 +120,8 @@
  ],
  "visiones": [
   "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos",
-  "Cada vez que te mueves, tu cerebelo fabrica una MANO FANTASMA de cristal: el molde exacto del roce que vas a sentir. El roce real sube desde el pie convertido en una mano de luz; si las dos encajan, la luz casi se apaga, y si no encajan, estalla la carcajada. Look: Estudio de fotografía surrealista, nítido y juguetón, lejos del "
+  "Cada vez que te mueves, tu cerebelo fabrica una MANO FANTASMA de cristal: el molde exacto del roce que vas a sentir. El roce real sube desde el pie convertido en una mano de luz; si las dos encajan, la luz casi se apaga, y si no encajan, estalla la carcajada. Look: Estudio de fotografía surrealista, nítido y juguetón, lejos del ",
+  "Una pelota naranja vuela hacia la cara de una mujer y el tiempo se congela: hay DOS pelotas, la real, maciza, y 30 cm más atrás la que le llega al cerebro, una vieja copia de luz. Para tapar ese retraso, su cerebro lanza una tercera, una pelota fantasma de vidrio azul que corre por delante de los datos, hasta que la real rebota "
  ],
  "critica": [
   "Funcionó el gancho del pelaje azul en el brazo, que extraña desde el primer fotograma y cierra en bucle con el manto final. También funciona la cadena nervio, cable coral y pelo de pie, porque turquesa y coral se mantienen y mastil.t1 se entiende sin sonido.",
@@ -101,7 +129,10 @@
   "En el próximo probaría menos tomas y más largas, un color de fondo distinto por cada lugar del cuerpo y un miniplano fijo que diga dónde está la cámara. Cada metáfora debería pasar la prueba de reconocerse en medio segundo, en silencio y a tamaño de móvil.",
   "Funcionó el inicio: el pie en primer plano, la cara de nada y la carcajada con otra mano plantean la pregunta sin sonido y detienen el dedo. También el encaje de la mano ámbar en la de vidrio, la metáfora más clara del video, y el cierre que enlaza con la primera toma.",
   "Se pierde entre orden y ensayo: varias tomas abstractas seguidas, muy cerradas y sin nada humano reconocible, justo donde se explica la copia. El laboratorio repite casi el mismo encuadre, y en t2 la coronilla tapa la cara y se pierde la reacción.",
-  "Para el próximo probaría una regla: cada toma interior empieza con una silueta reconocible (cabeza, mano o pie) antes de acercarse, y un mismo personaje visual recorre todo el proceso sin cambiar de forma. También probaría una pantalla partida, tu dedo contra el del amigo, para que la diferencia se "
+  "Para el próximo probaría una regla: cada toma interior empieza con una silueta reconocible (cabeza, mano o pie) antes de acercarse, y un mismo personaje visual recorre todo el proceso sin cambiar de forma. También probaría una pantalla partida, tu dedo contra el del amigo, para que la diferencia se ",
+  "Funcionó el código de color: naranja es la pelota real, azul el fantasma y lechoso el dato viejo. El arranque con la bola azul bajo la mesa mientras la naranja sube detiene el dedo, la regla con siluetas y la foto instantánea explican el retraso sin sonido, y el final enlaza con el principio.",
+  "Aburre el tramo de conos, relevo y nervio óptico: tres tomas seguidas de tejido abstracto sin pelota ni acción reconocible. El desenlace también se enreda, porque aviso, reloj y maqueta cuentan la misma corrección con tres metáforas distintas y ninguna se lee sola.",
+  "Para el próximo, probaría una sola metáfora por idea y mantendría al protagonista del color visible dentro de cada toma microscópica. También repetiría la misma jugada a cámara lenta en pantalla partida, lo real frente a lo que ve el cerebro, para que el error se entienda de un vistazo."
  ],
  "fecha_novedades": "2026-12-29T08:07:51+00:00"
 }
