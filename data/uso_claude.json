@@ -184,12 +184,39 @@
     }
    },
    "cuerpo.hacer_lote": {
-    "llamadas": 6,
-    "entrada": 20720478,
-    "salida": 539413,
-    "rondas": 787,
+    "llamadas": 16,
+    "entrada": 56326219,
+    "salida": 1221528,
+    "rondas": 1987,
     "modelos": {
-     "opus": 6
+     "opus": 16
+    }
+   },
+   "cuerpo.grupo": {
+    "llamadas": 8,
+    "entrada": 368342,
+    "salida": 20893,
+    "rondas": 22,
+    "modelos": {
+     "opus": 8
+    }
+   },
+   "cuerpo._a_ciegas": {
+    "llamadas": 1,
+    "entrada": 34927,
+    "salida": 1967,
+    "rondas": 2,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "cuerpo._revisar": {
+    "llamadas": 1,
+    "entrada": 46365,
+    "salida": 2100,
+    "rondas": 2,
+    "modelos": {
+     "opus": 1
     }
    }
   }

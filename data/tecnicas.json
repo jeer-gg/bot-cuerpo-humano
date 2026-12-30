@@ -6,7 +6,16 @@
   "para que miles de luces se lean como puntos y no como una masa dorada, elige los que se ven de lejos con una distancia mínima propia de cada zona y compruébalo a 540 px, porque la vista de 300 px los borra.",
   "un aro visto de canto parece una grapa y una espiral vista de lado parece rayas, así que hay que inclinar los aros unos 25° y poner la espiral en el plano de la cámara; y si la acción ocurre a mitad de toma, revisar cuadros intermedios, porque el primero y el ",
   "para que unas fibras abracen una pared sin puntas al aire, calcula cada punto en las coordenadas de esa pared (altura y ángulo) y súmale solo el radio de la fibra; en las manos, comprueba el signo de la flexión con un primer plano, porque los dedos de `ciudad`",
-  "para que un relieve parezca piel y no barro agrietado, no uses celdas de Voronoi: cruza familias de líneas onduladas con surcos gaussianos muy poco profundos (~.04) que se borran a trechos; y mira siempre los instantes intermedios de la toma, porque `./ver` so"
+  "para que un relieve parezca piel y no barro agrietado, no uses celdas de Voronoi: cruza familias de líneas onduladas con surcos gaussianos muy poco profundos (~.04) que se borran a trechos; y mira siempre los instantes intermedios de la toma, porque `./ver` so",
+  "para abrir una ventana en una cabeza con melena, borra las caras de las hebras que la cruzan en vez de volverlas transparentes, porque decenas de capas agotan los rebotes de Cycles y sale una mancha negra; y tapa el borde del corte con un tubo que siga la piel",
+  "lo que debe tocar algo al empezar la toma necesita quedarse quieto unas 0,15 s antes de moverse, porque el fotograma «empieza» de `./ver` cae un poco después del inicio y el dedo parecía flotar lejos de su huella (las 3 escenas están listas; en `volumen.py` t3",
+  "para que se vea algo dentro de una cabeza de cristal, baja la opacidad frontal de la piel a ~.02 y deja lo blanco solo en el borde (con .09 ya lavaba el cerebro); sobre fondo claro, la mano y la estela blancas necesitan un velo azul alrededor. Las tres escenas",
+  "para que algo parezca apoyado, calcula el contacto con la superficie real: el pie de vidrio toma la altura de la repisa bajo cada punto de su aro, con la sombra pintada en el color de la repisa, y manos y pies se colocan con cinemática inversa hasta un punto c",
+  "para que una mano se lea en medio segundo mientras la cámara gira, ata su giro (`yaw`) al ángulo de la cámara para que siempre enseñe la palma, con los dedos plegados a unos 85° y la muñeca un 30 % más estrecha, y baja el halo a un tercio hasta el golpe, porqu",
+  "para que un puño se reconozca, primero dobla los cuatro dedos, luego busca con `least_squares` los giros del pulgar que lo cruzan sobre índice y medio, y revísalo en arcilla antes de pasarlo a vidrio (con las caras traseras transparentes, para que no dibujen l",
+  "para que un pulso viaje por un haz sin caras cortadas, no superpongas bolas: anima luz, transparencia e hinchazón en los propios vértices del haz según su distancia al recorrido; y no pongas miles de hebras transparentes, porque agotan los rebotes de luz y sal",
+  "para que una ventana en la piel no parezca pegatina, mide su óvalo en el shader con la posición en reposo (`pos0`, no por vértice), dale un canto oscuro que entre en la cabeza y coloca lo de dentro siguiendo el rayo de cámara; a tamaño de móvil, un borde claro",
+  "para fundir una muñeca o un pulso de luz sin puntas ni cortes, usa una cinta orientada a cámara con transparencia por vértice (`ss` a lo largo × gaussiana a lo ancho) y, si no se ve, píntala opaca con su propio atributo antes de tocar los nodos: en `planton` f"
  ],
  "novedades": [
   "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
@@ -48,7 +57,29 @@
   "Un folículo humano solitario dentro de la muñeca de cristal de la mujer, con el puño de la bata mostaza alrededor. Es más ancho que el del r",
   "Pasillo de la cocina frente a la nevera cerrándose: puerta blanca con imanes de frutas y suelo de baldosas. La mujer de moño castaño y bata ",
   "Estante de la cocina con una radio vieja de madera, dial ámbar y rejilla de tela que vibra, junto a un tarro de cucharas. Enfrente, a medio ",
-  "Centro de la cocina convertido en salón de coronación: baldosas brillantes como un lago y vapor en el suelo. La mujer de unos 40 años, moño "
+  "Centro de la cocina convertido en salón de coronación: baldosas brillantes como un lago y vapor en el suelo. La mujer de unos 40 años, moño ",
+  "Habitación surrealista de un solo color, con suelo y pared amarillo mantequilla unidos sin esquina. En primer término hay una planta de pie ",
+  "El aire entre el dedo y el pie, detenido en el tiempo: una rendija de un centímetro con motas de polvo suspendidas. Detrás, la misma mujer d",
+  "Corteza motora vista como una cordillera de pliegues redondeados y satinados: una cresta larga cruza de lado a lado, con un valle profundo d",
+  "Brazo derecho de cristal esmerilado de la mujer del jersey azul cobalto, colocado en vertical como un tobogán transparente: hombro arriba, c",
+  "Interior del tronco del cerebro, donde se separan las vías: un haz grueso de cables violetas baja recto y otro más fino se abre en curva hac",
+  "Nuca y parte trasera de la cabeza de la misma mujer a tamaño de monumento: melena negra lisa a la mandíbula y cuello del jersey azul cobalto",
+  "Interior del cerebelo como un taller de vidrio soplado: láminas menta apiladas como páginas de un libro abierto y, en el centro, una célula ",
+  "Escenario circular en lo alto del cerebelo: un pie izquierdo de porcelana menta, tumbado con la planta hacia arriba sobre una peana. Detrás,",
+  "La planta del pie a escala de paisaje: arriba, crestas paralelas de piel como dunas peinadas; debajo, un techo blando rosa melocotón del que",
+  "Pierna izquierda de cristal esmerilado con el pantalón blanco remangado, vista desde el tobillo como una torre. Dentro sube el nervio, un tu",
+  "Espalda entera de la mujer de melena negra a la mandíbula, sentada y convertida en cristal esmerilado, a escala de rascacielos. En el centro",
+  "La gran hendidura entre los dos hemisferios, un cañón estrecho y vertical de paredes lisas con pliegues curvos. En la pared derecha, donde l",
+  "Sillón redondo amarillo mantequilla visto desde arriba, como un huevo gigante. En el centro, la mujer de unos 30 años, piel oliva, melena ne",
+  "Bajo una mesa con mantel amarillo mantequilla hasta el suelo, como una tienda de campaña iluminada desde fuera. El pie izquierdo descalzo de",
+  "Corte lateral de la cabeza de la mujer, como una casa de muñecas abierta de perfil, con flequillo y melena negra en el contorno. Arriba, la ",
+  "Cima de la corteza convertida en una plaza redonda entre pliegues altos, con el suelo de miles de pequeñas columnas apretadas como teclas. E",
+  "Trampolín elástico amarillo mantequilla en medio de la habitación lisa. Sobre él, la misma mujer de unos 30 años, piel oliva, melena negra c",
+  "Interior del reloj del cerebelo: ruedas dentadas de porcelana menta del tamaño de casas, un péndulo redondo y la esfera vista por detrás, co",
+  "Laboratorio blanco sin esquinas con una mesa blanca larga. Dos brazos robóticos rojos unidos por un cable rojo: uno acaba en un mango, el ot",
+  "Ladera lateral de la corteza, donde se siente la mano: un anfiteatro de pliegues bajos y anchos con un claro ovalado en el centro. En el air",
+  "Cabina de pruebas de azulejo rojo brillante con una silla blanca giratoria. La misma mujer de unos 30 años, piel oliva, melena negra con fle",
+  "Gran cama redonda amarillo mantequilla en una habitación lisa e inmensa al atardecer. En el centro, sentada con las piernas cruzadas, la mis"
  ],
  "virales": [
   "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
@@ -61,12 +92,16 @@
   "Competencia: hay mucha oferta de 'AI skeleton en estilo Dr' y de estilos tipo Zack D Films. Diferénciate con render real en Blender, buen material orgánico y un dato verificable."
  ],
  "visiones": [
-  "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos"
+  "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos",
+  "Cada vez que te mueves, tu cerebelo fabrica una MANO FANTASMA de cristal: el molde exacto del roce que vas a sentir. El roce real sube desde el pie convertido en una mano de luz; si las dos encajan, la luz casi se apaga, y si no encajan, estalla la carcajada. Look: Estudio de fotografía surrealista, nítido y juguetón, lejos del "
  ],
  "critica": [
   "Funcionó el gancho del pelaje azul en el brazo, que extraña desde el primer fotograma y cierra en bucle con el manto final. También funciona la cadena nervio, cable coral y pelo de pie, porque turquesa y coral se mantienen y mastil.t1 se entiende sin sonido.",
   "Aburre el tramo central bajo la piel: bosque, cable, descenso y puente repiten fibras ocres, músculo coral y bolas doradas, y cuesta saber dónde estamos. Las metáforas fallan cuando el objeto no se reconoce de un vistazo, como la moneda, el velero o el ratón sin cabeza.",
-  "En el próximo probaría menos tomas y más largas, un color de fondo distinto por cada lugar del cuerpo y un miniplano fijo que diga dónde está la cámara. Cada metáfora debería pasar la prueba de reconocerse en medio segundo, en silencio y a tamaño de móvil."
+  "En el próximo probaría menos tomas y más largas, un color de fondo distinto por cada lugar del cuerpo y un miniplano fijo que diga dónde está la cámara. Cada metáfora debería pasar la prueba de reconocerse en medio segundo, en silencio y a tamaño de móvil.",
+  "Funcionó el inicio: el pie en primer plano, la cara de nada y la carcajada con otra mano plantean la pregunta sin sonido y detienen el dedo. También el encaje de la mano ámbar en la de vidrio, la metáfora más clara del video, y el cierre que enlaza con la primera toma.",
+  "Se pierde entre orden y ensayo: varias tomas abstractas seguidas, muy cerradas y sin nada humano reconocible, justo donde se explica la copia. El laboratorio repite casi el mismo encuadre, y en t2 la coronilla tapa la cara y se pierde la reacción.",
+  "Para el próximo probaría una regla: cada toma interior empieza con una silueta reconocible (cabeza, mano o pie) antes de acercarse, y un mismo personaje visual recorre todo el proceso sin cambiar de forma. También probaría una pantalla partida, tu dedo contra el del amigo, para que la diferencia se "
  ],
  "fecha_novedades": "2026-12-29T08:07:51+00:00"
 }
