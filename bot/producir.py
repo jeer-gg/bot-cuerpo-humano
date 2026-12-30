@@ -473,11 +473,16 @@ def producir():
     (trabajo / "guion.json").write_text(json.dumps(guion, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 3. Voz (marca el tiempo de todo)
-    try:
-        tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
-    except ValueError:
-        cfg["produccion"]["velocidad_voz"] = "+18%"
-        tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
+    from . import voz_guardada
+    tiempos = voz_guardada.recuperar(avance, guion, PUBLICO)
+    if not tiempos:
+        try:
+            tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
+        except ValueError:
+            cfg["produccion"]["velocidad_voz"] = "+18%"
+            tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
+        if cfg["produccion"].get("motor") == "cuerpo":
+            voz_guardada.conservar(avance, guion, tiempos, PUBLICO)
     try:  # se anota el ritmo real de la voz: el próximo guion sale del largo que pide la página
         from . import ritmo_voz
         ritmo_voz.anotar(guion, float(tiempos["A"]["total"]))
@@ -1310,6 +1315,18 @@ def ejecutar_prueba():
                 print("Relevo:", e)
                 if not _otra_prueba():
                     telegram.aviso_seguro("Se acabó el tiempo de la tarea. Guardé lo hecho: lanza otra vez «prueba» y sigue desde ahí.")
+                return None
+            except VozPendiente as e:
+                from . import automatico, reanudar
+                if not automatico.activo():
+                    raise
+                # sin cupo de voz no es un fallo: se guarda todo y se sigue cuando Gemini lo renueve
+                reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in reanudar.AVANCE.items() if k != "reanudado"})
+                cuando = automatico.cupo_de_voz(cargar_config(canal))
+                automatico.esperar_hasta(cuando)
+                print("Voz pendiente:", e)
+                telegram.aviso_seguro("Se acabó el cupo de Gemini para la voz. No se pierde nada: guardé el video y sigo solo a partir de las "
+                                      f"{cuando.astimezone(automatico.RD).strftime('%I:%M %p').lstrip('0')} (hora de RD).")
                 return None
             except LimiteDeSuscripcion as e:
                 from . import reanudar

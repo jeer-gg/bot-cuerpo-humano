@@ -269,6 +269,7 @@ if __name__ == "__main__":
             print("La voz ya está elegida; nada que hacer"); raise SystemExit
     except (OSError, ValueError):
         pass
+    _gestor._es_voz = lambda ambito: False  # el cupo gastado por los videos es de otro modelo: aquí no cuenta
     _gestor._avisar = lambda url, texto: print(texto, flush=True)  # sin llenar el chat de avisos de cupo
     _rama(False)
     try:

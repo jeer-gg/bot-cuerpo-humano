@@ -113,6 +113,19 @@ def esperar_hasta(cuando: datetime):
     _guardar("automatico", d)
 
 
+def cupo_de_voz(cfg: dict) -> datetime:
+    """Cuándo vuelve a haber voz: la primera clave que se libera (las inválidas no cuentan). Si no se sabe, en una hora."""
+    import time
+    from . import gemini_claves as g
+    ambitos = ["https://generativelanguage.googleapis.com/v1beta/interactions#" + m for m in cfg["produccion"].get("modelos_voz_gemini", ["gemini-3.8-flash-tts"])]
+    faltan = []
+    for k in g.claves():
+        b = [x[0] - time.monotonic() for a in ambitos if (x := g.bloqueo(k, a))]
+        if b and max(b) < 3 * 86400:
+            faltan.append(max(b))
+    return datetime.now(timezone.utc) + timedelta(seconds=max(900, min(faltan)) + 300 if faltan else 3600)
+
+
 def orden(texto: str) -> bool:
     """Órdenes del chat. Devuelve True si era una."""
     o = texto.strip().lower().lstrip("/").split("@")[0].strip(" .!")

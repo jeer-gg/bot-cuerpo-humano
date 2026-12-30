@@ -122,8 +122,11 @@ def narrar(guion, cfg, carpeta, publico):
     with wave.open(str(publico / "voz_A.wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes(x.tobytes())
     return {"A": r}
 FALLA = {"primera": True, "siempre": False}
+BLOBS = {}
 def gh(*a, intentos=4):
     GH.append(a)
+    if a[0] == 'api' and '--input' in a: k = f'b{len(BLOBS)}'; BLOBS[k] = json.loads(Path(a[-1]).read_text())['content']; return json.dumps({'sha': k})
+    if a[0] == 'api': return json.dumps({'content': BLOBS[a[1].split('/')[-1]]})
     if a[:2] == ("workflow", "run"):
         f = dict(x.split("=", 1) for x in a if "=" in x); gh.f = f; gh.estado = "failure" if FALLA["primera"] else "success"
     if a[:2] == ("run", "rerun"): gh.estado = "success"
@@ -139,7 +142,11 @@ def gh(*a, intentos=4):
     return ""
 from bot import por_subir; por_subir._copia = lambda v, n: True
 cuerpo._gh = gh; cuerpo.time.sleep = lambda s: None; cuerpo.dibujar.__defaults__ = (None, lambda s: None)
-producir.Claude = Claude; producir.narrar_guion = narrar
+producir.Claude = Claude; NARRA = []; SIN_VOZ = [False]
+def narrar_(*a, **k):
+    if SIN_VOZ[0]: raise producir.VozPendiente('sin cupo')
+    NARRA.append(1); return narrar(*a, **k)
+producir.narrar_guion = narrar_
 telegram.aviso_seguro = lambda t: MENSAJES.append(t); telegram.mensaje = lambda t, b=None: MENSAJES.append(t)
 telegram.video = lambda r, t, *a, **k: (VIDEOS.append((shutil.copy(r, tmp / f"v{len(VIDEOS)}.mp4"), t)), True)[1]
 shutil.rmtree(config.ruta_datos(config.PRINCIPAL), ignore_errors=True); referencias._INTENTADO.clear()
@@ -160,16 +167,17 @@ print(info); assert "1080,1920" in info and "aac" in info and not reanudar.EN_CU
 cm.W, cm.H = 540, 960  # el montaje a tamaño real ya quedó comprobado; lo que sigue prueba la reanudación y va a la mitad para no tardar
 
 print("== Se acaba el límite de Claude a mitad del modelado: después sigue solo con lo que falta")
-LLAMADAS.clear(); CORTE["en"] = "lugar2"; os.environ["MINUTOS_TAREA"] = "1"; producir.ejecutar(); assert reanudar.EN_CURSO.exists(); hechas = set(json.loads(reanudar.EN_CURSO.read_text())["codigo_3d"]); print("  guardadas:", hechas)
+NARRA.clear(); LLAMADAS.clear(); CORTE["en"] = "lugar2"; os.environ["MINUTOS_TAREA"] = "1"; producir.ejecutar(); assert reanudar.EN_CURSO.exists(); hechas = set(json.loads(reanudar.EN_CURSO.read_text())["codigo_3d"]); print("  guardadas:", hechas)
 # y si cabe esperar en la misma tarea, espera y termina sin que nadie la relance
 os.environ["MINUTOS_TAREA"] = "99999"; LLAMADAS.clear()
 def duerme(s): CORTE["en"] = None
 real_sleep, producir.time.sleep = producir.time.sleep, duerme; producir.ejecutar(); producir.time.sleep = real_sleep; print("  al volver:", LLAMADAS)
+assert len(NARRA) == 1, "la voz no se vuelve a grabar al reanudar"
 assert CORTE["en"] is None and not [x for x in LLAMADAS if x in ("tema", "guion", "planos")] and not [h for h in hechas if f"modela {h}" in LLAMADAS] and len(VIDEOS) == 2 and not reanudar.EN_CURSO.exists()
 print("== Se acaba el tiempo de la tarea: pasa el relevo y la siguiente termina")
 LLAMADAS.clear(); n_ = len(VIDEOS); os.environ["MINUTOS_TAREA"] = "1"; GH.clear(); producir.ejecutar()
 assert reanudar.EN_CURSO.exists() and any("tarea=prueba" in a for a in GH) and not [x for x in LLAMADAS if x.startswith("modela")]
-os.environ["MINUTOS_TAREA"] = "99999"; producir.ejecutar(); assert LLAMADAS.count("planos") == LLAMADAS.count("guion") == 1 and len(VIDEOS) == n_ + 1 and not reanudar.EN_CURSO.exists()
+os.environ["MINUTOS_TAREA"] = "99999"; NARRA.clear(); [x.unlink() for x in (config.RAIZ / "salida").glob("voz_*.flac")]; producir.ejecutar(); assert not NARRA and LLAMADAS.count("planos") == LLAMADAS.count("guion") == 1 and len(VIDEOS) == n_ + 1 and not reanudar.EN_CURSO.exists()
 from bot import revision; r_ = next(x for x in (config.RAIZ / "salida").glob("*") if (x / "A.mp4").exists()); assert revision.preparar(r_, tmp / "rev") and (tmp / "rev" / "video.mp4").stat().st_size and (tmp / "rev" / "escenas").exists()
 print("== GitHub falla: el siguiente intento no vuelve a gastar Claude")
 LLAMADAS.clear(); FALLA["siempre"] = True
@@ -189,6 +197,8 @@ H = [2]; au.ahora = lambda: datetime(2027, 1, 5, H[0], 5, tzinfo=au.RD); cuenta 
 def turno_(h): H[0] = h; producir.MODO_PRUEBA = False; producir.ejecutar(); return len(cuenta)
 assert au.orden("/seguir") and not au.orden("hola") and [turno_(h) for h in (2, 5, 11, 13, 20, 23)] == [1, 1, 1, 2, 2, 2] and all(cuenta)
 au.ahora = lambda: datetime(2027, 1, 6, H[0], 5, tzinfo=au.RD); assert turno_(9) == 3 and au.orden("Parar") and turno_(14) == 3 and au.orden("seguir") and turno_(15) == 4
+producir.ejecutar_prueba = real_ep; SIN_VOZ[0] = True; H[0] = 17; producir.MODO_PRUEBA = True; producir.ejecutar(); st = au._leer("automatico"); assert reanudar.EN_CURSO.exists() and st.get("hasta") and not st.get("fallos") and "cupo de Gemini" in MENSAJES[-1]
+SIN_VOZ[0] = False; au._guardar("automatico", {**st, "hasta": None}); producir.ejecutar_prueba = lambda: cuenta.append(producir.MODO_PRUEBA)
 reanudar.EN_CURSO.write_text("{}"); assert turno_(16) == 5; au.esperar_hasta(datetime(2027, 1, 6, 22, 0, tzinfo=au.RD)); assert turno_(18) == 5 and turno_(23) == 6; reanudar.EN_CURSO.unlink()
 lanz = []; au.subprocess = type("S", (), {"run": staticmethod(lambda *a, **k: lanz.append(a) or type("R", (), {"returncode": 0, "stderr": ""})())}); au.ahora = lambda: datetime(2027, 1, 7, 1, 0, tzinfo=au.RD); aprobaciones.relanzar_si_toca(); aprobaciones.relanzar_si_toca(); assert len(lanz) == 1
 [au.fallo(True) for _ in range(3)]; assert au.parado() and turno_(13) == 6
