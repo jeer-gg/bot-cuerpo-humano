@@ -50,11 +50,13 @@ Cámara: `vista(desde,mira,hasta,mira2,foco=None,lente=50,f=2)`. lente 24-30 int
 
 # Personas (humano.py): `from humano import *`
 `h=Humano(genero=1,edad=.2,tono='trigueno',pelo='corto',ropa=(.3,.03,.03),centro='head',escala=9)`; dentro de mover: `h.poner(pose,gesto,mirada=(x,y,z))`.
-- genero 0 mujer..1 hombre; edad 0 joven..1 mayor; tono 'claro','trigueno','moreno','oscuro'; pelo 'corto','largo','rapado'; musculo 0..1; peso -1..1; iris, ropa, pantalon = color.
+- genero 0 mujer..1 hombre; edad 0 joven..1 mayor; tono 'claro','trigueno','moreno','oscuro'; pelo 'corto','rapado','rizado','largo','bob' (melena a la mandíbula),'flequillo' (bob con flequillo),'recogido' (moño); musculo 0..1; peso -1..1; iris, ropa, pantalon = color.
 - escala: 1.6 cuerpo entero, 4 busto, 9 cara, 20 un ojo o una mano (`centro='wrist.L'`). `centro` = hueso en el origen. Mira al frente (-Y).
 - pose: POSES['de_pie','manos_arriba','manos_cara','sentado','correr','mirar_abajo','mirar_arriba'], `mezclar(a,b,k)` para animar, o tuya:
   {'upperarm01.L':(gx,gy,gz)} en grados y ejes del mundo (Y sube o baja el brazo, X lo lleva adelante con negativo). Dedos: finger1-1.L (pulgar) a finger5-3.L.
 - gesto: {'susto':.8} o 'sonrisa','cerrar_ojos','esfuerzo','asco','boca_abierta','soplar','duda','triste' y se suman. Parpadea alguna vez: da vida.
+- El pelo ya viene peinado, deja la cara libre y cae siguiendo al torso: NO programes pelucas propias. Usa el peinado que pide el guion (o el más parecido) con su `color_pelo`,
+  igual en todas las escenas de esa persona. Para reír: `{'sonrisa':1,'boca_abierta':.5}` (se ven los dientes); boca_abierta 1 es un grito. Las risas y sustos, con todo el cuerpo.
 - `h.punto('head'|'ojo'|'boca'|'wrist.L'|'finger2-3.L')` = dónde está ahora, para apuntar la cámara o colocar cosas.
 - `rayosx=True` al crearla y `h.rayosx(k)` (0 normal, 1 cristal): el cuerpo se vuelve transparente y se ve lo que pongas dentro. Ver ejemplos/persona_rayosx.py.
 - Retrato: luz cálida grande de un lado, contraluz fría fuerte por detrás del otro, lente 50-60, cámara a la altura de los ojos o algo por debajo.
