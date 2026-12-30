@@ -180,7 +180,17 @@ assert len(VIDEOS) == 4 and not reanudar.EN_CURSO.exists()
 
 print("== En pausa no gasta; al quitarla trabaja y programa solo")
 producir.MODO_PRUEBA = False
-n = len(LLAMADAS); producir.ejecutar(); assert len(LLAMADAS) == n
+from bot import automatico as au, aprobaciones
+producir._atender_botones = lambda: None; hechos_ = au.temas_hechos(); assert hechos_ and "Cuando te asustas" in hechos_[-1]
+au._guardar("orden", {"parado": True}); n = len(LLAMADAS); producir.ejecutar(); assert len(LLAMADAS) == n
+H = [2]; au.ahora = lambda: datetime(2027, 1, 5, H[0], 5, tzinfo=au.RD); cuenta = []; real_ep = producir.ejecutar_prueba; producir.ejecutar_prueba = lambda: cuenta.append(producir.MODO_PRUEBA)
+def turno_(h): H[0] = h; producir.MODO_PRUEBA = False; producir.ejecutar(); return len(cuenta)
+assert au.orden("/seguir") and not au.orden("hola") and [turno_(h) for h in (2, 5, 11, 13, 20, 23)] == [1, 1, 1, 2, 2, 2] and all(cuenta)
+au.ahora = lambda: datetime(2027, 1, 6, H[0], 5, tzinfo=au.RD); assert turno_(9) == 3 and au.orden("Parar") and turno_(14) == 3 and au.orden("seguir") and turno_(15) == 4
+reanudar.EN_CURSO.write_text("{}"); assert turno_(16) == 5; au.esperar_hasta(datetime(2027, 1, 6, 22, 0, tzinfo=au.RD)); assert turno_(18) == 5 and turno_(23) == 6; reanudar.EN_CURSO.unlink()
+lanz = []; au.subprocess = type("S", (), {"run": staticmethod(lambda *a, **k: lanz.append(a) or type("R", (), {"returncode": 0, "stderr": ""})())}); au.ahora = lambda: datetime(2027, 1, 7, 1, 0, tzinfo=au.RD); aprobaciones.relanzar_si_toca(); aprobaciones.relanzar_si_toca(); assert len(lanz) == 1
+[au.fallo(True) for _ in range(3)]; assert au.parado() and turno_(13) == 6
+producir.ejecutar_prueba = real_ep; producir.MODO_PRUEBA = False
 p = REPO / "canales" / "principal.yaml"; p.write_text(p.read_text().replace("pausado: true", "pausado: false"))
 os.environ.update(META_PAGE_ID="999", META_PAGE_TOKEN="tok", MINUTOS_TAREA="270"); assert config.canales() == [config.PRINCIPAL] and config.canal_listo(config.PRINCIPAL)
 def reel(ruta, descripcion, titulo="", programar=None, **k): REELS.append((titulo, programar)); meta.ULTIMA["programado"] = bool(programar); return f"fb{len(REELS)}"

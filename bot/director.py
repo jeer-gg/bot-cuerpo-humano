@@ -3,6 +3,7 @@ import random
 from datetime import datetime, timedelta, timezone
 
 from .claude import Claude
+from . import automatico
 from . import aprendizaje, ganadores, hermanos, referencias
 from .memoria import guardar_recuento, memoria, recuento, resumen_para_director
 from .equipo import profesional
@@ -256,7 +257,7 @@ def banco_de_temas(claude: Claude, cfg: dict, forzar: bool = False) -> dict:
     if not forzar and libres and len(libres) >= 8 and not viejo:
         return datos
     canal = cfg["canal"]
-    usados = ([m.get("tema", "") for m in memoria()] + _temas_de_otras(cfg))[-200:]
+    usados = ([m.get("tema", "") for m in memoria()] + automatico.temas_hechos() + _temas_de_otras(cfg))[-200:]
     system = (profesional("investigador") + f"Eres el investigador de contenido de una página de {canal.get('rol') or 'videos explicativos animados'} "
               f"en {canal['idioma']} para {canal['publico']}. Tu trabajo es encontrar los temas con más "
               "potencial de hacerse virales en ESTE nicho, con evidencia, no por intuición.")
@@ -475,7 +476,7 @@ def elegir_tema(claude: Claude, cfg: dict, estilo: dict) -> dict:
                                 f"fuente: {t.get('fuente', '')} | por qué: {t.get('evidencia', '')}"
                                 + (f" | fecha clave: {t['fecha_clave']}" if t.get("fecha_clave") else "") + "\n"
                                 for t in opciones))
-    usados = [m.get("tema", "") for m in memoria()] + _temas_de_otras(cfg)
+    usados = [m.get("tema", "") for m in memoria()] + automatico.temas_hechos() + _temas_de_otras(cfg)
     lista_ganadores = ganadores.opciones(cfg) if ganadores.activo(cfg) else []
     bloque_ganadores = ganadores.bloque(cfg, lista_ganadores)
     if lista_ganadores:

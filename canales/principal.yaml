@@ -110,7 +110,8 @@ canal:
 
 produccion:
   motor: "cuerpo"              # escenas de Blender modeladas desde cero en cada video
-  pausado: true                # true = no hace videos solo (las pruebas sí funcionan). false = trabaja solo
+  pausado: true                # true = no publica nada en Facebook. false = publica en los horarios de abajo
+  videos_al_dia: 2             # con pausado: true, hace estos videos al día y los manda a Telegram (0 = ninguno). /parar y /seguir en el chat
   # LO CREATIVO LO DECIDE CLAUDE en cada video: idea, estilo, ritmo, duración (45 a 90 s), número de escenas
   # (14 a 34 por minuto), transiciones y sonidos. Aquí solo queda lo que cuida el gasto y las máquinas.
   duracion_min: 45

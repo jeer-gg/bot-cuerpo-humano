@@ -863,6 +863,8 @@ def producir():
         reanudar.terminar()
         nota = f" · nota {nota_media}" if isinstance(nota_media, (int, float)) else ""
         idioma = cfg["canal"].get("idioma", "")
+        from . import automatico
+        automatico.apuntar_tema(f"{tema['tema']} ({guion['titulo']})"); automatico.bien()
         telegram.video(videos[0], f"VIDEO DE PRUEBA (no se publica){nota}\n«{guion['titulo']}»"
                        + (f"\nIdioma: {idioma}" if idioma else ""))
         if texto_viral:
@@ -1296,7 +1298,7 @@ def ejecutar_prueba():
     print(f"Video de prueba · página {canal}")
     from . import reanudar as _r
     if not _r.EN_CURSO.exists():
-        telegram.aviso_seguro(f"Empecé un video de prueba ({canal}). Te llega aquí cuando esté; no se publica.")
+        telegram.aviso_seguro("Empecé un video nuevo. Te llega aquí cuando esté; no se publica.")
     arranque = time.monotonic()
     tope = float(os.environ.get("MINUTOS_TAREA", "175"))
     try:
@@ -1322,6 +1324,12 @@ def ejecutar_prueba():
                         time.sleep(max(1, min(falta, tope - (time.monotonic() - arranque) / 60 - 12)) * 60)
                         if _otra_prueba():
                             return None
+                    from . import automatico
+                    if automatico.activo():
+                        automatico.esperar_hasta(cuando)
+                        dia = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%d/%m")
+                        telegram.aviso_seguro(f"Se acabó el límite de Claude hasta el {dia} a las {hora} (hora de RD). Guardé lo hecho y sigo solo después.")
+                        return None
                     telegram.aviso_seguro(f"Se acabó el límite de Claude y se renueva a las {hora} (hora de RD). Guardé lo hecho: "
                                           "lanza otra vez «prueba» después de esa hora y sigue desde ahí.")
                     return None
@@ -1329,7 +1337,11 @@ def ejecutar_prueba():
                                       "(hora de RD) sigo solo desde donde se quedó.")
                 time.sleep(max(1, falta) * 60)
     except Exception as e:  # noqa: BLE001
-        telegram.aviso_seguro(f"La prueba falló: {str(e)[:500]}")
+        from . import automatico, reanudar
+        if reanudar.AVANCE.get("tema"):  # el próximo intento sigue desde aquí
+            reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in reanudar.AVANCE.items() if k != "reanudado"})
+        telegram.aviso_seguro(f"El video falló: {str(e)[:500]}")
+        automatico.fallo(reanudar.EN_CURSO.exists())
         raise
 
 
@@ -1358,8 +1370,19 @@ def ejecutar(esperar=time.sleep):
         if faltan:
             raise RuntimeError("FB_PAGINAS: faltan credenciales de " + ", ".join(faltan))
     if all(config.pausada(c) for c in config.canales() if config.canal_listo(c) or c == config.PRINCIPAL):
-        print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
-        return
+        from . import automatico
+        _atender_botones()  # un /parar reciente se respeta antes de empezar
+        config.usar_canal(config.PRINCIPAL)
+        if not automatico.al_dia():
+            print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
+            return
+
+        def hacer():
+            global MODO_PRUEBA
+            MODO_PRUEBA = True  # a Telegram, sin publicar
+            _guardar_avance_en_repo("Memoria: empieza un video")
+            return ejecutar_prueba()
+        return automatico.turno(hacer)
     arranque = time.monotonic()
     # Lo que dura como máximo la tarea de GitHub (lo fija bot.yml; 175 si es el bot.yml viejo de 180 min)
     tope = float(os.environ.get("MINUTOS_TAREA", "175"))

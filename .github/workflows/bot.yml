@@ -42,6 +42,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: Lo último del repositorio (la tarea pudo esperar horas en cola)
+        run: git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -149,6 +151,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: Lo último del repositorio (la tarea pudo esperar horas en cola)
+        run: git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
       - name: ¿Ya está instalado?
         id: listo
         run: test -f bot/aprobaciones.py && echo "si=1" >> "$GITHUB_OUTPUT" || echo "El bot aún no está instalado"

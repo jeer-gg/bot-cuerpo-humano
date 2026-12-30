@@ -50,6 +50,8 @@ def relanzar_si_toca():
     lanzó la siguiente), la relanza. La tarea nueva decide sola qué hacer (seguir, esperar...)."""
     from datetime import datetime, timedelta, timezone
     if config.pausada(config.PRINCIPAL):
+        from . import automatico
+        automatico.lanzar_si_toca()
         return  # en pausa no hay cadena que vigilar
     e = cadena()
     ahora = datetime.now(timezone.utc)
@@ -86,6 +88,9 @@ def procesar(espera: int = 0, caducar: bool = True):
     actual = config.CANAL
     try:
         _procesar(espera, caducar)
+        if caducar:  # después de leer el chat, para respetar un /parar recién escrito
+            config.usar_canal(config.PRINCIPAL)
+            relanzar_si_toca()
     finally:
         config.usar_canal(actual)
 
@@ -93,7 +98,6 @@ def procesar(espera: int = 0, caducar: bool = True):
 def _procesar(espera: int, caducar: bool):
     if caducar:
         caducar_pendientes()
-        relanzar_si_toca()
     chat_autorizado = secreto("TELEGRAM_CHAT_ID")
     updates = telegram.actualizaciones(cadena().get("telegram_offset", 0), espera)
     for up in updates:
@@ -102,8 +106,10 @@ def _procesar(espera: int, caducar: bool):
         if not cb:
             msj = up.get("message") or {}
             if msj.get("text") and str((msj.get("chat") or {}).get("id")) == str(chat_autorizado):
-                from . import virales
+                from . import automatico, virales
                 try:
+                    if automatico.orden(msj["text"]):
+                        continue
                     virales.recibir(msj["text"])
                 except Exception as e:  # noqa: BLE001
                     telegram.aviso_seguro(f"No pude guardar ese enlace: {str(e)[-300:]}")
