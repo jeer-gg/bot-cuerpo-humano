@@ -1,7 +1,7 @@
 """Videos solos, todos los días, a Telegram y sin publicar, hasta que el dueño los pare.
 
 - produccion.videos_al_dia (canales/principal.yaml) dice cuántos; se reparten a lo largo del día (hora de RD).
-- En el chat del bot: /parar, /seguir y /estado. También lo entiende sin la barra.
+- En el chat del bot: /parar, /seguir, /estado y /textos (encabezado y hashtags de lo que falta por subir). También lo entiende sin la barra.
 - Si un video se queda a medias, primero se termina ese. Tras 3 fallos seguidos se para y avisa, para no gastar Claude a lo loco.
 """
 import json
@@ -116,9 +116,12 @@ def esperar_hasta(cuando: datetime):
 def orden(texto: str) -> bool:
     """Órdenes del chat. Devuelve True si era una."""
     o = texto.strip().lower().lstrip("/").split("@")[0].strip(" .!")
-    if o not in ("parar", "para", "seguir", "sigue", "estado"):
+    if o not in ("parar", "para", "seguir", "sigue", "estado", "textos"):
         return False
-    if o in ("parar", "para"):
+    if o == "textos":
+        from . import por_subir
+        por_subir.mandar_textos()
+    elif o in ("parar", "para"):
         _guardar("orden", {"parado": True, "desde": ahora().isoformat(timespec="seconds"), "por": "dueño"})
         telegram.aviso_seguro("Listo: no empiezo más videos. Si hay uno haciéndose ahora mismo, puede que llegue a terminar. Para volver, escribe /seguir.")
     elif o in ("seguir", "sigue"):

@@ -137,6 +137,7 @@ def gh(*a, intentos=4):
                 im = np.zeros((960, 540, 3), np.uint8); im[:] = (40 + k * 37 % 200, 60 + k * 71 % 180, 90 + k * 53 % 160); cv2.circle(im, (100 + i * 8, 400), 80, (255, 255, 255), -1)
                 cv2.imwrite(str(d / f"cuadros-{p}" / f"t{k:03d}_{i:03d}.png"), im)
     return ""
+from bot import por_subir; por_subir._copia = lambda v, n: True
 cuerpo._gh = gh; cuerpo.time.sleep = lambda s: None; cuerpo.dibujar.__defaults__ = (None, lambda s: None)
 producir.Claude = Claude; producir.narrar_guion = narrar
 telegram.aviso_seguro = lambda t: MENSAJES.append(t); telegram.mensaje = lambda t, b=None: MENSAJES.append(t)
@@ -152,7 +153,7 @@ assert set(gh.plan["codigo"]) == {f"lugar{i}" for i in range(5)} and "v*1.5" in 
 tec = json.loads((config.DATOS / "tecnicas.json").read_text()); assert "truco del lote" in tec["aprendido"] and "más tensión" in tec["critica"] and "seguir una chispa" in tec["visiones"][0] and "lugar 1" in tec["escenas"] and tec["novedades"]
 (tmp / "plan.json").write_text(json.dumps(gh.plan)); subprocess.run([sys.executable, str(REPO / "blender" / "cuerpo" / "render.py"), str(tmp / "plan.json"), str(tmp / "cu"), "--partes", "70", "--ancho", "180", "--muestras", "2"], check=True, capture_output=True)
 assert list((tmp / "cu").glob("t*.png")), "render.py dibuja las escenas que llegan en el plan"
-assert len(VIDEOS) == 1 and "VIDEO DE PRUEBA" in VIDEOS[0][1] and not REELS
+assert len(VIDEOS) == 1 and "No está publicado" in VIDEOS[0][1] and not REELS
 assert any(a[:2] == ("run", "rerun") for a in GH), "debe repetir las máquinas que fallan"
 info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,duration", "-of", "csv", str(VIDEOS[0][0])], capture_output=True, text=True).stdout
 print(info); assert "1080,1920" in info and "aac" in info and not reanudar.EN_CURSO.exists()
@@ -181,6 +182,7 @@ assert len(VIDEOS) == 4 and not reanudar.EN_CURSO.exists()
 print("== En pausa no gasta; al quitarla trabaja y programa solo")
 producir.MODO_PRUEBA = False
 from bot import automatico as au, aprobaciones
+ps_ = por_subir.lista(); assert ps_ and ps_[-1]["texto"].startswith("Cuando te asustas") and "#" in ps_[-1]["texto"] and ps_[-1]["texto"] in MENSAJES
 producir._atender_botones = lambda: None; hechos_ = au.temas_hechos(); assert hechos_ and "Cuando te asustas" in hechos_[-1]
 au._guardar("orden", {"parado": True}); n = len(LLAMADAS); producir.ejecutar(); assert len(LLAMADAS) == n
 H = [2]; au.ahora = lambda: datetime(2027, 1, 5, H[0], 5, tzinfo=au.RD); cuenta = []; real_ep = producir.ejecutar_prueba; producir.ejecutar_prueba = lambda: cuenta.append(producir.MODO_PRUEBA)

@@ -865,8 +865,8 @@ def producir():
         idioma = cfg["canal"].get("idioma", "")
         from . import automatico
         automatico.apuntar_tema(f"{tema['tema']} ({guion['titulo']})"); automatico.bien()
-        telegram.video(videos[0], f"VIDEO DE PRUEBA (no se publica){nota}\n«{guion['titulo']}»"
-                       + (f"\nIdioma: {idioma}" if idioma else ""))
+        from . import por_subir
+        por_subir.entregar(videos[0], guion, _hashtags(guion, cfg))
         if texto_viral:
             telegram.aviso_seguro(texto_viral.strip())
         from . import gemelo

@@ -65,6 +65,8 @@ def voz_de_reserva(cfg: dict) -> str:
 def _mismo_genero(guardada: dict, cfg: dict) -> bool:
     """Una voz guardada de otro género (por ejemplo, la que se eligió cuando la página era de
     narradora) ya no vale: se diseña la nueva."""
+    if guardada.get("elegida"):  # la voz elegida (por el dueño o en el casting) manda sobre el género de la configuración
+        return True
     g = guardada.get("genero")
     if not g and guardada.get("prebuilt"):
         g = "male" if guardada["prebuilt"] in VOCES_HOMBRE else "female"
@@ -242,7 +244,7 @@ def _ritmo_en_ingles(cfg: dict) -> str:
 
 def direccion_de_voz(cfg: dict, tono: str = "") -> str:
     """La dirección de actuación de una parte (va aparte del texto: el modelo nunca la lee)."""
-    base = (cfg["produccion"].get("actuacion_voz") or
+    base = (_leer_voz().get("actuacion") or cfg["produccion"].get("actuacion_voz") or
             "A real person telling a friend something fascinating, not an announcer. Warm, "
             "with a slight smile, natural micro-pauses, pitch that rises and falls with the meaning, "
             "emphasis on the key word of each sentence, relaxed breathing.").strip()

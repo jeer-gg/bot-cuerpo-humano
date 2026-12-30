@@ -61,6 +61,14 @@ jobs:
           VERSION_BLENDER: "5.3.1"
           NOMBRE: ${{ inputs.nombre }}
         run: python -m bot.a_mano "$NOMBRE"
+      - name: Guardar memoria
+        if: always()
+        run: |
+          git config user.name "bot-cuerpo-humano"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Memoria: video a mano"
+          git pull --rebase --autostash && git push || true
       - name: Dejar una copia ligera para revisar (rama «revision»)
         if: always()
         run: python -m bot.revision || true

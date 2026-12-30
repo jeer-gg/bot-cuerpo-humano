@@ -34,7 +34,8 @@ def hacer(nombre: str):
     (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     cuadros = cuerpo.dibujar(plan, trabajo, {}, p)
     final = montar(plan, cuadros, config.PUBLICO / tiempos["audio"], trabajo, None)
-    telegram.video(final, f"{guion['titulo']}\n\n{guion['descripcion']}\n{guion['pregunta_comentarios']}\n\n{' '.join(guion['hashtags'])}\n\n(No se publicó: es para que lo revises.)")
+    from . import automatico, por_subir
+    por_subir.entregar(final, guion, guion["hashtags"]); automatico.apuntar_tema(guion["titulo"])
     return final
 
 

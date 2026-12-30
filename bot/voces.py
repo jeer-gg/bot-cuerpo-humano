@@ -199,8 +199,13 @@ def elegir(canal: str, n: int) -> str:
     opcion = next((o for o in hechas.get("opciones", []) if o["n"] == n), None)
     if not opcion:
         return "Esa voz ya no está disponible"
-    guardar = {k: v for k, v in opcion.items() if k in ("id", "descripcion", "prebuilt", "nombre", "por_clave")}
+    guardar = {k: v for k, v in opcion.items() if k in ("id", "descripcion", "prebuilt", "nombre", "por_clave", "genero")}
     guardar["elegida"] = True
-    guardar["genero"] = str(config.cargar_config(canal)["produccion"].get("voz_marca", {}).get("genero", "female"))
+    try:  # la forma de actuar que ganó en el casting sirve para cualquiera de las finalistas
+        antes = json.loads(_ruta_voz().read_text(encoding="utf-8"))
+        guardar.update({k: antes[k] for k in ("actuacion",) if antes.get(k)})
+    except (OSError, ValueError):
+        pass
+    guardar.setdefault("genero", str(config.cargar_config(canal)["produccion"].get("voz_marca", {}).get("genero", "female")))
     _ruta_voz().write_text(json.dumps(guardar, ensure_ascii=False, indent=1), encoding="utf-8")
     return f"Listo: los próximos videos usarán la voz {n} ({opcion['nombre']})"
