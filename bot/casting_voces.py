@@ -15,13 +15,15 @@ import shutil
 import statistics
 import subprocess
 import tempfile
+import time
 import wave
 from pathlib import Path
 
 import numpy as np
 
 from . import config, telegram
-from .gemini_claves import ClavesNoDisponibles, _huella, claves, post
+from . import gemini_claves as _gestor
+from .gemini_claves import ClavesNoDisponibles, claves, post
 from .voz_gemini import VOCES_HOMBRE, VOCES_MUJER
 
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -44,6 +46,21 @@ class SinCupo(Exception):
     pass
 
 
+def _pedir(cuerpo: dict):
+    """Pide a Gemini. Si el servicio está saturado espera y repite; si es el cupo del día, lo deja para mañana."""
+    url = f"{API}/interactions"; ambito = url + "#" + cuerpo["model"]
+    for _ in range(8):
+        try:
+            return post(url, json=cuerpo, timeout=300)
+        except ClavesNoDisponibles:
+            b = [x for x in (_gestor.bloqueo(k, ambito) for k in claves()) if x]
+            faltan = min((x[0] - time.monotonic() for x in b), default=60)
+            if len(b) >= len(claves()) and faltan > 1500:
+                raise
+            print(f"Gemini ocupado: espero {max(20, faltan):.0f} s", flush=True); time.sleep(max(20, faltan) + 3)
+    raise ClavesNoDisponibles("saturado")
+
+
 def _wav_a_mp3(crudo: bytes, destino: Path):
     with tempfile.TemporaryDirectory() as t:
         w_ = Path(t) / "a.wav"
@@ -62,7 +79,7 @@ def decir(voz: str, texto: str, forma: str, destino: Path, modelos) -> Path:
     malo = ""
     for modelo in modelos:
         try:
-            r = post(f"{API}/interactions", timeout=300, json={
+            r = _pedir({
                 "model": modelo, "input": [{"type": "user_input", "content": [{"type": "text", "text": texto, "annotations": [{"type": "speech_metadata", "style": forma}]}]}],
                 "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voz}]}, "store": False})
         except ClavesNoDisponibles:
@@ -97,9 +114,11 @@ def biblioteca(cuantas: int) -> dict:
         pistas = ("social", "narrat", "story", "entertain", "explain", "educat", "podcast", "curio", "energetic", "expressive", "engaging", "documentary", "youtube", "tiktok")
         def vale(v):
             t = json.dumps(v, ensure_ascii=False).lower()
-            return sum(p in t for p in pistas)
+            if any(p in t for p in ("argentin", "lawyer", "customer service", "call center", "executive assistant", "castilian", "from spain")):
+                return -1  # acento muy marcado para una página de toda Latinoamérica, o voz de oficina
+            return sum(p in t for p in pistas) + (2 if "mexic" in t or "colombia" in t or "neutral" in t else 0)
         r = {}
-        for v in sorted(todas, key=vale, reverse=True):
+        for v in sorted((x for x in todas if vale(x) > 0), key=vale, reverse=True):
             vid = d(v, "id")
             if vid and vid not in VOCES_HOMBRE | VOCES_MUJER and len(r) < cuantas:
                 r[vid] = {"nombre": d(v, "display_name") or vid, "genero": d(v, "gender").lower() or "female", "que": d(v, "description")[:160]}
@@ -135,7 +154,7 @@ def jurado(clips: list, tarea: str) -> dict:
         contenido += [{"type": "text", "text": f"VOZ {l}:"}, {"type": "audio", "data": base64.b64encode(f.read_bytes()).decode(), "mime_type": "audio/mp3"}]
     for modelo in ("gemini-3.8-flash", "gemini-3-flash-preview"):
         try:
-            r = post(f"{API}/interactions", json={"model": modelo, "input": [{"type": "user_input", "content": contenido}], "store": False}, timeout=300)
+            r = _pedir({"model": modelo, "input": [{"type": "user_input", "content": contenido}], "store": False})
         except ClavesNoDisponibles:
             continue
         if r.status_code != 200:
@@ -194,6 +213,8 @@ def hacer() -> str:
     cfg = config.cargar_config(config.PRINCIPAL); CARPETA.mkdir(parents=True, exist_ok=True)
     f = CARPETA / "casting.json"; e = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"voces": {}, "medidas": {}, "notas1": {}, "notas2": {}, "notas3": {}, "fallan": {}}
     guardar = lambda: f.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
+    if e.get("version") != 2:
+        e.update(version=2, voces={})
     if not e["voces"]:
         e["voces"] = {**{v: {"nombre": v, "genero": "male"} for v in sorted(VOCES_HOMBRE)}, **{v: {"nombre": v, "genero": "female"} for v in sorted(VOCES_MUJER)}}
         e["voces"].update(biblioteca(int(cfg["produccion"].get("casting_biblioteca", 18)))); guardar()
@@ -242,7 +263,14 @@ def hacer() -> str:
 
 
 if __name__ == "__main__":
-    config.usar_canal(config.PRINCIPAL); _rama(False)
+    config.usar_canal(config.PRINCIPAL)
+    try:
+        if json.loads((config.DATOS / "voz.json").read_text(encoding="utf-8")).get("elegida"):
+            print("La voz ya está elegida; nada que hacer"); raise SystemExit
+    except (OSError, ValueError):
+        pass
+    _gestor._avisar = lambda url, texto: print(texto, flush=True)  # sin llenar el chat de avisos de cupo
+    _rama(False)
     try:
         print("Gana:", hacer())
     except SinCupo as x:

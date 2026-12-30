@@ -3,6 +3,9 @@ name: Casting de voces
 # Prueba a ciegas todas las voces de Gemini y deja puesta la que más atrapa. Si se acaba el cupo, otra corrida sigue donde quedó.
 on:
   workflow_dispatch:
+  schedule:  # sigue cada día, al renovarse el cupo de Gemini, hasta tener ganadora; después no hace nada
+    - cron: "24 8 * * *"
+    - cron: "24 14 * * *"
 
 permissions:
   contents: write
