@@ -121,75 +121,75 @@
   },
   "2026-12-30": {
    "elegir tema": {
-    "llamadas": 2,
-    "entrada": 28756,
-    "salida": 9939,
-    "rondas": 2,
+    "llamadas": 3,
+    "entrada": 43139,
+    "salida": 15517,
+    "rondas": 3,
     "modelos": {
-     "sonnet": 2
+     "sonnet": 3
     }
    },
    "jurado de ganchos": {
-    "llamadas": 2,
-    "entrada": 23338,
-    "salida": 724,
-    "rondas": 2,
+    "llamadas": 3,
+    "entrada": 35049,
+    "salida": 1086,
+    "rondas": 3,
     "modelos": {
-     "sonnet": 2
+     "sonnet": 3
     }
    },
    "cuerpo.dirigir": {
-    "llamadas": 2,
-    "entrada": 438390,
-    "salida": 16676,
-    "rondas": 48,
+    "llamadas": 3,
+    "entrada": 578978,
+    "salida": 23430,
+    "rondas": 64,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    },
    "cuerpo.escribir_guion": {
-    "llamadas": 2,
-    "entrada": 51702,
-    "salida": 9593,
-    "rondas": 2,
+    "llamadas": 3,
+    "entrada": 77507,
+    "salida": 14887,
+    "rondas": 3,
     "modelos": {
-     "sonnet": 2
+     "sonnet": 3
     }
    },
    "pulir y verificar": {
-    "llamadas": 4,
-    "entrada": 193403,
-    "salida": 24988,
-    "rondas": 11,
+    "llamadas": 6,
+    "entrada": 411812,
+    "salida": 38463,
+    "rondas": 22,
     "modelos": {
-     "sonnet": 4
+     "sonnet": 6
     }
    },
    "cuerpo.planear": {
-    "llamadas": 2,
-    "entrada": 35682,
-    "salida": 31060,
-    "rondas": 2,
+    "llamadas": 3,
+    "entrada": 55108,
+    "salida": 47151,
+    "rondas": 3,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    },
    "cuerpo.anatomia": {
-    "llamadas": 2,
-    "entrada": 272661,
-    "salida": 22805,
-    "rondas": 23,
+    "llamadas": 3,
+    "entrada": 341449,
+    "salida": 32229,
+    "rondas": 29,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    },
    "cuerpo.hacer_lote": {
-    "llamadas": 31,
-    "entrada": 90803906,
-    "salida": 2106658,
-    "rondas": 3447,
+    "llamadas": 33,
+    "entrada": 97459968,
+    "salida": 2301251,
+    "rondas": 3719,
     "modelos": {
-     "opus": 31
+     "opus": 33
     }
    },
    "cuerpo.grupo": {
@@ -217,6 +217,44 @@
     "rondas": 6,
     "modelos": {
      "opus": 3
+    }
+   }
+  },
+  "2026-12-31": {
+   "cuerpo.hacer_lote": {
+    "llamadas": 7,
+    "entrada": 29019206,
+    "salida": 746441,
+    "rondas": 887,
+    "modelos": {
+     "opus": 7
+    }
+   },
+   "cuerpo.grupo": {
+    "llamadas": 5,
+    "entrada": 204117,
+    "salida": 10392,
+    "rondas": 12,
+    "modelos": {
+     "opus": 5
+    }
+   },
+   "cuerpo._a_ciegas": {
+    "llamadas": 1,
+    "entrada": 34927,
+    "salida": 2081,
+    "rondas": 2,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "cuerpo._revisar": {
+    "llamadas": 1,
+    "entrada": 46599,
+    "salida": 1915,
+    "rondas": 2,
+    "modelos": {
+     "opus": 1
     }
    }
   }
