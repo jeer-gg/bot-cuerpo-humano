@@ -1,6 +1,5 @@
 {
  "aprendido": [
-  "para un tejido apretado sin huecos, limita el radio de cada célula con los planos medios que comparte con sus vecinas (norma p≈7), y apaga el `rim` azul al encenderla o el oro sale rosa. Las 3 escenas pasan `./ver` sin avisos; el contador de `brote` y el rótul",
   "para que un hilo crezca o se retraiga sin romperse, calcula una vez su curva completa y en cada cuadro vuelve a muestrear solo el tramo visible (`x=q*avance(t)`), afinando la punta según la distancia al extremo; así todo depende de t y nunca aparecen cortes ni",
   "para que el final calque el primer fotograma, reconstruí esa toma a su escala dentro de la escena. Calculé toda la caída de la cámara en las coordenadas de ese antebrazo (misma pose, escala 1,6 → 9) y cambié de decorado a mitad de caída bajo un destello breve;",
   "para que miles de luces se lean como puntos y no como una masa dorada, elige los que se ven de lejos con una distancia mínima propia de cada zona y compruébalo a 540 px, porque la vista de 300 px los borra.",
@@ -27,7 +26,10 @@
   "para que una causa y su efecto (mordisco, bola y agujero) quepan en un solo cuadro, corta el órgano como una maqueta en una segunda malla solo para esa toma y anima el brillo por vértice. Y para que una ventana en la piel siga la mandíbula sin picos, mide su c",
   "para que un brazo que agarra se lea unido a su dueño, coloca primero el hombro a un antebrazo de distancia del objeto y el codo bajo y hacia la cámara, y solo después resuelve la mano; y en unas tijeras el mango debe cruzar el eje al lado contrario de su hoja,",
   "para que algo que pasa detrás de una pared curva (el hilo que entra en el nervio) no parezca una pieza suelta, proyecta su recorrido en la pantalla de la cámara final y baja la opacidad solo de los vértices de la pared que caen cerca; y una mandíbula con los l",
-  "para abrir una boca creíble, gira el hueso `jaw` unos 20° en vez de usar el gesto `mouth-open`, y cuelga de ese mismo giro los dientes de abajo, la encía y la lengua modelados aparte; así todo baja junto desde la oreja y no queda un hueco gris."
+  "para abrir una boca creíble, gira el hueso `jaw` unos 20° en vez de usar el gesto `mouth-open`, y cuelga de ese mismo giro los dientes de abajo, la encía y la lengua modelados aparte; así todo baja junto desde la oreja y no queda un hueco gris.",
+  "para que se entienda un movimiento dentro de la boca, corta la cabeza por la mitad en un plano (x=0) con la cavidad como hueco real sobre fondo ciruela y pon delante la lengua 3D entera; de frente, el movimiento hacia atrás no se ve y la lengua se confunde con",
+  "para que un bostezo se lea en un reflejo diminuto, oscurece casi a negro el interior de la boca (atributo `fuera` de la piel), quita el SSS y aclara el fondo; y para girar un pulgar de arriba abajo sin que la mano se deforme, calcula 5 poses intermedias girand",
+  "para que una lágrima se lea a tamaño de móvil, no uses un tubo ni una esfera de cristal (parecen varilla y burbuja), sino una lámina que nace en el borde del párpado y trepa pegada a la superficie real del ojo, con la orilla oscurecida y los brillos pintados p"
  ],
  "novedades": [
   "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
@@ -134,7 +136,29 @@
   "La boca abierta vista desde el fondo de la garganta, como un teatro vacío: arco del paladar, campanilla colgando arriba, lengua como patio y",
   "Encima de la mesa, en el hueco entre los dos amigos: las manos de ambos, la servilleta por los aires y la cara de la mujer de coleta castaña",
   "Dentro del bocado, a escala de molécula: una cueva de miga empapada donde los collares de almidón cruzan como guirnaldas de cuentas blancas ",
-  "La misma mesa de mantel rojo tomate un minuto después: plato de loza con migas, servilleta arrugada y la mujer de unos 35 años, piel oliva, "
+  "La misma mesa de mantel rojo tomate un minuto después: plato de loza con migas, servilleta arrugada y la mujer de unos 35 años, piel oliva, ",
+  "La cara de Vera a tamaño de fachada, frontal y simétrica: mujer de unos 38 años, piel trigueña con pecas, pelo castaño oscuro en moño bajo c",
+  "Sala de entrevistas retro, simétrica como una casa de muñecas: paredes amarillo mantequilla, moqueta verde oliva, escritorio de nogal en el ",
+  "La superficie del escritorio a ras de madera: un timbre cromado de recepción del tamaño de una cúpula, pulido como un espejo, junto a un láp",
+  "Un gran reloj de pared retro, redondo, de esfera crema y marco de nogal, con una única aguja burdeos y marcas grandes de segundos. Cuelga so",
+  "La boca cerrada de Vera por dentro, como una sala baja abovedada: paladar de vidrio con crestas, arcada de dientes de porcelana, labios sell",
+  "El lateral de la cabeza de cristal de Vera, a tamaño de edificio: cráneo de porcelana mate, mandíbula articulada delante de la oreja como un",
+  "El cuello de cristal de Vera visto de frente, como una columna ancha entre la barbilla y el cuello de la blusa crema. Dentro, suspendido de ",
+  "El conducto de la garganta de Vera cortado a lo largo dentro del cuello de cristal: un tubo blando de goma melocotón con anillos musculares,",
+  "El espacio de aire delante de la boca abierta de Vera, a escala de cielo: su cara de cristal es un acantilado con una cueva redonda en medio",
+  "El torso de cristal de Vera sentada, con el borde de la chaqueta burdeos translúcido: costillas de porcelana como una jaula, dos pulmones de",
+  "La pared del fondo de la sala con zócalo de nogal, un perchero y un cartel esmaltado grande de letras burdeos: «FALTA OXÍGENO». Cuelga de un",
+  "Un rincón de la sala convertido en puesto de pruebas: bombona alta esmaltada en crema con el rótulo «O2 100 %», válvula de latón, tubo trans",
+  "La puerta de cristal esmerilado de la oficina y, delante, dos sillas de nogal idénticas colocadas en espejo. En una espera Vera de burdeos; ",
+  "Pantalla partida por una fina línea blanca: las dos cabezas y cuellos de cristal, enteros y en perfil enfrentado, Vera con solapa burdeos a ",
+  "Sala de resonancia retro: un escáner enorme en forma de rosquilla crema con ribete de nogal, camilla oliva y una ventana de control. Junto a",
+  "El cuello y la cabeza de cristal de Vera vistos de frente y desde abajo: dos carótidas de vidrio cereza suben a los lados de la garganta com",
+  "Mesa de detective vista desde el techo: tapete verde oliva, lámpara de latón, lupa, cordel burdeos y una carpeta de cartón crema con un cere",
+  "Las gafas redondas del entrevistador a tamaño de escaparate: dos lentes gruesas con montura de carey sobre su piel clara y sus cejas canosas",
+  "El lado del entrevistador: sillón alto de cuero verde oliva, diplomas torcidos y él centrado como en un retrato oficial, calvo, con bigote c",
+  "Junto a la ventana de la sala, a contraluz: Vera de pie, con traje burdeos al que le falta un botón, moño bajo medio deshecho y el pósit tod",
+  "Un pasillo infinito de archivadores metálicos verde oliva, altos como edificios, con miles de cajones y tiradores de latón. En el centro, un",
+  "La cabeza del entrevistador como un busto monumental de vidrio soplado, frontal y simétrico: cráneo y mandíbula de porcelana, lengua de goma"
  ],
  "virales": [
   "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
@@ -150,10 +174,10 @@
   "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos",
   "Cada vez que te mueves, tu cerebelo fabrica una MANO FANTASMA de cristal: el molde exacto del roce que vas a sentir. El roce real sube desde el pie convertido en una mano de luz; si las dos encajan, la luz casi se apaga, y si no encajan, estalla la carcajada. Look: Estudio de fotografía surrealista, nítido y juguetón, lejos del ",
   "Una pelota naranja vuela hacia la cara de una mujer y el tiempo se congela: hay DOS pelotas, la real, maciza, y 30 cm más atrás la que le llega al cerebro, una vieja copia de luz. Para tapar ese retraso, su cerebro lanza una tercera, una pelota fantasma de vidrio azul que corre por delante de los datos, hasta que la real rebota ",
-  "Una porción de pizza tarda una eternidad en recorrer los últimos 30 cm hasta la boca de una mujer, y todo el video ocurre en ese trayecto en cámara muy lenta. Mientras el queso se estira fuera, dentro de su cabeza de cristal una gota tiene que nacer, llenarse, bajar por un tobogán de 5 cm y llegar a la boca antes que el bocado. "
+  "Una porción de pizza tarda una eternidad en recorrer los últimos 30 cm hasta la boca de una mujer, y todo el video ocurre en ese trayecto en cámara muy lenta. Mientras el queso se estira fuera, dentro de su cabeza de cristal una gota tiene que nacer, llenarse, bajar por un tobogán de 5 cm y llegar a la boca antes que el bocado. ",
+  "Dos gemelas de cristal, sentadas una junto a la otra, abren la boca a la vez: una solo respira hondo y la otra bosteza de verdad. Por fuera parecen iguales, pero dentro de sus cabezas un líquido lila se mueve en sentidos OPUESTOS, y el video es un juego de encontrar las diferencias que acaba delatando que un bostezo no es una re"
  ],
  "critica": [
-  "Funcionó el gancho del pelaje azul en el brazo, que extraña desde el primer fotograma y cierra en bucle con el manto final. También funciona la cadena nervio, cable coral y pelo de pie, porque turquesa y coral se mantienen y mastil.t1 se entiende sin sonido.",
   "Aburre el tramo central bajo la piel: bosque, cable, descenso y puente repiten fibras ocres, músculo coral y bolas doradas, y cuesta saber dónde estamos. Las metáforas fallan cuando el objeto no se reconoce de un vistazo, como la moneda, el velero o el ratón sin cabeza.",
   "En el próximo probaría menos tomas y más largas, un color de fondo distinto por cada lugar del cuerpo y un miniplano fijo que diga dónde está la cámara. Cada metáfora debería pasar la prueba de reconocerse en medio segundo, en silencio y a tamaño de móvil.",
   "Funcionó el inicio: el pie en primer plano, la cara de nada y la carcajada con otra mano plantean la pregunta sin sonido y detienen el dedo. También el encaje de la mano ámbar en la de vidrio, la metáfora más clara del video, y el cierre que enlaza con la primera toma.",
@@ -164,7 +188,10 @@
   "Para el próximo, probaría una sola metáfora por idea y mantendría al protagonista del color visible dentro de cada toma microscópica. También repetiría la misma jugada a cámara lenta en pantalla partida, lo real frente a lo que ve el cerebro, para que el error se entienda de un vistazo.",
   "Funcionó tener una protagonista con un deseo claro, el experimento de los dos vasos, que se entiende sin sonido, y las tijeras doradas dentro de la gota turquesa, que se siguen de la glándula a la boca.",
   "En este video fallan los interiores sin ancla: ojo, nariz, comedor y hueco se ven como manchas de un solo color, y el tramo de la glándula a la gota encadena muchas tomas rosas seguidas. El arranque es apetitoso pero tranquilo, y sus dos tomas son casi el mismo encuadre: el mordisco al aire necesita",
-  "Para el próximo probaría abrir con la imagen imposible en el primer segundo, por ejemplo la cabeza de cristal con la figurita ya mordiendo. También entraría en cada órgano desde una parte del cuerpo reconocible, con un solo objeto protagonista por toma y una comparación cotidiana, como la berenjena,"
+  "Para el próximo probaría abrir con la imagen imposible en el primer segundo, por ejemplo la cabeza de cristal con la figurita ya mordiendo. También entraría en cada órgano desde una parte del cuerpo reconocible, con un solo objeto protagonista por toma y una comparación cotidiana, como la berenjena,",
+  "Funcionó: la primera toma detiene, con esa cara de cristal inflada a punto de reventar, y la historia de la entrevista da un hilo cómico que se sigue sin sonido. La herradura junto al hioides, el reloj con 6,5 s y el cierre con el entrevistador contagiado se entienden a la primera.",
+  "Falla en ESTE: el tramo dentro de la boca, de trasloslabios a bocanada, encadena primerísimos planos melocotón sobre melocotón donde no se sabe qué se mira, y la lengua, que es la protagonista del gancho, casi desaparece. Además, varios gestos clave no se leen: el pulgar, el reflejo en las gafas y e",
+  "Para el próximo: en cada plano interior, dejar siempre una referencia reconocible (labios, nariz o perfil) y dar al órgano protagonista un color que no comparta con el fondo. Probaría una comparación de tamaño con el mismo encuadre antes y después, y un único plano continuo que siga el aire desde la"
  ],
  "fecha_novedades": "2026-12-29T08:07:51+00:00"
 }
