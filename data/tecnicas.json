@@ -21,7 +21,13 @@
   "para que unos pliegues parezcan corteza y no gusanos ni láminas, usa ruido de una sola longitud de onda y haz que cada punto lea el ruido al pie de su normal sobre la ladera, no en su vertical; y para que un trazo se vea limpio dentro de un cerebro translúcido",
   "para que una sonrisa se lea a tamaño de móvil, el gesto de fábrica no basta: hay que sumarle una deformación gaussiana propia en las comisuras (unos 6 mm hacia arriba y 4 hacia fuera), dejar los labios cerrados porque entreabiertos salen como un hueco negro, y",
   "para que algo se vea al fondo de una cabeza de cristal, abre en cada cuadro una ventana en el tejido que se cruza entre la cámara y el objeto (transparencia por vértice según su distancia a ese rayo) y sube la cámara por encima de él, porque desde abajo lo lej",
-  "para que una cara de cristal se reconozca vista desde dentro, pinta en sus vértices la luz y sombra de un rostro iluminado de frente (normal exterior · luz) y deja la nuca casi invisible salvo el borde; los globos oculares enteros quedan saltones, así que bast"
+  "para que una cara de cristal se reconozca vista desde dentro, pinta en sus vértices la luz y sombra de un rostro iluminado de frente (normal exterior · luz) y deja la nuca casi invisible salvo el borde; los globos oculares enteros quedan saltones, así que bast",
+  "para que una imagen proyectada en la retina se lea como tal, toma la silueta de la porción tal como la ve la cámara, gírala 180° y lleva cada píxel por el rayo de cámara hasta la pared curva del fondo: queda pegada, nítida y claramente del revés. Las tres esce",
+  "para que una mandíbula de cristal no parezca un platillo ni una mascarilla, define la zona con una distancia por vértice medida en la cara real (labio, ángulo, oreja), pon tejido granate detrás y un borde fino y cálido (opacidad ~.5, potencia ~3), y mueve hues",
+  "para que una causa y su efecto (mordisco, bola y agujero) quepan en un solo cuadro, corta el órgano como una maqueta en una segunda malla solo para esa toma y anima el brillo por vértice. Y para que una ventana en la piel siga la mandíbula sin picos, mide su c",
+  "para que un brazo que agarra se lea unido a su dueño, coloca primero el hombro a un antebrazo de distancia del objeto y el codo bajo y hacia la cámara, y solo después resuelve la mano; y en unas tijeras el mango debe cruzar el eje al lado contrario de su hoja,",
+  "para que algo que pasa detrás de una pared curva (el hilo que entra en el nervio) no parezca una pieza suelta, proyecta su recorrido en la pantalla de la cámara final y baja la opacidad solo de los vértices de la pared que caen cerca; y una mandíbula con los l",
+  "para abrir una boca creíble, gira el hueso `jaw` unos 20° en vez de usar el gesto `mouth-open`, y cuelga de ese mismo giro los dientes de abajo, la encía y la lengua modelados aparte; así todo baja junto desde la oreja y no queda un hueco gris."
  ],
  "novedades": [
   "Blender 5.0 aceleró el nodo Voronoi Texture en CPU. Sirve para células, poros y grumos sin pagar más render. Fuente: notas oficiales 5.0.",
@@ -106,7 +112,29 @@
   "Reloj de pared redondo de la cocina, entero y frontal, con esfera blanca, doce marcas gruesas y una sola aguja que lleva en la punta una bol",
   "Maqueta de la cocina del tamaño de una caja de zapatos, posada sobre un pliegue de corteza: mesa menta, tostadora, ventana y muñeca de cerám",
   "Lado de la mesa pegado a la ventana, a contraluz: la mujer de unos 55 años, piel morena oscura, rizos grises cortos y camiseta blanca, de fr",
-  "La cocina completa por primera vez, como un decorado redondo: mesa menta, tostadora cromada, taza blanca, ventana con cortina, reloj, maceta"
+  "La cocina completa por primera vez, como un decorado redondo: mesa menta, tostadora cromada, taza blanca, ventana con cortina, reloj, maceta",
+  "Mesa de trattoria de noche, como una miniatura de lujo: mantel rojo tomate con trama de lino, plato de loza crema y lámpara baja de pantalla",
+  "La cara de la misma mujer de coleta castaña rojiza, a tamaño de fachada. La piel oliva se vuelve cristal soplado desde la frente hasta la ba",
+  "Interior de la nariz como una gruta alta y estrecha: suelo húmedo, tres repisas curvas de gelatina y un techo cubierto de pelillos blandos c",
+  "Cabeza de cristal completa, con coleta y flequillo de vidrio, vista desde abajo y de perfil como una cúpula. Dentro cuelga el cerebro de gel",
+  "La mesa vista de frente y simétrica, como un escenario: en el centro una campana de vidrio de pastelería, entera y con pomo redondo, y detrá",
+  "Barra de la trattoria con azulejo rojo tomate: una caja de plástico transparente con tapa, llena de limones enteros y uno partido por la mit",
+  "Rincón de la trattoria junto a una ventana empañada: la mujer de coleta castaña rojiza y blusa crema en primer plano, con la campana levanta",
+  "Dos cabinas de madera roja gemelas, pegadas y partidas por un tabique en el centro del cuadro. En cada una está la misma mujer de coleta y b",
+  "Dentro del cráneo de cristal de la mujer, una trattoria diminuta tallada en gelatina de cerebro: mesa, lámpara y silla hechas de pliegues be",
+  "Caída vertical desde el tronco del cerebro, un tallo grueso de gelatina violeta, hasta un nervio fino que rodea por dentro la mandíbula de c",
+  "Bajo el ángulo de la mandíbula de cristal cuelga la glándula, del tamaño de una nuez, mullida y con lóbulos. De cerca es un racimo entero de",
+  "Interior de una sola uva del racimo: una sala redonda del tamaño de una capilla con paredes de células gordas como gajos de gelatina. Cada g",
+  "Tabla de madera de la cocina de la trattoria: una berenjena entera, tumbada, con su rabito verde, y delante dos rodajas gruesas de carne bla",
+  "El cuello del racimo, donde la uva hueca desemboca en el tallo: un embudo de gelatina con un reborde redondo como la boca de una botella. En",
+  "El conducto de 5 cm bajo la lengua visto como un tobogán acuático cubierto: tubo de caramelo blando con anillos, peraltes y una película húm",
+  "El borde tostado de la porción a escala de acantilado, a solo 5 cm de los labios. La miga partida deja ver burbujas de pan con collares de a",
+  "El suelo de la boca bajo la lengua levantada, como una cueva húmeda con una cortina vertical en medio, el frenillo, y a su pie un bultito co",
+  "El otro lado de la mesa, visto por encima del hombro de la mujer: silla vacía al lado, servilletas, y un amigo de unos 40 años, piel morena,",
+  "La boca abierta vista desde el fondo de la garganta, como un teatro vacío: arco del paladar, campanilla colgando arriba, lengua como patio y",
+  "Encima de la mesa, en el hueco entre los dos amigos: las manos de ambos, la servilleta por los aires y la cara de la mujer de coleta castaña",
+  "Dentro del bocado, a escala de molécula: una cueva de miga empapada donde los collares de almidón cruzan como guirnaldas de cuentas blancas ",
+  "La misma mesa de mantel rojo tomate un minuto después: plato de loza con migas, servilleta arrugada y la mujer de unos 35 años, piel oliva, "
  ],
  "virales": [
   "Dato débil: no hallé estadísticas independientes de vistas. Todo lo siguiente sale de guías de creadores y páginas de vendedores, así que trátalo como tendencia y no como cifra comprobada.",
@@ -121,7 +149,8 @@
  "visiones": [
   "Seguimos a un solo músculo del antebrazo, un cable de unos 1,7 mm que tira de su pelo como un marinero que iza una vela, pero la vela ya no existe. Cada vez que tira, un pelaje fantasma de luz aparece un instante sobre la piel de la mujer y se apaga; a mitad del video descubrimos que ese cable «inútil» sujeta en secreto otra cos",
   "Cada vez que te mueves, tu cerebelo fabrica una MANO FANTASMA de cristal: el molde exacto del roce que vas a sentir. El roce real sube desde el pie convertido en una mano de luz; si las dos encajan, la luz casi se apaga, y si no encajan, estalla la carcajada. Look: Estudio de fotografía surrealista, nítido y juguetón, lejos del ",
-  "Una pelota naranja vuela hacia la cara de una mujer y el tiempo se congela: hay DOS pelotas, la real, maciza, y 30 cm más atrás la que le llega al cerebro, una vieja copia de luz. Para tapar ese retraso, su cerebro lanza una tercera, una pelota fantasma de vidrio azul que corre por delante de los datos, hasta que la real rebota "
+  "Una pelota naranja vuela hacia la cara de una mujer y el tiempo se congela: hay DOS pelotas, la real, maciza, y 30 cm más atrás la que le llega al cerebro, una vieja copia de luz. Para tapar ese retraso, su cerebro lanza una tercera, una pelota fantasma de vidrio azul que corre por delante de los datos, hasta que la real rebota ",
+  "Una porción de pizza tarda una eternidad en recorrer los últimos 30 cm hasta la boca de una mujer, y todo el video ocurre en ese trayecto en cámara muy lenta. Mientras el queso se estira fuera, dentro de su cabeza de cristal una gota tiene que nacer, llenarse, bajar por un tobogán de 5 cm y llegar a la boca antes que el bocado. "
  ],
  "critica": [
   "Funcionó el gancho del pelaje azul en el brazo, que extraña desde el primer fotograma y cierra en bucle con el manto final. También funciona la cadena nervio, cable coral y pelo de pie, porque turquesa y coral se mantienen y mastil.t1 se entiende sin sonido.",
@@ -132,7 +161,10 @@
   "Para el próximo probaría una regla: cada toma interior empieza con una silueta reconocible (cabeza, mano o pie) antes de acercarse, y un mismo personaje visual recorre todo el proceso sin cambiar de forma. También probaría una pantalla partida, tu dedo contra el del amigo, para que la diferencia se ",
   "Funcionó el código de color: naranja es la pelota real, azul el fantasma y lechoso el dato viejo. El arranque con la bola azul bajo la mesa mientras la naranja sube detiene el dedo, la regla con siluetas y la foto instantánea explican el retraso sin sonido, y el final enlaza con el principio.",
   "Aburre el tramo de conos, relevo y nervio óptico: tres tomas seguidas de tejido abstracto sin pelota ni acción reconocible. El desenlace también se enreda, porque aviso, reloj y maqueta cuentan la misma corrección con tres metáforas distintas y ninguna se lee sola.",
-  "Para el próximo, probaría una sola metáfora por idea y mantendría al protagonista del color visible dentro de cada toma microscópica. También repetiría la misma jugada a cámara lenta en pantalla partida, lo real frente a lo que ve el cerebro, para que el error se entienda de un vistazo."
+  "Para el próximo, probaría una sola metáfora por idea y mantendría al protagonista del color visible dentro de cada toma microscópica. También repetiría la misma jugada a cámara lenta en pantalla partida, lo real frente a lo que ve el cerebro, para que el error se entienda de un vistazo.",
+  "Funcionó tener una protagonista con un deseo claro, el experimento de los dos vasos, que se entiende sin sonido, y las tijeras doradas dentro de la gota turquesa, que se siguen de la glándula a la boca.",
+  "En este video fallan los interiores sin ancla: ojo, nariz, comedor y hueco se ven como manchas de un solo color, y el tramo de la glándula a la gota encadena muchas tomas rosas seguidas. El arranque es apetitoso pero tranquilo, y sus dos tomas son casi el mismo encuadre: el mordisco al aire necesita",
+  "Para el próximo probaría abrir con la imagen imposible en el primer segundo, por ejemplo la cabeza de cristal con la figurita ya mordiendo. También entraría en cada órgano desde una parte del cuerpo reconocible, con un solo objeto protagonista por toma y una comparación cotidiana, como la berenjena,"
  ],
  "fecha_novedades": "2026-12-29T08:07:51+00:00"
 }
