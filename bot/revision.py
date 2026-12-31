@@ -30,7 +30,7 @@ def preparar(origen: Path, destino: Path) -> bool:
     if (origen / "guion.json").exists():
         shutil.copy(origen / "guion.json", destino / "guion.json")
     if (origen / "plan_cuerpo.json").exists():
-        plan = json.loads((origen / "plan_cuerpo.json").read_text(encoding="utf-8")); codigo = plan.pop("codigo", {})
+        plan = json.loads((origen / "plan_cuerpo.json").read_text(encoding="utf-8")); codigo = plan.pop("codigo", {}); plan.pop("base", None)
         (destino / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (destino / "escenas").mkdir(exist_ok=True)
         for k, c in codigo.items():

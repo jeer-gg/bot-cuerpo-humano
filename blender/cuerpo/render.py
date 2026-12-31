@@ -1,7 +1,7 @@
 """Dibuja los cuadros de un video. El plan trae el código de las escenas, escritas nuevas para ese video.
   python render.py plan.json salida/ --parte 0 --partes 12 [--ancho 540 --muestras 6]
 plan: {"codigo": {"id": "código python con construir()"}, "tomas": [{"escena", "toma", "cuadros", "t0"}]}"""
-import argparse, importlib.util, json, os, sys, tempfile, time
+import argparse, importlib.util, json, os, shutil, sys, tempfile, time
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
@@ -55,10 +55,15 @@ def main():
     ap.add_argument("--ancho", type=int, default=540); ap.add_argument("--muestras", type=int, default=6)
     a = ap.parse_args()
     import bpy  # noqa: F401
-    import lib
-    lib.R.update(w=a.ancho, h=a.ancho * 16 // 9, spp=a.muestras)
     plan = json.loads(Path(a.plan).read_text(encoding="utf-8")); tomas = plan["tomas"]
     carpeta = Path(tempfile.mkdtemp())
+    if plan.get("base"):  # lib.py y humano.py tal como estaban cuando se aprobaron las escenas
+        base = Path(tempfile.mkdtemp()); shutil.copy(AQUI / "humano.npz", base)
+        for k, c in plan["base"].items():
+            (base / k).write_text(c, encoding="utf-8")
+        sys.path.insert(0, str(base))
+    import lib
+    lib.R.update(w=a.ancho, h=a.ancho * 16 // 9, spp=a.muestras)
     for k, c in plan["codigo"].items():
         (carpeta / f"{k}.py").write_text(c, encoding="utf-8")
     salida = Path(a.salida); salida.mkdir(parents=True, exist_ok=True)

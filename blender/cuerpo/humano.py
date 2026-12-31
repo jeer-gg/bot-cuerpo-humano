@@ -15,13 +15,16 @@ TONOS = {'claro': (.62, .33, .22), 'trigueno': (.42, .20, .115), 'moreno': (.24,
 GESTOS = {  # mezclas de los músculos de la cara (0..1)
     'susto': {'eye-left-opened-up': 1, 'eye-right-opened-up': 1, 'eyebrows-left-up': .9, 'eyebrows-right-up': .9, 'eyebrows-left-inner-up': .5,
               'eyebrows-right-inner-up': .5, 'mouth-open': .75},
-    'sonrisa': {'mouth-corner-puller': .9, 'eye-left-slit': .25, 'eye-right-slit': .25, 'mouth-parling': .3},
+    'sonrisa': {'mouth-corner-puller': .9, 'eye-left-slit': .25, 'eye-right-slit': .25, 'mouth-parling': .3, 'mouth-part-later': .3},
     'cerrar_ojos': {'eye-left-closure': 1, 'eye-right-closure': 1},
     'esfuerzo': {'eyebrows-left-down': 1, 'eyebrows-right-down': 1, 'eye-left-slit': .7, 'eye-right-slit': .7, 'mouth-retraction': .7, 'nose-compression': .6},
     'asco': {'nose-left-elevation': 1, 'nose-right-elevation': 1, 'eyebrows-left-down': .7, 'eyebrows-right-down': .7, 'mouth-depression': .8},
     'boca_abierta': {'mouth-open': 1}, 'soplar': {'mouth-pursing': 1, 'mouth-protusion': .6},
     'duda': {'eyebrows-left-up': 1, 'eyebrows-right-down': .6, 'mouth-compression': .5},
     'triste': {'eyebrows-left-inner-up': 1, 'eyebrows-right-inner-up': 1, 'mouth-depression': .7}}
+PEINADOS = {  # largo en metros, hebras, grosor
+    'rapado': (.004, 16000, .00022), 'corto': (.034, 17000, .00030), 'largo': (.215, 17000, .00036), 'bob': (.100, 17000, .00034), 'flequillo': (.100, 17000, .00034),
+    'recogido': (.1, 15000, .00032), 'rizado': (.042, 15000, .00030)}
 _brazos = lambda a, b=0: {'upperarm01.L': (0, a, 0), 'upperarm01.R': (0, -a, 0), 'lowerarm01.L': (-b, 0, 0), 'lowerarm01.R': (-b, 0, 0)}
 POSES = {  # grados alrededor de X (inclinar adelante/atrás), Y (de lado) y Z (girar), en ejes del mundo (primero Y, luego X, luego Z)
     'neutra': {}, 'de_pie': _brazos(38, 12),
@@ -88,7 +91,7 @@ def _niebla(N, L, sh, fog):
 class Humano:
     def __init__(self, genero=.5, edad=.2, musculo=.3, peso=0., rasgos=(.4, .3, .3), tono='trigueno', pelo='corto', color_pelo=(.018, .010, .006),
                  iris=(.16, .07, .025), ropa=(.04, .10, .16), pantalon=(.03, .035, .05), piel=None, centro='spine03', escala=1.6, fog=None, detalle=2, rayosx=False):
-        """genero 0 mujer..1 hombre; edad 0 joven..1 mayor; peso -1..1; pelo 'corto','largo','rapado' o None; piel = otro material (p. ej. cristal);
+        """genero 0 mujer..1 hombre; edad 0 joven..1 mayor; peso -1..1; pelo 'corto','rapado','rizado','largo','bob','flequillo','recogido' o None; piel = otro material (p. ej. cristal);
         centro = hueso que siempre queda en el origen, sea cual sea la pose; escala = metros a unidades (1.6 cuerpo entero, 4 busto, 9 cara, 20 un ojo); ropa=None deja solo cabeza y cuello;
         rayosx=True permite volverla transparente con h.rayosx(0..1) para ver lo que pongas dentro."""
         d = _datos(); self.s = escala; nom = list(d['nombres']); v = d['v'].copy(); F = d['formas']
@@ -102,6 +105,7 @@ class Humano:
                 for n, x in (('averagemuscle-averageweight', k), ('maxmuscle-averageweight', mu), ('averagemuscle-maxweight', max(0, pe)), ('averagemuscle-minweight', max(0, -pe))):
                     if x: v += a * b * x / tot * F[nom.index(f'universal-{sx}-{ed}-{n}')]
         self.v0 = v / 10  # metros
+        self.v0[np.unique(d['f_dientes_a']).astype(int)] += [0, -.003, -.0055]  # los de arriba asoman al sonreír o hablar, como en una boca real
         self.x = {n[2:]: F[i].astype(np.float32) / 10 for i, n in enumerate(nom) if n[:2] == 'x:'}
         self.hue = list(d['huesos']); self.pad = d['padre']; self.cab = self.v0[d['cab'].astype(int)].mean(1); self.cola = self.v0[d['cola'].astype(int)].mean(1)
         self.wi, self.w = d['wi'].astype(int), d['w'].astype(np.float32); self.ic = self.hue.index(centro)
@@ -138,7 +142,7 @@ class Humano:
         self.vo = vo * (1 + .055 * np.exp(-(ang / 24) ** 2))[:, None]
         self.ojos = [mesh('ojo', self.vo, fo, op, attrs={'Col': co_}) for _ in self.ojo]
         for k, c in (('dientes_a', (.62, .56, .46)), ('dientes_b', (.62, .56, .46)), ('lengua', (.34, .07, .06))):
-            self._malla(k, d['f_' + k].astype(int), lib.mat(k, c, rough=.2, coat=.6, fog=fog), 1)
+            self._malla(k, d['f_' + k].astype(int), lib.mat(k, c, rough=.2, coat=.6, fog=fog, emit=lambda N, L, co, c=c: (.10, c)), 1)
         self.mpelo = lib.mat('pelo', color_pelo, attr='Col', rough=.34, spec=.6, fog=fog)
         self._pelos(d, g, pelo, np.array(color_pelo, float), cara)
         if ropa is not None: self._ropa(d, ropa, pantalon, fog)
@@ -180,7 +184,7 @@ class Humano:
         for k in range(self.wi.shape[1]): brazo += self.w[:, k] * np.isin(self.wi[:, k], ib)
         eje = np.array([abs(codo[0]) - abs(hom[0]), codo[1] - hom[1], codo[2] - hom[2]]); l2 = eje @ eje; cy = self.cab[self.hue.index('neck01')][1]
         q = np.abs(self.v0) * [1, 0, 0] + self.v0 * [0, 1, 1]; man = ((q - np.abs(hom) * [1, 0, 0] - hom * [0, 1, 1]) @ eje) / l2 * np.sqrt(l2)
-        cuello = cu + .004 - .055 * np.clip(1 - np.abs(self.v0[:, 0]) / .085, 0, 1) * lib.ss(-self.v0[:, 1], -cy - .02, -cy + .05)
+        cuello = cu + .004 - .055 * np.clip(1.12 - np.hypot(self.v0[:, 0], .028) / .085, 0, 1) * lib.ss(-self.v0[:, 1], -cy - .02, -cy + .05)
         z = self.v0[:, 2]; manga = np.where(brazo > .35, .62 * np.sqrt(l2) - man, 1.)
         campos = {'camiseta': np.minimum(np.minimum(cuello - z, z - (ca - .06)), manga), 'pantalon': np.minimum(ca + .06 - z, z - (to + .035)) - 9 * (brazo > .35)}
         for nom, c, gros in (('camiseta', ropa, .011), ('pantalon', pantalon, .006)):
@@ -244,7 +248,7 @@ class Humano:
 
     def _pelos(self, d, g, estilo, color, cara):
         p, f = self.v0, d['f_piel'].astype(int); c = p[f].mean(1); tapa = p[np.unique(d['f_pelo'])]; piezas, tonos = [], []
-        def suma(v, fa): piezas.append((v, fa)); k = len(v) // 15; tonos.append(np.repeat(color * g.uniform(.6, 1.7, (k, 1)), 15, 0))
+        def suma(v, fa, por=15): piezas.append((v, fa)); k = -(-len(v) // por); tonos.append(np.repeat(color * g.uniform(.6, 1.7, (k, 1)), por, 0)[:len(v)])  # un tono por hebra
         cen = np.mean(self.ojo, 0); alto = p[f[:, 0]][:, 2].max()
         for zc, o in self._zona_ceja:  # cejas
             s = math.copysign(1, o[0]); u = (c[:, 0] - o[0]) * s / .021 - .12; z = c[:, 2] - (zc[2] - .0045 * u * u + .002 * u)
@@ -266,46 +270,101 @@ class Humano:
         if estilo:
             zona = lambda q: self._cuero(q, cen, tapa)
             w = (zona(c) > .02) & (d['m_orejas'][f].mean(1) < .1)
-            lar, cu, gro = {'rapado': (.004, 16000, .00022), 'corto': (.034, 17000, .00030), 'largo': (.25, 17000, .00036)}.get(estilo, (.034, 17000, .0003))
-            r, n = self._muestrear(f, w.astype(float) + 1e-12, int(cu * 1.5), g); ok = np.where(zona(r) > g.uniform(.15, .75, len(r)))[0][:cu]; r, n, cu = r[ok], n[ok], len(ok); cen2 = np.array([0, cen[1] + .09, cen[2] + .03])
-            rad = r - cen2; rad /= np.linalg.norm(rad, axis=1)[:, None]; me = np.sin(r[:, :1] * 95) * .10 + g.normal(0, .10, (cu, 1))
-            if estilo == 'largo':
-                caen = np.c_[np.sign(r[:, 0]) * .05 + 0 * r[:, 0], np.full(cu, .10) + .25 * np.clip(rad[:, 1], -.2, 1), np.full(cu, -1.)]
-                caen[:, 0] += me[:, 0] * .25; l = lar * g.uniform(.72, 1, cu) + .15 * np.clip(r[:, 2] - cen[2], 0, .2)
-                v, fa = self._largo(r, n, caen, l, gro, g, cen2)
-            else:
-                lad = np.sign(r[:, 0] + .025) if estilo == 'corto' else 0; dir_ = np.c_[lad * (.55 + 0 * r[:, 0]), .35 - .5 * (r[:, 1] < cen[1] + .03), .18 * (rad[:, 2] - .5)] + me * [1, .6, .8]
+            peinado = estilo if estilo in PEINADOS else 'corto'; lar, cu, gro = PEINADOS[peinado]
+            r, n = self._muestrear(f, w.astype(float) + 1e-12, int(cu * 1.5), g); ok = np.where(zona(r) > g.uniform(.15, .75, len(r)))[0][:cu]; r, n, cu = r[ok], n[ok], len(ok)
+            cor = np.array([.012, cen[1] + .125, alto])  # remolino de la coronilla: de ahí sale el pelo hacia todos lados
+            rad = r - cor; rad[:, 2] = 0; rad /= np.linalg.norm(rad, axis=1)[:, None] + .02; por = 15
+            if peinado in ('largo', 'bob', 'flequillo'):
+                self._estilo = peinado; v, fa = self._largo(r, n, rad, np.full(cu, lar), gro, g, cen); por = getattr(self, '_por_hebra', 15)
+            elif peinado == 'recogido':
+                v, fa = self._recogido(r, n, gro, g, cen); por = self._por_hebra
+            elif peinado == 'rizado':
+                v, fa = self._rizado(r, n, lar, gro, g); por = self._por_hebra
+            else:  # corto y rapado: peinado desde la coronilla, arriba más largo que a los lados
+                frente = np.clip((cen[1] + .07 - r[:, 1]) / .06, 0, 1)[:, None]; dir_ = rad + frente * [.75, .25, .10] + [0, 0, -.35] * (1 - np.clip(n[:, 2:], 0, 1)) + np.sin(r[:, :1] * 95) * [.10, .06, .08] + g.normal(0, .12, (cu, 3))
                 dir_ -= n * (dir_ * n).sum(1)[:, None]; dir_ /= np.linalg.norm(dir_, axis=1)[:, None] + 1e-9
                 alt = np.clip((r[:, 2] - cen[2] - .02) / .09, .3, 1); v, fa = self._hebra(r, n * .55, dir_ * .95 + g.normal(0, .09, (cu, 3)), lar * alt * g.uniform(.65, 1.1, cu), gro, g)
-            suma(v, fa)
+            suma(v, fa, por)
         v, fa = lib.join(piezas); self.vpelo = v; self.pelo = mesh('pelo', v, fa, self.mpelo, attrs={'Col': np.concatenate(tonos)})
         self.n_cejas = None
 
-    def _largo(self, r, n, caen, l, gro, g, cen):
-        """Melena: cada hebra resbala por fuera de la cabeza y cae."""
+    def _cinta(self, P, gro):
+        """Hebras de 3 lados a partir de sus puntos P (hebra, punto, xyz)."""
+        m, nn = P.shape[:2]; T = np.gradient(P, axis=1); T /= np.linalg.norm(T, axis=2)[..., None] + 1e-9
+        s = np.cross(T, [.3, .9, .2]); s /= np.linalg.norm(s, axis=2)[..., None] + 1e-9; o = np.cross(T, s); a = np.arange(3) * 2 * np.pi / 3
+        gr = (gro * (1 - .7 * np.linspace(0, 1, nn) ** 4))[None, :, None, None]
+        v = P[:, :, None] + gr * (np.cos(a)[None, None, :, None] * s[:, :, None] + np.sin(a)[None, None, :, None] * o[:, :, None])
+        b = (np.arange(m)[:, None, None] * nn + np.arange(nn - 1)[None, :, None]) * 3; j = np.arange(3)[None, None]
+        self._por_hebra = nn * 3; self.hebras = (m, nn); return v.reshape(-1, 3), np.stack([b + j, b + (j + 1) % 3, b + 3 + (j + 1) % 3, b + 3 + j], -1).reshape(-1, 4)
+
+    def _mechones(self, r, P, g, cuantos, fuerza):
+        """Junta las hebras en mechones hacia la punta: así se lee como pelo y no como alambres."""
         from scipy.spatial import cKDTree
-        us = np.r_[np.arange(13380), np.unique(_datos()['f_traje'])]; q0 = self.v0[us].copy(); fp = _datos()['f_piel'].astype(int); nv = np.zeros_like(self.v0)
-        for fa in (fp, _datos()['f_traje'].astype(int)):
+        guia = g.choice(len(r), cuantos, replace=False); x = np.c_[r, .5 * P[:, -1]]; k = guia[cKDTree(x[guia]).query(x)[1]]  # raíz y punta cercanas: nunca cruza la raya
+        s = np.linspace(0, 1, P.shape[1])[None, :, None] ** 1.3 * fuerza * g.uniform(.5, 1, (len(r), 1, 1)); return P * (1 - s) + P[k] * s, k
+
+    def _choque(self, ropa=True):
+        """Superficie de la cabeza (y de los hombros) con sus normales, para que el pelo resbale por fuera."""
+        from scipy.spatial import cKDTree
+        D = _datos(); fp, ft = D['f_piel'].astype(int), D['f_traje'].astype(int); us = np.r_[np.arange(13380), np.unique(ft)] if ropa else np.arange(13380); nv = np.zeros_like(self.v0)
+        for fa in (fp, ft):
             a, b, c, e = (self.v0[fa[:, i]] for i in range(4)); x = np.cross(c - a, e - b)
             for i in range(4): np.add.at(nv, fa[:, i], x)
-        nv /= np.linalg.norm(nv, axis=1)[:, None] + 1e-9; nv = nv[us]; ar = cKDTree(q0); capa = (.003 + .013 * g.random(len(r)) ** 1.5)[:, None]
-        k = 18; pt = [r]; raya = np.sign(r[:, 0] - .012 * np.sin(r[:, 1] * 9)); d_ = np.c_[raya * .9, np.where(r[:, 1] < cen[1] - .04, .55, .1), np.full(len(r), .05)]; d_ += n * .15; paso = (l / (k - 1))[:, None]
-        for i in range(k - 1):
-            d_ = d_ * .62 + np.c_[caen[:, 0] * .35, caen[:, 1] * .5, caen[:, 2]] * .38; q = pt[-1] + paso * d_ / (np.linalg.norm(d_, axis=1)[:, None] + 1e-9)
-            for _ in range(2):
-                m = ar.query(q)[1]; h = ((q - q0[m]) * nv[m]).sum(1)[:, None]; q = q + nv[m] * np.clip(capa * min(1, (i + 1) / 4) + (.012 if i > 8 else 0) - h, 0, .05)
+        nv /= np.linalg.norm(nv, axis=1)[:, None] + 1e-9; q0 = self.v0[us]; nv = nv[us]; ar = cKDTree(q0)
+        def fuera(q, capa, pega=0):  # pega > 0: además lo acerca, para que no salga disparado de la cabeza
+            m = ar.query(q)[1]; h = ((q - q0[m]) * nv[m]).sum(1)[:, None]; return q + nv[m] * np.clip(capa - h, -.02 * pega, .04)
+        return fuera
+
+    def _largo(self, r, n, rad, l, gro, g, ojo):
+        """Melena: sale de la raya y de la coronilla, resbala por el cráneo, deja libre la cara y cae por detrás de los hombros.
+        r, n = raíces y normales; rad = hacia afuera desde la coronilla; l = largo; ojo = punto entre los ojos."""
+        estilo = getattr(self, '_estilo', 'largo'); m = len(r); fuera = self._choque(); capa = (.003 + .012 * g.random(m) ** 1.4)[:, None]
+        raya = .018 if estilo != 'flequillo' else 0; sg = np.where(r[:, 0] > raya, 1., -1.); at = lib.ss(r[:, 1], ojo[1] + .085, ojo[1] + .15)[:, None]  # 0 delante, 1 detrás de la coronilla
+        fle = (estilo == 'flequillo') & (r[:, 1] < ojo[1] + .085) & (np.abs(r[:, 0]) < .046) & (r[:, 2] > ojo[2] + .035)
+        ob = np.c_[sg, .30 + 0 * sg, -.12 + 0 * sg] * (1 - at) + (rad + [0, 0, -.1]) * at; ob = np.where(fle[:, None], np.c_[r[:, 0] * 3, -np.ones(m), -.15 * np.ones(m)], ob)
+        corte = np.where(fle, ojo[2] + .024, ojo[2] - l) + g.normal(0, .0015 if estilo != 'largo' else .012, m) + (.35 * np.clip(np.abs(r[:, 0]), 0, .07) if estilo == 'largo' else 0)
+        d_ = ob * .8 + n * .5; pt = [r]; paso = .0085; K = int((l.max() + .20) / paso); lat = ~fle; hombro = self.cab[self.hue.index('neck01')]
+        for i in range(K - 1):
+            q = pt[-1]; baja = np.maximum(np.clip((r[:, 2] - q[:, 2]) / .05, 0, 1), lib.ss(ojo[2] + .055 - q[:, 2], 0, .05))[:, None]; cae = np.c_[0 * sg, np.where(lat, np.clip((hombro[1] + .015 - q[:, 1]) * 9, 0, .5) * (q[:, 2] < ojo[2] - .05), 0), -np.ones(m)]
+            obj = ob * (1 - baja) + cae * baja; obj /= np.linalg.norm(obj, axis=1)[:, None] + 1e-9; d_ = d_ * .6 + obj * .4; d_[:, 2] -= .08
+            q = q + paso * d_ / (np.linalg.norm(d_, axis=1)[:, None] + 1e-9)
+            for _ in range(2): q = fuera(q, capa * min(1, (i + 1) / 4) + (.010 * lib.ss(ojo[2] - .10 - q[:, 2:], 0, .04)), lib.ss(q[:, 2:], ojo[2] - .03, ojo[2] + .03))
+            c = lat & (q[:, 1] < ojo[1] + .085) & (q[:, 2] < ojo[2] + .045); k = lib.ss(ojo[2] + .045 - q[c, 2], 0, .03)  # la cara queda libre
+            q[c, 0] += k * (sg[c] * np.maximum(np.abs(q[c, 0]), .070 + .5 * capa[c, 0]) - q[c, 0]); q[c, 1] += k * (np.maximum(q[c, 1], ojo[1] + .020 + .8 * capa[c, 0]) - q[c, 1])
+            if fle.any() and i > 9: q[fle, 1] = np.minimum(q[fle, 1], ojo[1] + .004)
             d_ = (q - pt[-1]) / paso; pt.append(q)
-        P = np.stack(pt, 1); m, nn = P.shape[:2]; T = np.gradient(P, axis=1); T /= np.linalg.norm(T, axis=2)[..., None] + 1e-9
-        s = np.cross(T, [.3, .9, .2]); s /= np.linalg.norm(s, axis=2)[..., None]; o = np.cross(T, s); a = np.arange(3) * 2 * np.pi / 3
-        v = P[:, :, None] + gro * (np.cos(a)[None, None, :, None] * s[:, :, None] + np.sin(a)[None, None, :, None] * o[:, :, None])
-        b = (np.arange(m)[:, None, None] * nn + np.arange(nn - 1)[None, :, None]) * 3; j = np.arange(3)[None, None]
-        self._por_hebra = nn * 3; return v.reshape(-1, 3), np.stack([b + j, b + (j + 1) % 3, b + 3 + (j + 1) % 3, b + 3 + j], -1).reshape(-1, 4)
+        P = np.stack(pt, 1); z = np.minimum.accumulate(P[..., 2], 1); fin = np.argmax(z < corte[:, None], 1).astype(float); fin[fin == 0] = K - 1; nn = 20
+        s = np.linspace(0, 1, nn)[None] * fin[:, None]; j = np.minimum(s.astype(int), K - 2); x = (s - j)[..., None]; I = np.arange(m)[:, None]; P = P[I, j] * (1 - x) + P[I, j + 1] * x
+        P, k = self._mechones(r, P, g, 420, .55 if estilo == 'largo' else .35); on = {'largo': .0055, 'bob': .002}.get(estilo, 0); f = g.uniform(0, 6.3, m)[k] + g.normal(0, .25, m)
+        t = np.linspace(0, 1, nn)[None]; amp = on * lib.ss(t, .3, .8) * np.sin(t * (13 if estilo == 'largo' else 8) + f[:, None]); P[..., 0] += amp * np.where(np.abs(P[..., 1] - ojo[1]) < .1, .5, 1); P[..., 1] += amp * .8
+        self.fle = fle; return self._cinta(P, gro)
+
+    def _recogido(self, r, n, gro, g, ojo):
+        """Pelo estirado hacia atrás y moño en la coronilla."""
+        from scipy.spatial.transform import Rotation
+        fuera = self._choque(False); m = len(r); capa = (.0015 + .0045 * g.random(m))[:, None]; mono = np.array([0, ojo[1] + .178, ojo[2] + .072]); nn = 16; pt = [r]; q = r
+        for i in range(nn - 1):
+            q = q + (mono + g.normal(0, .006, (m, 3)) - q) / (nn - 1 - i); q = fuera(q, capa * min(1, (i + 1) / 3)) if i < nn - 3 else q; pt.append(q)
+        P = [np.stack(pt, 1)]; mc = 5200; cen = mono + [0, .020, .010]; a0, b = g.uniform(0, 6.3, (2, mc, 1)); ra = .024 * np.sqrt(g.uniform(.55, 1, (mc, 1))); t = np.linspace(0, 2.6, nn)[None]
+        tor = np.stack([(.024 + ra * np.cos(b + t * .8)) * np.cos(a0 + t), (.024 + ra * np.cos(b + t * .8)) * np.sin(a0 + t), ra * .95 * np.sin(b + t * .8)], -1)
+        P.append(tor @ Rotation.from_euler('x', -55, degrees=True).as_matrix().T + cen); return self._cinta(np.concatenate(P), gro)
+
+    def _rizado(self, r, n, lar, gro, g):
+        """Rizos: cada mechón es un muelle que sale de la raíz; volumen redondo."""
+        m = len(r); nn = 20; t = np.linspace(0, 1, nn)[None, :, None]; cen = r.mean(0) - [0, 0, .02]; ha = r - cen; ha /= np.linalg.norm(ha, axis=1)[:, None]; ha = ha * .75 + n * .35 + [0, 0, -.12]
+        from scipy.spatial import cKDTree
+        guia = g.choice(m, 900, replace=False); k = cKDTree(r[guia]).query(r)[1]; ha = ha * .35 + ha[guia][k] * .65 + g.normal(0, .16, (900, 3))[k]; u = np.cross(ha, [.2, .5, .8]); u /= np.linalg.norm(u, axis=1)[:, None]; w = np.cross(ha, u); w /= np.linalg.norm(w, axis=1)[:, None]
+        fa = (g.uniform(0, 6.3, 900)[k] + g.normal(0, .35, m))[:, None, None]; vu = g.uniform(2.2, 3.4, 900)[k][:, None, None] * 6.283; ll = (lar * g.uniform(.6, 1.15, 900)[k] * g.uniform(.9, 1.05, m))[:, None, None]; ro = (.0042 + g.normal(0, .0006, m))[:, None, None] * np.minimum(1, t * 5)
+        ju = (r[guia][k] - r)[:, None] * .6 * np.minimum(1, t * 3); return self._cinta(r[:, None] + ju + ha[:, None] * t * ll + ro * (np.cos(vu * t + fa) * u[:, None] + np.sin(vu * t + fa) * w[:, None]), gro)
 
     def poner(self, pose=None, gesto=None, mirada=None, mover=(0, 0, 0)):
         """pose = {'hueso': (gradosX, gradosY, gradosZ)}; gesto = {'susto': .8, 'mouth-open': .3}; mirada = punto que mira; mover = desplazar todo."""
         v = self.v0.copy(); q = {}
         for k, x in (gesto or {}).items():
             for m, y in GESTOS.get(k, {k: 1}).items(): q[m] = q.get(m, 0) + x * y
+        for l in ('left', 'right'):  # mirada despierta: en reposo la malla trae los párpados caídos
+            q[f'eye-{l}-opened-up'] = q.get(f'eye-{l}-opened-up', 0) + .4 * max(0, 1 - q.get(f'eye-{l}-closure', 0) - q.get(f'eye-{l}-slit', 0))
+        if 'mouth-corner-puller' in q: q['mouth-corner-puller'] = min(q['mouth-corner-puller'], 1.05 - .9 * min(1, q.get('mouth-open', 0)))  # muy abierta y sonriendo a tope se rompía la comisura
         for m, x in q.items():
             if m not in self.x: raise KeyError(f"gesto desconocido: {m}. Hay: {', '.join(GESTOS)} o {', '.join(self.x)}")
             v += np.float32(min(1.2, x)) * self.x[m]
@@ -329,7 +388,10 @@ class Humano:
         for a in range(660, len(dv), 270):  # las pestañas de arriba bajan y apuntan hacia abajo al cerrar el ojo
             izq = pel[a * 15, 0] > 0; c = min(1, q.get('eye-left-closure' if izq else 'eye-right-closure', 0)); h = pel[a * 15:(a + 190) * 15].reshape(190, 15, 3); r0 = h[:, :3].mean(1, keepdims=True)
             d = h - r0; d[..., 2] *= 1 - 1.55 * c; d[..., 1] *= 1 + .25 * c; pel[a * 15:(a + 190) * 15] = (r0 + d).reshape(-1, 3)
-        setv(self.pelo, H(pel))
+        if not hasattr(self, '_wcae'):  # la melena cuelga: lo que baja del mentón sigue al torso, no gira tieso con la cabeza
+            zt = self.cab[self.hue.index('neck01')][2]; self._wcae = lib.ss(zt + .075 - self.vpelo[:, 2:], 0, .11)
+        it = self.hue.index('spine01') if 'spine01' in self.hue else self.hue.index('neck01'); T_ = lambda p: (p @ R[it].T + t[it] + self.des) * self.s
+        setv(self.pelo, H(pel) if self._wcae.max() < .01 else H(pel) * (1 - self._wcae) + T_(pel) * self._wcae)
         for o, c in zip(self.ojos, self.ojo):
             c2 = H(c); G = R[i]
             if mirada is not None:
