@@ -222,39 +222,102 @@
   },
   "2026-12-31": {
    "cuerpo.hacer_lote": {
-    "llamadas": 14,
-    "entrada": 48252536,
-    "salida": 1090067,
-    "rondas": 1659,
+    "llamadas": 24,
+    "entrada": 92696680,
+    "salida": 1991169,
+    "rondas": 2980,
     "modelos": {
-     "opus": 14
+     "opus": 24
     }
    },
    "cuerpo.grupo": {
-    "llamadas": 13,
-    "entrada": 527617,
-    "salida": 26165,
-    "rondas": 32,
+    "llamadas": 18,
+    "entrada": 734746,
+    "salida": 34766,
+    "rondas": 46,
     "modelos": {
-     "opus": 13
+     "opus": 18
     }
    },
    "cuerpo._a_ciegas": {
-    "llamadas": 2,
-    "entrada": 69854,
-    "salida": 4220,
-    "rondas": 4,
+    "llamadas": 3,
+    "entrada": 104781,
+    "salida": 6503,
+    "rondas": 6,
     "modelos": {
-     "opus": 2
+     "opus": 3
     }
    },
    "cuerpo._revisar": {
-    "llamadas": 2,
-    "entrada": 93340,
-    "salida": 4107,
-    "rondas": 4,
+    "llamadas": 3,
+    "entrada": 139587,
+    "salida": 5888,
+    "rondas": 6,
     "modelos": {
-     "opus": 2
+     "opus": 3
+    }
+   },
+   "elegir tema": {
+    "llamadas": 1,
+    "entrada": 14479,
+    "salida": 4001,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   },
+   "jurado de ganchos": {
+    "llamadas": 1,
+    "entrada": 11702,
+    "salida": 362,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   },
+   "cuerpo.dirigir": {
+    "llamadas": 1,
+    "entrada": 136438,
+    "salida": 7164,
+    "rondas": 17,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "cuerpo.escribir_guion": {
+    "llamadas": 1,
+    "entrada": 26155,
+    "salida": 5518,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 2,
+    "entrada": 97222,
+    "salida": 13428,
+    "rondas": 6,
+    "modelos": {
+     "sonnet": 2
+    }
+   },
+   "cuerpo.planear": {
+    "llamadas": 1,
+    "entrada": 19921,
+    "salida": 13369,
+    "rondas": 1,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "cuerpo.anatomia": {
+    "llamadas": 1,
+    "entrada": 189017,
+    "salida": 12702,
+    "rondas": 18,
+    "modelos": {
+     "opus": 1
     }
    }
   }
