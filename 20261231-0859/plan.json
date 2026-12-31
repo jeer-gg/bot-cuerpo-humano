@@ -1,0 +1,1042 @@
+{
+ "fps": 24,
+ "cuadros": 1482,
+ "tomas": [
+  {
+   "escena": "mesa",
+   "toma": "t1",
+   "inicio": 0,
+   "cuadros": 38,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "mesa",
+   "toma": "t2",
+   "inicio": 38,
+   "cuadros": 64,
+   "t0": 1.583,
+   "entrada": "golpe",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "ojo",
+   "toma": "t1",
+   "inicio": 102,
+   "cuadros": 35,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "nariz",
+   "toma": "t1",
+   "inicio": 137,
+   "cuadros": 48,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "viento"
+  },
+  {
+   "escena": "cerebro",
+   "toma": "t1",
+   "inicio": 185,
+   "cuadros": 53,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "campana",
+   "toma": "t1",
+   "inicio": 238,
+   "cuadros": 43,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "campana",
+   "toma": "t2",
+   "inicio": 281,
+   "cuadros": 73,
+   "t0": 1.792,
+   "entrada": "corte",
+   "sonido": "silencio"
+  },
+  {
+   "escena": "limones",
+   "toma": "t1",
+   "inicio": 354,
+   "cuadros": 54,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": ""
+  },
+  {
+   "escena": "ensayo",
+   "toma": "t1",
+   "inicio": 408,
+   "cuadros": 50,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "latido"
+  },
+  {
+   "escena": "experimento",
+   "toma": "t1",
+   "inicio": 458,
+   "cuadros": 22,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "experimento",
+   "toma": "t2",
+   "inicio": 480,
+   "cuadros": 81,
+   "t0": 0.917,
+   "entrada": "corte",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "comedor",
+   "toma": "t1",
+   "inicio": 561,
+   "cuadros": 34,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": ""
+  },
+  {
+   "escena": "comedor",
+   "toma": "t2",
+   "inicio": 595,
+   "cuadros": 52,
+   "t0": 1.417,
+   "entrada": "golpe",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "nervio",
+   "toma": "t1",
+   "inicio": 647,
+   "cuadros": 32,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "glandula",
+   "toma": "t1",
+   "inicio": 679,
+   "cuadros": 26,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "latido"
+  },
+  {
+   "escena": "glandula",
+   "toma": "t2",
+   "inicio": 705,
+   "cuadros": 60,
+   "t0": 1.083,
+   "entrada": "atravesar",
+   "sonido": "burbujas"
+  },
+  {
+   "escena": "hueco",
+   "toma": "t1",
+   "inicio": 765,
+   "cuadros": 29,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "hueco",
+   "toma": "t2",
+   "inicio": 794,
+   "cuadros": 118,
+   "t0": 1.208,
+   "entrada": "corte",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "berenjena",
+   "toma": "t1",
+   "inicio": 912,
+   "cuadros": 59,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "gota",
+   "toma": "t1",
+   "inicio": 971,
+   "cuadros": 41,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "gota",
+   "toma": "t2",
+   "inicio": 1012,
+   "cuadros": 42,
+   "t0": 1.708,
+   "entrada": "corte",
+   "sonido": "burbujas"
+  },
+  {
+   "escena": "tobogan",
+   "toma": "t1",
+   "inicio": 1054,
+   "cuadros": 32,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "viento"
+  },
+  {
+   "escena": "borde",
+   "toma": "t1",
+   "inicio": 1086,
+   "cuadros": 62,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "meta",
+   "toma": "t1",
+   "inicio": 1148,
+   "cuadros": 34,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "meta",
+   "toma": "t2",
+   "inicio": 1182,
+   "cuadros": 53,
+   "t0": 1.417,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "amigo",
+   "toma": "t1",
+   "inicio": 1235,
+   "cuadros": 46,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "silencio"
+  },
+  {
+   "escena": "aire",
+   "toma": "t1",
+   "inicio": 1281,
+   "cuadros": 38,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "mordisco",
+   "toma": "t1",
+   "inicio": 1319,
+   "cuadros": 24,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "almidon",
+   "toma": "t1",
+   "inicio": 1343,
+   "cuadros": 53,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "bucle",
+   "toma": "t1",
+   "inicio": 1396,
+   "cuadros": 40,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "latido"
+  },
+  {
+   "escena": "bucle",
+   "toma": "t2",
+   "inicio": 1436,
+   "cuadros": 46,
+   "t0": 1.667,
+   "entrada": "corte",
+   "sonido": "tictac"
+  }
+ ],
+ "escenas": {
+  "mesa": {
+   "id": "mesa",
+   "lugar": "Mesa de trattoria de noche, como una miniatura de lujo: mantel rojo tomate con trama de lino, plato de loza crema y lámpara baja de pantalla roja. Una mujer de unos 35 años, piel oliva, pelo castaño rojizo oscuro en coleta alta con flequillo recto y blusa crema de manga corta, está sentada de perfil. Ella misma sostiene la porción a 30 cm de su boca. La pizza llena un tercio del cuadro, con queso marfil brillante, salsa y borde tostado.",
+   "accion": "La porción avanza lentísima hacia la boca cerrada con un hilo de queso tenso hasta el plato. La mujer traga, el hilo se rompe y su mandíbula mastica aire antes de que llegue nada.",
+   "color": "Fondo rojo tomate desenfocado, luz de lámpara cálida lateral, vapor blanco a contraluz, piel real con brillo suave. Nada turquesa ni dorado.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm muy cerca, perfil exacto a la altura de la boca: porción a la izquierda, cara a la derecha y 30 cm de aire entre las dos. Avance mínimo hacia el hueco",
+     "pasa": "La porción ya se mueve hacia ella y gotea grasa. El hilo de queso se estira al límite, la mujer clava los ojos en la punta y la garganta le sube y baja al tragar",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 1.58,
+     "voz": "No muerdas todavía:"
+    },
+    "t2": {
+     "plano": "Primer plano de tres cuartos de boca y mandíbula, con la punta de la pizza desenfocada delante. La cámara sigue el latigazo del hilo hasta los labios",
+     "pasa": "El hilo de queso se parte y sus dos extremos se encogen a cámara lenta. Con los labios cerrados, la mandíbula da dos mordiscos al aire y ella se sorprende: levanta una ceja y se mira la boca",
+     "entrada": "golpe",
+     "sonido": "crujido",
+     "t0": 1.583,
+     "dura": 2.67,
+     "voz": "tu cerebro ya mordió esta pizza."
+    }
+   },
+   "anatomia": [
+    "Una sola mujer de perfil: un ojo visible, una nariz, coleta alta detrás y flequillo recto delante.",
+    "Ella misma sujeta la porción por el borde tostado, con cinco dedos en la mano; la punta mira a sus labios, a unos 30 cm.",
+    "La porción es un triángulo con un solo borde curvo tostado; de abajo arriba van masa, salsa roja y queso marfil.",
+    "Un único hilo de queso une la porción con el plato; cuelga en curva suave, se afina en el centro y se rompe por ahí.",
+    "La boca sigue cerrada y vacía: al masticar, la mandíbula baja y sube girando delante de la oreja, y el cráneo no se mueve.",
+    "Al tragar, el bulto de la garganta sube y vuelve a bajar una vez.",
+    "Error típico: porción flotando sin mano, dedos de más o queso que ya toca los labios."
+   ]
+  },
+  "ojo": {
+   "id": "ojo",
+   "lugar": "La cara de la misma mujer de coleta castaña rojiza, a tamaño de fachada. La piel oliva se vuelve cristal soplado desde la frente hasta la barbilla, con el flequillo de vidrio estriado. El ojo es una esfera de vidrio grueso con iris marrón y, detrás, un cordón translúcido hacia el interior.",
+   "accion": "La luz que rebota en el queso cruza el aire, entra por la pupila y sale por detrás del ojo convertida en un hilo de luz marfil.",
+   "color": "Fondo rojo tomate oscuro, cristal transparente con bordes cálidos, rayo marfil del color del queso.",
+   "ejemplo": "ojo",
+   "tomas": {
+    "t1": {
+     "plano": "60 mm de perfil: primero la cabeza entera y la pizza, luego la cámara viaja pegada al rayo de luz hasta meterse por la pupila",
+     "pasa": "Una onda convierte la piel en cristal. La luz del queso entra por la pupila, que se abre de golpe, y la imagen diminuta de la porción aparece del revés en el fondo del ojo. De ahí sale disparado un hilo marfil hacia atrás. La miniatura fija del perfil enciende su punto en el ojo",
+     "entrada": "corte",
+     "sonido": "brillo",
+     "t0": 0.0,
+     "dura": 1.46,
+     "voz": "Tus ojos ven el queso."
+    }
+   },
+   "anatomia": [
+    "El ojo es una esfera de unos 24 mm, con una córnea transparente algo abombada delante, iris marrón en anillo y pupila negra redonda en el centro.",
+    "La pupila es un agujero, no una bola; justo detrás está la lente, transparente y con forma de lenteja.",
+    "La luz entra recta por la pupila, cruza la lente y llega a la retina, la capa que tapiza el fondo.",
+    "Del fondo sale un solo nervio por ojo, como un cordón de unos 4 mm, algo desplazado hacia la nariz y no centrado.",
+    "El hilo marfil empieza en la retina: delante es luz, detrás es señal nerviosa.",
+    "Son reales el iris marrón, la pupila negra y el blanco del ojo; la piel de cristal y el hilo marfil son ilustración.",
+    "Error típico: luz que sale de la pupila hacia fuera, pupila descentrada o nervio pegado al iris."
+   ]
+  },
+  "nariz": {
+   "id": "nariz",
+   "lugar": "Interior de la nariz como una gruta alta y estrecha: suelo húmedo, tres repisas curvas de gelatina y un techo cubierto de pelillos blandos como un césped colgado boca abajo. La entrada es el agujero de la nariz, por donde se ve la pizza.",
+   "accion": "El vapor entra con la respiración, sube en remolino y sus moléculas se enganchan en el techo, que manda un segundo hilo de luz hacia arriba.",
+   "color": "Verde albahaca translúcido con luz que atraviesa las paredes, moléculas de olor rojo tomate y blanco, resplandor cálido por el agujero de entrada.",
+   "ejemplo": "pulmon",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 60 mm montada en una voluta de vapor: parte fuera, con la nariz de cristal entera, cruza el agujero y sube girando hasta el techo",
+     "pasa": "La nariz aspira y el vapor nos arrastra dentro. Las bolitas de olor rebotan en las repisas y se pegan a los pelillos del techo. Cada una que encaja hace temblar su pelillo, hasta que del techo brota un hilo de luz verde claro",
+     "entrada": "atravesar",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 2.0,
+     "voz": "Tu nariz atrapa el vapor."
+    }
+   },
+   "anatomia": [
+    "Es una de las dos fosas, alta y estrecha, separada de la otra por un tabique liso en el lado que da al centro de la cara.",
+    "Los tres cornetes salen solo de la pared exterior, uno sobre otro, y se curvan hacia abajo; el inferior es el más grande.",
+    "El agujero de la nariz queda delante y abajo; al fondo, detrás, la cavidad se abre hacia la garganta.",
+    "La zona que huele es un parche pequeño, de pocos centímetros cuadrados, solo en lo más alto del techo.",
+    "Sus pelillos son cilios finísimos y blandos bañados en moco, no pelos gruesos como los de la entrada.",
+    "El vapor entra desde delante, sube en remolino y solo unas pocas moléculas tocan el techo; de ahí salen fibras finas que atraviesan el hueso hacia arriba.",
+    "La mucosa real es rosa rojiza y brillante; el hilo de luz y las moléculas visibles son ilustración."
+   ]
+  },
+  "cerebro": {
+   "id": "cerebro",
+   "lugar": "Cabeza de cristal completa, con coleta y flequillo de vidrio, vista desde abajo y de perfil como una cúpula. Dentro cuelga el cerebro de gelatina berenjena, con pliegues gordos y brillantes como una fruta confitada.",
+   "accion": "Los dos hilos, el del ojo y el de la nariz, suben en paralelo y se clavan en el cerebro, que se enciende en dos zonas distintas.",
+   "color": "Violeta berenjena con luz interna, un hilo marfil y otro verde claro, cuello de cristal con reflejos rojos de la mesa.",
+   "ejemplo": "cerebro",
+   "tomas": {
+    "t1": {
+     "plano": "70 mm, contrapicado de perfil que sube junto a los dos hilos y termina rozando los pliegues",
+     "pasa": "El hilo marfil corre hacia la parte trasera del cerebro y el verde sube a la parte baja delantera. Tocan casi a la vez: la gelatina se hunde, rebota y dos manchas de luz se extienden por los pliegues. La miniatura enciende su punto en el cerebro",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 0.0,
+     "dura": 2.21,
+     "voz": "Dos señales suben al cerebro."
+    }
+   },
+   "anatomia": [
+    "El cerebro ocupa la parte alta del cráneo, por encima de los ojos y las orejas; no baja a la cara ni al cuello.",
+    "Tiene dos mitades separadas por un surco de delante atrás, pliegues gruesos, un cerebelo pequeño abajo y detrás, y un tronco que baja por el centro.",
+    "El hilo del ojo va hacia atrás por la base y termina en la zona de la nuca, el lóbulo occipital.",
+    "El hilo de la nariz es más corto: llega al bulbo olfatorio, bajo la frente, y sigue hacia la cara interna del lóbulo temporal.",
+    "Se encienden dos zonas separadas: una detrás, la de la vista, y otra abajo y delante, la del olfato.",
+    "El color real es beige rosado; el violeta berenjena, el cristal y las luces son ilustración.",
+    "Error típico: los dos hilos en el mismo punto, el cerebelo delante o los pliegues como tubos sueltos."
+   ]
+  },
+  "campana": {
+   "id": "campana",
+   "lugar": "La mesa vista de frente y simétrica, como un escenario: en el centro una campana de vidrio de pastelería, entera y con pomo redondo, y detrás la misma mujer de coleta castaña rojiza y blusa crema, con las manos en el regazo y la barbilla a ras del mantel.",
+   "accion": "La campana cae sobre la pizza y encierra el vapor. La mujer mira, espera y espera, y en su mandíbula de cristal solo asoma una gotita ridícula.",
+   "color": "Rojo tomate plano y teatral, luz cenital cálida, vidrio con reflejos nítidos. Solo un punto turquesa minúsculo en la boca.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm a ras de mantel, muy cerca de la pizza, con la cara de ella enorme detrás",
+     "pasa": "Ella estira el cuello hacia la porción con los ojos muy abiertos. Una campana de vidrio baja desde arriba y golpea el plato: el chorro de vapor choca con el cristal y se queda encerrado",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.79,
+     "voz": "Pero ver no basta."
+    },
+    "t2": {
+     "plano": "Plano fijo y frontal, simétrico, sin mover la cámara",
+     "pasa": "La pizza empaña su campana. La mujer la mira, parpadea una vez y ladea la cabeza. La mandíbula se le vuelve de cristal y deja ver el suelo de la boca casi seco: asoma una sola gotita turquesa, tiembla y se queda ahí. Ella suspira y el flequillo se le levanta",
+     "entrada": "corte",
+     "sonido": "silencio",
+     "t0": 1.792,
+     "dura": 3.04,
+     "voz": "Con la pizza bajo una campana, casi nada pasa."
+    }
+   },
+   "anatomia": [
+    "Hay una sola campana de vidrio, entera, con un pomo redondo arriba y el borde inferior apoyado en todo su contorno.",
+    "La pizza queda completa dentro, sin que el vidrio la corte ni la atraviese.",
+    "El vapor sube, choca con la cúpula y la empaña por dentro; fuera no hay vapor.",
+    "La mujer está detrás y centrada, con la barbilla a ras del mantel y las dos manos en el regazo, fuera de la vista.",
+    "La campana baja en vertical y se queda quieta; después solo se mueven los ojos de ella y la gotita.",
+    "La gotita asoma dentro de la boca, en el suelo bajo la lengua, no en la piel ni en la barbilla.",
+    "La mandíbula de cristal y la gota aislada son ilustración: en la realidad la boca siempre está algo húmeda."
+   ]
+  },
+  "limones": {
+   "id": "limones",
+   "lugar": "Barra de la trattoria con azulejo rojo tomate: una caja de plástico transparente con tapa, llena de limones enteros y uno partido por la mitad con la pulpa hacia fuera. La caja ocupa medio cuadro y la mujer aplasta la nariz contra la pared de plástico.",
+   "accion": "Ella huele y mira los limones a través del plástico sin que le pase nada en la boca.",
+   "color": "Rojo tomate de fondo, amarillo limón pálido y frío, plástico con brillos blancos, piel oliva cálida.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm desde dentro de la caja, entre dos limones, mirando la cara de ella pegada al plástico. Retroceso corto al final",
+     "pasa": "La nariz se aplasta contra la caja y deja un círculo de vaho. Da dos golpecitos con el dedo, el medio limón rueda y le enseña la pulpa. Ella abre la boca, se mira la lengua seca en el reflejo y se encoge de hombros",
+     "entrada": "barrido",
+     "sonido": "",
+     "t0": 0.0,
+     "dura": 2.25,
+     "voz": "Con limones tras plástico, tampoco."
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: No es cierto que no pase nada en la boca. El plástico cerrado bloquea el olor, pero ver un alimento ácido como el limón puede aumentar algo la saliva, y más si se imagina comerlo. Lo correcto es mostrar una respuesta pequeña, una gotita, no cero.",
+    "La caja es un prisma transparente con la tapa cerrada por todos sus lados y ocupa medio cuadro.",
+    "Los limones son ovalados, con un pezón en un extremo, piel amarilla con poros y tamaño de puño pequeño.",
+    "El limón partido enseña de 8 a 10 gajos en rueda, membranas blancas, corteza blanca fina y alguna semilla.",
+    "La nariz se aplasta por fuera contra el plástico, con una mancha plana de contacto y vaho alrededor.",
+    "Ningún olor visible cruza la pared: el plástico cerrado lo retiene.",
+    "El amarillo del limón es real; si se ve la mandíbula de cristal, es ilustración.",
+    "Error típico: nariz que atraviesa la caja, gajos desiguales como de naranja o tapa abierta."
+   ]
+  },
+  "ensayo": {
+   "id": "ensayo",
+   "lugar": "Rincón de la trattoria junto a una ventana empañada: la mujer de coleta castaña rojiza y blusa crema en primer plano, con la campana levantada en su propia mano y el vapor liberado envolviéndole la cara.",
+   "accion": "Levanta la campana, cierra los ojos y mastica aire. Con cada mordisco imaginado el cerebro violeta se enciende a través de su frente de cristal.",
+   "color": "Rojo tomate cálido fuera, vapor a contraluz, violeta berenjena que ilumina la frente desde dentro.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm muy cerca de la cara, tres cuartos, semicírculo lento desde la nariz hasta la sien",
+     "pasa": "El vapor escapa de la campana y le sube por la cara. Ella cierra los ojos, sonríe y muerde el aire. La frente se vuelve cristal y a cada cierre de mandíbula el cerebro da un fogonazo violeta más fuerte que el anterior",
+     "entrada": "corte",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 2.08,
+     "voz": "Ayuda mucho ensayar el bocado."
+    }
+   },
+   "anatomia": [
+    "Una mano de ella, con cinco dedos, sujeta la campana por el pomo, levantada y separada del plato.",
+    "El vapor sale de la pizza hacia arriba, le rodea la cara y entra por los dos agujeros de la nariz.",
+    "Los ojos están cerrados del todo y la boca, vacía: no hay pizza entre los dientes.",
+    "Al masticar solo se mueve la mandíbula, arriba y abajo con un leve giro lateral; el cráneo queda quieto.",
+    "El cerebro está detrás de la frente y por encima de las cejas, y se enciende a la vez que cada mordisco.",
+    "El violeta, el brillo y la frente de cristal son ilustración; el cerebro real es beige rosado.",
+    "Error típico: cerebro a la altura de la nariz, campana flotando o vapor que sale de la cabeza."
+   ]
+  },
+  "experimento": {
+   "id": "experimento",
+   "lugar": "Dos cabinas de madera roja gemelas, pegadas y partidas por un tabique en el centro del cuadro. En cada una está la misma mujer de coleta y blusa crema ante un plato de pizza idéntico, con la mandíbula de cristal y, bajo la barbilla, un vaso alto y transparente del mismo tamaño.",
+   "accion": "La de la izquierda solo mira la pizza y la de la derecha cierra los ojos e imagina que la come. Gotean a ritmos distintos y el vaso de la derecha sube más.",
+   "color": "Rojo tomate en dos tonos, luz de cena igual en los dos lados, saliva turquesa como único acento y brillo violeta solo en la frente derecha.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "50 mm frontal y simétrico, con las dos cabinas completas",
+     "pasa": "Las dos mujeres se sientan a la vez como en una prueba oficial y dos vasos vacíos encajan bajo sus barbillas. La izquierda abre mucho los ojos, la derecha los cierra",
+     "entrada": "golpe",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 0.92,
+     "voz": "En un experimento,"
+    },
+    "t2": {
+     "plano": "Avance bajo hacia los dos vasos, con las barbillas y las bocas dentro del cuadro. Al final queda a la altura de los niveles",
+     "pasa": "La derecha mastica aire, su frente se enciende violeta y las gotas turquesa caen seguidas. A la izquierda cae una, luego nada, luego otra. El vaso derecho queda claramente más lleno y la que miraba gira los ojos hacia él, ofendida",
+     "entrada": "corte",
+     "sonido": "liquido",
+     "t0": 0.917,
+     "dura": 3.38,
+     "voz": "imaginar comer dio más saliva que solo mirar."
+    }
+   },
+   "anatomia": [
+    "Dos cabinas iguales, con un solo tabique en el centro exacto, y en cada una la misma mujer, el mismo plato y el mismo vaso.",
+    "La única diferencia es la conducta: izquierda del cuadro, ojos abiertos; derecha del cuadro, ojos cerrados y mandíbula masticando aire.",
+    "Las dos pizzas siguen enteras y ninguna de las dos bocas toca comida.",
+    "La saliva cae del labio inferior al vaso que está justo debajo, en gotas transparentes.",
+    "Los dos vasos suben, pero el derecho gotea más seguido y acaba con el nivel más alto.",
+    "La diferencia debe ser clara pero moderada: el izquierdo nunca queda vacío ni el derecho rebosa.",
+    "Las cabinas, la mandíbula de cristal y los vasos altos son ilustración; en el estudio real se compara la cantidad de saliva recogida."
+   ]
+  },
+  "comedor": {
+   "id": "comedor",
+   "lugar": "Dentro del cráneo de cristal de la mujer, una trattoria diminuta tallada en gelatina de cerebro: mesa, lámpara y silla hechas de pliegues berenjena. Allí se sienta una figurita violeta maciza de ella misma, con la misma coleta y flequillo, y una pizza violeta.",
+   "accion": "La figurita muerde su pizza mental mientras la mujer real, fuera, mastica al mismo tiempo. El crujido suelta la orden, que cae por un agujero del suelo.",
+   "color": "Violeta berenjena en varios tonos, luz de lámpara malva que atraviesa la gelatina, un resquicio rojo tomate al otro lado del cráneo.",
+   "ejemplo": "cerebro",
+   "tomas": {
+    "t1": {
+     "plano": "70 mm: empieza en la cabeza de cristal de perfil con la boca cerrada y atraviesa la sien hasta descubrir el comedor en miniatura",
+     "pasa": "La mujer real espera con la pizza todavía lejos. Dentro de su cabeza, la figurita violeta ya la tiene en las manos y se la lleva a la boca. Las dos abren la mandíbula al mismo tiempo",
+     "entrada": "atravesar",
+     "sonido": "",
+     "t0": 0.0,
+     "dura": 1.42,
+     "voz": "Tu boca se prepara para lo que ya"
+    },
+    "t2": {
+     "plano": "Macro 90 mm a ras de la mesa violeta, muy cerca de la mordida. Cae con las migas hacia el suelo",
+     "pasa": "La figurita muerde y la corteza revienta en migas de luz. El golpe hace vibrar el comedor entero, las migas se juntan en una bola blanca intensa y esta se cuela por un agujero del suelo, hacia abajo",
+     "entrada": "golpe",
+     "sonido": "crujido",
+     "t0": 1.417,
+     "dura": 2.17,
+     "voz": "masticas en tu cabeza."
+    }
+   },
+   "anatomia": [
+    "La trattoria está dentro del cráneo, por encima de los ojos, y nada sobresale del cristal.",
+    "Mesa, lámpara y silla son del mismo tejido plegado que el cerebro, sin madera ni tela.",
+    "Hay una sola figurita, maciza y violeta, con la misma coleta y el mismo flequillo recto que la mujer.",
+    "La figurita muerde una pizza violeta; la mujer real mastica al mismo ritmo con la boca vacía.",
+    "La orden es una bola de luz que cae por un agujero del suelo hacia el tronco, abajo, en el centro y algo atrás.",
+    "Todo es metáfora: en el cerebro no hay ningún personaje, y el violeta tampoco es su color real.",
+    "Error típico: figurita de carne y hueso, dos figuritas o agujero que da a la boca."
+   ]
+  },
+  "nervio": {
+   "id": "nervio",
+   "lugar": "Caída vertical desde el tronco del cerebro, un tallo grueso de gelatina violeta, hasta un nervio fino que rodea por dentro la mandíbula de cristal como un cable de lámpara. Al fondo se ven los dientes, la lengua y el cuello de vidrio.",
+   "accion": "La bola de luz baja por el tallo, toma la curva del nervio y frena sobre la glándula.",
+   "color": "Violeta que se aclara hacia rosa salmón al bajar, bola blanca, cristal con reflejos rojos.",
+   "ejemplo": "neurona",
+   "tomas": {
+    "t1": {
+     "plano": "60 mm subida a la bola de luz, picado en caída libre con curva cerrada bajo la oreja, siempre con el perfil de cristal alrededor",
+     "pasa": "La orden se lanza por el tallo, salta a un cable fino, dobla junto a la oreja y corre bajo la mandíbula. Los dientes de cristal pasan a toda velocidad por un lado. El punto de la miniatura baja con ella",
+     "entrada": "corte",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 1.33,
+     "voz": "La orden baja por nervios hasta"
+    }
+   },
+   "anatomia": [
+    "El tallo es el tronco del cerebro: grueso como un pulgar, vertical, en la línea media y delante del cerebelo.",
+    "El nervio sale del lado del tronco, no de su punta, pasa por la zona del oído y baja por la cara interna de la mandíbula.",
+    "Es un cordón fino, de pocos milímetros, que pasa entre la mandíbula y la lengua, por debajo de las muelas.",
+    "Antes de la glándula hay un nudo pequeño, el ganglio submandibular, donde la señal hace relevo.",
+    "La bola de luz viaja en un solo sentido: del tronco, abajo y adelante, hasta la glándula.",
+    "El nervio real es blanco amarillento; el violeta, el cristal y la bola de luz son ilustración.",
+    "Error típico: nervio por fuera de la mandíbula, metido en los dientes o que nace en la médula del cuello."
+   ]
+  },
+  "glandula": {
+   "id": "glandula",
+   "lugar": "Bajo el ángulo de la mandíbula de cristal cuelga la glándula, del tamaño de una nuez, mullida y con lóbulos. De cerca es un racimo entero de uva con su tallo hueco: cada uva es una bola de células translúcidas con forma de cuña alrededor de un hueco central.",
+   "accion": "La orden toca la glándula, el racimo se despierta y una de las bolas se abre como media uva para enseñar que está vacía por dentro.",
+   "color": "Rosa salmón jugoso, contraluz que atraviesa las bolas, tallo rosa pálido. El violeta desaparece.",
+   "ejemplo": "celula",
+   "tomas": {
+    "t1": {
+     "plano": "80 mm: cuello y mandíbula de cristal completos, avance rápido hasta la glándula colgada debajo",
+     "pasa": "El nervio llega a la glándula y la bola de luz se reparte por sus puntas como una mano que agarra una fruta. La glándula da un respingo y se ilumina de rosa",
+     "entrada": "corte",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 1.08,
+     "voz": "tus glándulas:"
+    },
+    "t2": {
+     "plano": "Macro 100 mm con foco muy corto: recorre el racimo desde el tallo hasta la última uva y se detiene delante de ella",
+     "pasa": "Las bolas se hinchan una tras otra y el racimo entero se balancea en su tallo. La más cercana se abre en dos mitades y aparece su hueco central, seco y vacío, esperando",
+     "entrada": "atravesar",
+     "sonido": "burbujas",
+     "t0": 1.083,
+     "dura": 2.5,
+     "voz": "racimos de células, como uvas huecas."
+    }
+   },
+   "anatomia": [
+    "Hay dos glándulas submandibulares, una a cada lado, cada una bajo la mandíbula y justo delante de su ángulo.",
+    "Es del tamaño de una nuez, unos 3 o 4 cm, blanda, con lóbulos separados por surcos finos.",
+    "De cerca es un racimo: muchas bolas unidas por tallos huecos que se juntan en un solo conducto hacia delante.",
+    "Cada bola tiene una sola capa de células en cuña, con la punta hacia un hueco central pequeño.",
+    "La bola abierta enseña un corte limpio: pared gruesa de células, un núcleo en la base de cada una y hueco en el centro.",
+    "El color real es beige rosado o amarillento; el brillo y el tono de uva son ilustración.",
+    "Error típico: glándula en la mejilla o en el cuello bajo, bolas macizas o uvas sueltas sin tallo."
+   ]
+  },
+  "hueco": {
+   "id": "hueco",
+   "lugar": "Interior de una sola uva del racimo: una sala redonda del tamaño de una capilla con paredes de células gordas como gajos de gelatina. Cada gajo guarda un saquito plegado en su base, tiene puertas redondas hacia el centro y deja rendijas estrechas con sus vecinos.",
+   "accion": "El calcio inunda las células y abre las puertas, sale el cloruro, el sodio lo sigue por las rendijas y el agua va detrás hasta llenar el fondo del hueco.",
+   "color": "Rosa salmón a contraluz, calcio en chispas blancas perla, cloruro en canicas verde pálido, sodio en canicas lila. El agua entra transparente y se vuelve turquesa al juntarse.",
+   "ejemplo": "celula",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 100 mm dentro de un gajo, subiendo desde el saquito de la base hasta la puerta redonda",
+     "pasa": "El saquito se rasga y suelta miles de chispas perla. La nube de calcio sube por la célula, golpea las puertas que dan al hueco y estas se abren de par en par",
+     "entrada": "atravesar",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 1.21,
+     "voz": "Sube el calcio,"
+    },
+    "t2": {
+     "plano": "Toma única sin corte: la cámara sale por la puerta con las canicas, gira despacio por el centro del hueco y acaba a ras del fondo que se llena",
+     "pasa": "Las canicas verdes de cloruro salen en tromba por las puertas. Las lilas de sodio las persiguen colándose por las rendijas y se emparejan con ellas. Entonces las paredes empiezan a sudar: perlas de agua brotan por todas partes, corren hacia la sal, se unen y forman un charco turquesa que sube hasta la lente",
+     "entrada": "corte",
+     "sonido": "liquido",
+     "t0": 1.208,
+     "dura": 4.92,
+     "voz": "sale cloruro, el sodio sigue, y la sal arrastra el agua,"
+    }
+   },
+   "anatomia": [
+    "La sala es redonda y la forma una sola capa de células en cuña: anchas por fuera y estrechas hacia el hueco.",
+    "Cada célula tiene un núcleo redondo y un saquito plegado, el retículo, en la base, lejos del hueco.",
+    "El calcio sale del saquito y se reparte por dentro de la célula; no entra desde el hueco central.",
+    "Las puertas redondas están solo en la cara que da al hueco, y por ellas sale el cloruro.",
+    "El sodio pasa entre dos células vecinas, por las rendijas, nunca por las puertas del cloruro.",
+    "El agua llega la última, sobre todo a través de las células y en parte por las rendijas, y llena el hueco desde las paredes.",
+    "Los colores de los iones, las puertas visibles y el tamaño de capilla son ilustración; la saliva real es transparente."
+   ]
+  },
+  "berenjena": {
+   "id": "berenjena",
+   "lugar": "Tabla de madera de la cocina de la trattoria: una berenjena entera, tumbada, con su rabito verde, y delante dos rodajas gruesas de carne blanca. La mano de la mujer, piel oliva y manga crema, echa sal gorda desde arriba.",
+   "accion": "Los cristales de sal caen sobre la rodaja y sacan perlas de agua que se juntan y resbalan por el borde.",
+   "color": "Fondo rojo tomate, carne blanca marfil, piel morada casi negra, agua transparente con brillo cálido.",
+   "ejemplo": "mano",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 60 mm a ras de la rodaja, con la berenjena entera detrás. Cámara lenta y avance pegado a la superficie",
+     "pasa": "La sal gorda cae y rebota. Bajo cada cristal brota una perla de agua, las perlas se buscan y se funden, y una gota gruesa rueda hasta el borde y queda colgando con la misma forma que tendrá la siguiente",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 2.46,
+     "voz": "como la berenjena salada que suda."
+    }
+   },
+   "anatomia": [
+    "Hay una berenjena entera, tumbada, con piel morada casi negra y brillante, y cáliz y rabito verdes en un solo extremo.",
+    "Delante hay dos rodajas gruesas, redondas, con piel morada solo en el canto y carne blanca crema.",
+    "La carne es esponjosa, con semillas pequeñas y claras repartidas en arcos, sin hueco central.",
+    "La mano es una, con cinco dedos y manga crema corta en el brazo, y suelta la sal desde arriba.",
+    "Los cristales de sal son blancos, irregulares y de tamaño visible, y caen sobre la cara cortada.",
+    "El agua sale de la carne hacia la sal: primero perlas pequeñas, luego se juntan y resbalan por el borde.",
+    "Error típico: agua que cae desde arriba, gotas moradas o perlas que brotan de la piel sin cortar."
+   ]
+  },
+  "gota": {
+   "id": "gota",
+   "lugar": "El cuello del racimo, donde la uva hueca desemboca en el tallo: un embudo de gelatina con un reborde redondo como la boca de una botella. En la pared cuelgan bolsitas blandas y opacas, abultadas como ravioli.",
+   "accion": "La saliva asoma por el reborde y se redondea en la gota protagonista. Una bolsita se funde con la pared, se abre y deja caer dentro las tijeritas doradas.",
+   "color": "Rosa salmón con borde melocotón, gota turquesa brillante, y el dorado que aparece por primera vez en todo el video.",
+   "ejemplo": "celula",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 100 mm frontal al reborde, casi quieta, con el racimo translúcido detrás",
+     "pasa": "El turquesa rebosa, se estira, tiembla y se redondea en una gota perfecta que se sacude como un cachorro mojado. En su superficie se refleja el racimo entero",
+     "entrada": "corte",
+     "sonido": "brillo",
+     "t0": 0.0,
+     "dura": 1.71,
+     "voz": "Nace la gota."
+    },
+    "t2": {
+     "plano": "Contrapicado desde dentro de la gota, mirando la bolsita de la pared a través del agua",
+     "pasa": "La bolsita se pega a la pared, se abre como un ravioli y suelta unas tijeritas doradas. Caen girando, atraviesan la piel de la gota, flotan en su centro y se abren y cierran una vez, listas. La gota se hincha con orgullo",
+     "entrada": "corte",
+     "sonido": "burbujas",
+     "t0": 1.708,
+     "dura": 1.75,
+     "voz": "Lleva una pasajera:"
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: Las bolsitas con amilasa no cuelgan en el cuello ni en el tallo. Están dentro de las células que forman la uva, en el lado que mira al hueco, y se vacían dentro de ese hueco. La gota ya debe llegar al cuello con las tijeras a bordo.",
+    "La uva hueca se estrecha en un cuello que continúa en un tubo fino: es un solo hueco seguido, sin tapa.",
+    "El reborde es redondo y liso, y la gota asoma por él desde la uva hacia el tallo, nunca al revés.",
+    "Las bolsitas están dentro de las células de la uva, agrupadas en el lado que mira al hueco, y son redondas y opacas.",
+    "La bolsita toca la pared interna, se funde con ella, se abre hacia el hueco y vacía allí su contenido.",
+    "Tras abrirse, la bolsita queda unida a la pared; no cae entera ni flota en la gota.",
+    "La gota es transparente y algo viscosa; las tijeras doradas son ilustración de la amilasa, una proteína enrollada.",
+    "Error típico: tijeras que atraviesan la pared cerrada, bolsitas por fuera del racimo o gota que cuelga en el aire."
+   ]
+  },
+  "tobogan": {
+   "id": "tobogan",
+   "lugar": "El conducto de 5 cm bajo la lengua visto como un tobogán acuático cubierto: tubo de caramelo blando con anillos, peraltes y una película húmeda. A través de su pared se adivinan los dientes de cristal, grandes como edificios.",
+   "accion": "La gota se lanza cuesta adelante con las tijeras a bordo, derrapa en la curva y ve al fondo un círculo de luz granate.",
+   "color": "Melocotón translúcido con luz lateral que lo atraviesa, gota turquesa, tijeras doradas, salida granate al fondo.",
+   "ejemplo": "sangre",
+   "tomas": {
+    "t1": {
+     "plano": "60 mm pegada justo detrás de la gota, a ras del tubo, inclinándose con el peralte. Arranca viendo el conducto entero dentro de la mandíbula de cristal",
+     "pasa": "El racimo se contrae y empuja: la gota sale disparada, se aplasta en la curva, sube por la pared y casi vuelca. Las tijeras doradas se inclinan dentro como un piloto de trineo y apuntan a la salida",
+     "entrada": "golpe",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 1.33,
+     "voz": "la amilasa,"
+    }
+   },
+   "anatomia": [
+    "Es un tubo único de unos 5 cm de largo y 1,5 mm de ancho, cerrado en todo su contorno y con la pared húmeda.",
+    "Empieza en la glándula, atrás y abajo, dobla sobre el borde posterior del músculo del suelo de la boca y sigue adelante y algo hacia arriba.",
+    "Corre bajo la lengua, por dentro de la mandíbula, con los dientes inferiores hacia el lado de fuera y más arriba.",
+    "Termina en un único orificio estrecho junto al frenillo, detrás de los incisivos inferiores.",
+    "La gota avanza siempre hacia delante, empujada por la saliva que llega detrás, sin retroceder.",
+    "La pared real es rosada y casi lisa; los anillos de caramelo, los peraltes y las tijeras son ilustración.",
+    "Error típico: tubo que pasa por dentro de los dientes o del hueso, o que se abre en la garganta."
+   ]
+  },
+  "borde": {
+   "id": "borde",
+   "lugar": "El borde tostado de la porción a escala de acantilado, a solo 5 cm de los labios. La miga partida deja ver burbujas de pan con collares de almidón, cuentas blancas en fila, colgados de lado a lado. Detrás, la boca de la mujer con la mandíbula de cristal.",
+   "accion": "La pizza se adelanta en la carrera. Los collares de almidón tiemblan delante y, detrás, la gota corre dentro de la mandíbula con las tijeras abriéndose y cerrándose.",
+   "color": "Rojo tomate de fondo, miga marfil, cuentas blancas, corteza tostada marrón, y los únicos puntos turquesa y dorado dentro de la mandíbula.",
+   "ejemplo": "adn",
+   "tomas": {
+    "t1": {
+     "plano": "70 mm desde la miga hacia la cara: foco primero en los collares y paso de foco a la gota dentro de la mandíbula. La cámara avanza con la pizza",
+     "pasa": "La porción se acerca a los labios que empiezan a abrirse. Un collar de cuentas blancas se balancea en primer plano. Al otro lado, las tijeritas dan dos tijeretazos exactos en su dirección y una miga con tres cuentas se suelta y cae por delante",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 2.58,
+     "voz": "unas tijeras que cortan almidón."
+    }
+   },
+   "anatomia": [
+    "El borde de la pizza es dorado oscuro con manchas tostadas; la miga partida es crema y tiene burbujas de tamaños muy distintos.",
+    "Los collares son cadenas de cuentas iguales, unidas una a otra, y algunas se ramifican.",
+    "Las cuentas representan glucosas y son ilustración: el almidón real no se ve a simple vista.",
+    "La pizza está fuera de la boca, a unos 5 cm de los labios, y avanza hacia ellos.",
+    "La gota sigue dentro, bajo la lengua y detrás de los dientes de abajo; todavía no toca la pizza.",
+    "Las tijeras se abren y se cierran sin cortar ningún collar en esta escena.",
+    "Error típico: collares ya rotos, gota fuera de los labios o mandíbula de cristal con dientes de más."
+   ]
+  },
+  "meta": {
+   "id": "meta",
+   "lugar": "El suelo de la boca bajo la lengua levantada, como una cueva húmeda con una cortina vertical en medio, el frenillo, y a su pie un bultito con un agujero. Los dientes de abajo forman una muralla y, tras ellos, los labios se abren hacia la mesa.",
+   "accion": "La gota sale por el agujero junto al frenillo, crece en charco y llega a la muralla de dientes antes de que la punta de la pizza cruce los labios.",
+   "color": "Granate oscuro satinado, luz roja y cálida que entra por los labios, charco turquesa luminoso, tijeras doradas.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 60 mm a ras del suelo de la boca: entra por los labios de ella, pasa sobre los dientes y se planta ante el frenillo",
+     "pasa": "El bultito junto al frenillo se hincha, el agujero se abre y la gota turquesa salta fuera con las tijeras dentro. Detrás salen más gotas en fila y la lengua se levanta para dejarles sitio",
+     "entrada": "atravesar",
+     "sonido": "liquido",
+     "t0": 0.0,
+     "dura": 1.42,
+     "voz": "La gota brota bajo tu lengua"
+    },
+    "t2": {
+     "plano": "Contraplano a ras del charco mirando hacia fuera: dientes en silueta como línea de meta y la pizza enorme detrás. Cámara muy lenta",
+     "pasa": "El charco avanza y toca los dientes primero. La punta de la pizza sigue a un dedo de los labios y gotea queso fuera. Las tijeras se plantan en el centro, abiertas de par en par, y una onda recorre el charco como un aplauso",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 1.417,
+     "dura": 2.21,
+     "voz": "y gana la carrera."
+    }
+   },
+   "anatomia": [
+    "El frenillo es un único pliegue vertical y fino, en la línea media, que une la cara inferior de la lengua con el suelo de la boca.",
+    "A su pie hay dos bultitos, uno a la izquierda y otro a la derecha de la persona, cada uno con un orificio diminuto.",
+    "La gota sale por el orificio de un bultito, al lado del frenillo, y no del propio frenillo.",
+    "La lengua levantada queda arriba, con venas azuladas a los lados del frenillo; el suelo es rosa y brillante.",
+    "Los dientes inferiores forman un arco delante, con cuatro incisivos en el centro, y los labios quedan por fuera de ellos.",
+    "El charco crece desde el frenillo hacia delante y toca los dientes mientras la pizza sigue fuera de los labios.",
+    "Error típico: frenillo doble, un agujero grande en el centro o charco que viene de la garganta."
+   ]
+  },
+  "amigo": {
+   "id": "amigo",
+   "lugar": "El otro lado de la mesa, visto por encima del hombro de la mujer: silla vacía al lado, servilletas, y un amigo de unos 40 años, piel morena, barba corta y jersey gris, que asoma por el borde del cuadro.",
+   "accion": "Con los dientes de ella a punto de cerrarse, la mano del amigo pinza la porción por el borde y se la lleva.",
+   "color": "Rojo tomate con luz de lámpara, jersey gris neutro, vapor blanco que queda solo en el aire.",
+   "ejemplo": "mano",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm muy cerca, tres cuartos frontal de ella con la pizza en la boca. La cámara frena en seco y se queda quieta",
+     "pasa": "Ella va a cerrar los dientes. Una mano entra por la derecha, pinza la porción y la saca del cuadro dejando una estela de vapor. La mujer se queda con la boca abierta y los dedos sujetando nada, y solo sus ojos siguen la pizza",
+     "entrada": "golpe",
+     "sonido": "silencio",
+     "t0": 0.0,
+     "dura": 1.92,
+     "voz": "Un amigo roba la porción."
+    }
+   },
+   "anatomia": [
+    "Hay dos personas: ella de espaldas en primer plano, con la coleta visible, y él delante o al lado, con barba corta y jersey gris.",
+    "La mano que roba es de él: sale de una manga gris, tiene cinco dedos y pinza con el pulgar y el índice.",
+    "La pinza agarra el borde tostado, no la punta con queso.",
+    "La porción se aleja de la boca de ella hacia él; no se parte y sale sin marca de mordisco.",
+    "Los dientes de ella se cierran sobre aire y no tocan la masa ni los dedos.",
+    "La mano de él está unida a su brazo y su hombro en una línea continua.",
+    "Error típico: mano sin dueño, tres manos sobre la porción o porción duplicada."
+   ]
+  },
+  "aire": {
+   "id": "aire",
+   "lugar": "La boca abierta vista desde el fondo de la garganta, como un teatro vacío: arco del paladar, campanilla colgando arriba, lengua como patio y los labios como marco de la mesa, donde ya no hay pizza.",
+   "accion": "Las tijeritas saltan sobre el charco y cortan aire con toda seriedad, sin nada que cortar.",
+   "color": "Granate oscuro, rectángulo de luz rojo tomate al fondo, charco turquesa y tijeras doradas en silueta.",
+   "ejemplo": "esofago",
+   "tomas": {
+    "t1": {
+     "plano": "80 mm fijo desde la garganta, campanilla arriba en primer término desenfocado y tijeras centradas contra la luz de los labios",
+     "pasa": "Tijeretazo, nada. Tijeretazo, nada. Las tijeras se detienen, se inclinan hacia la salida como quien se asoma a buscar a alguien y una gotita se escurre por el labio de abajo",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 1.58,
+     "voz": "Las tijeras cortan aire."
+    }
+   },
+   "anatomia": [
+    "La cámara está en la garganta y mira hacia fuera: la derecha de ella queda a la derecha del cuadro.",
+    "Arriba está el paladar blando, en arco, con una sola campanilla colgando en el centro.",
+    "Abajo está el dorso de la lengua, ancho y rugoso; a los lados, un pliegue y una amígdala en cada lado.",
+    "Al fondo se ven los dientes por su cara de atrás, en arco arriba y en arco abajo, y tras ellos los labios abiertos y la mesa.",
+    "El charco de saliva está delante, tras los incisivos de abajo y a los lados de la lengua, y es transparente.",
+    "Las tijeras se abren y se cierran sin tocar nada: no hay pizza ni collares en la boca.",
+    "La mucosa rosa rojiza y húmeda es real; las tijeras doradas son ilustración."
+   ]
+  },
+  "mordisco": {
+   "id": "mordisco",
+   "lugar": "Encima de la mesa, en el hueco entre los dos amigos: las manos de ambos, la servilleta por los aires y la cara de la mujer de coleta castaña rojiza y blusa crema lanzada hacia delante.",
+   "accion": "Ella ya le ha arrancado la porción al amigo y le clava los dientes sin dejar de mirarlo.",
+   "color": "Rojo tomate encendido, queso marfil, chispas de migas tostadas, luz cálida lateral dura.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "35 mm pegada a la porción, viajando con ella desde la mano del amigo hasta los dientes",
+     "pasa": "La mano de ella tira, los dedos del amigo resbalan del borde y la porción vuela a su boca. Los dientes se cierran, la corteza cruje y las migas saltan hacia la lente. Al fondo, el amigo se queda con los dedos vacíos",
+     "entrada": "barrido",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 1.0,
+     "voz": "Muerdes, y las"
+    }
+   },
+   "anatomia": [
+    "Hay una sola porción, ahora en la mano de ella, y las manos de él quedan vacías.",
+    "Se ven como máximo cuatro manos, cada una con cinco dedos y unida a su manga: crema la de ella, gris la de él.",
+    "Los dientes de arriba y de abajo se clavan en la punta, y los incisivos hunden el queso y la masa.",
+    "La mandíbula baja y sube; el maxilar de arriba se mueve solo con toda la cabeza.",
+    "Los ojos de ella miran a él, no a la pizza.",
+    "La servilleta vuela sin tocar nada y con pliegues de tela blanda.",
+    "Error típico: porción mordida por el borde, dientes que atraviesan los labios o dos porciones."
+   ]
+  },
+  "almidon": {
+   "id": "almidon",
+   "lugar": "Dentro del bocado, a escala de molécula: una cueva de miga empapada donde los collares de almidón cruzan como guirnaldas de cuentas blancas gordas. Al fondo se abre un tubo granate que baja hacia el estómago.",
+   "accion": "La saliva inunda la miga, las tijeras cortan los collares en trocitos y todo se desliza garganta abajo sin que dejen de cortar.",
+   "color": "Marfil y granate, ola turquesa translúcida, cuentas blancas brillantes, tijeras doradas en el centro.",
+   "ejemplo": "adn",
+   "tomas": {
+    "t1": {
+     "plano": "Macro 100 mm: la cámara entra entre dos muelas que se cierran, sigue a las tijeras collar a collar y cae con ellas por el tubo",
+     "pasa": "La ola turquesa revienta en la miga con las tijeras en la cresta. Primer tijeretazo: el collar estalla en trozos de dos y tres cuentas. Segundo, tercero, lluvia de cuentas. La lengua empuja y el bocado cae por el tubo con las tijeras todavía cortando",
+     "entrada": "atravesar",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 2.21,
+     "voz": "tijeras cortan el almidón."
+    }
+   },
+   "anatomia": [
+    "La miga es una esponja crema de paredes finas y huecos irregulares, ya empapada y brillante.",
+    "Los collares son cadenas de cuentas blancas iguales, unas rectas y otras ramificadas.",
+    "Las tijeras cortan la unión entre dos cuentas por el medio de la cadena; ninguna cuenta se parte.",
+    "Tras el corte quedan trozos cortos, muchos de dos o tres cuentas, y casi ninguna suelta.",
+    "El bocado baja por el esófago, un tubo blando que está detrás de la tráquea y se aprieta en ondas hacia abajo.",
+    "Las tijeras viajan dentro del bocado y siguen cortando hasta que el ácido del estómago las frena.",
+    "Las cuentas, las tijeras y el granate intenso son ilustración; el esófago real es rosa pálido."
+   ]
+  },
+  "bucle": {
+   "id": "bucle",
+   "lugar": "La misma mesa de mantel rojo tomate un minuto después: plato de loza con migas, servilleta arrugada y la mujer de unos 35 años, piel oliva, coleta castaña rojiza y blusa crema, con una mancha de tomate en la comisura. Una pizza entera, a la que ya le falta un trozo, humea al borde.",
+   "accion": "Ella levanta otra porción, su cabeza de cristal enseña a la figurita violeta mordiendo primero y el cuadro acaba idéntico al del inicio.",
+   "color": "Rojo tomate, vapor a contraluz, destello violeta berenjena en la cabeza que se apaga hasta volver a la piel real.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "50 mm de perfil, desde el plato vacío hasta la cabeza, siguiendo la mano que sube la porción",
+     "pasa": "Se limpia la comisura, mira de reojo la pizza y separa otra porción con el queso estirándose. Antes de acercarla, su cabeza se vuelve cristal y la figurita violeta de dentro ya le ha dado un mordisco",
+     "entrada": "corte",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 1.67,
+     "voz": "El primer mordisco lo"
+    },
+    "t2": {
+     "plano": "35 mm, perfil exacto y mismo encuadre del primer fotograma: porción a la izquierda, cara a la derecha y 30 cm de aire",
+     "pasa": "La cabeza vuelve a ser de piel. La porción humeante queda a 30 cm con el hilo de queso tenso, empieza a avanzar y ella traga saliva con la boca cerrada: el cuadro enlaza sin salto con el inicio",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 1.667,
+     "dura": 1.92,
+     "voz": "dio tu cerebro."
+    }
+   },
+   "anatomia": [
+    "La mujer y el lugar son los mismos: blusa crema, coleta alta, flequillo recto, mantel rojo tomate y lámpara baja.",
+    "Hay una sola mancha de tomate, en una comisura, y siempre en el mismo lado.",
+    "A la pizza le falta un trozo en forma de cuña, y la porción levantada encaja en ese hueco.",
+    "La figurita violeta está dentro del cráneo, por encima de los ojos, y muerde antes que la mujer.",
+    "La mujer aún tiene la boca cerrada y vacía cuando muerde la figurita.",
+    "El último cuadro repite el primero: perfil, porción a unos 30 cm de la boca y un hilo de queso hasta el plato.",
+    "La cabeza de cristal y la figurita son ilustración; la mancha y las migas desaparecen o quedan ocultas antes del cierre."
+   ]
+  }
+ },
+ "vision": "IDEA: Una porción de pizza tarda una eternidad en recorrer los últimos 30 cm hasta la boca de una mujer, y todo el video ocurre en ese trayecto en cámara muy lenta. Mientras el queso se estira fuera, dentro de su cabeza de cristal una gota tiene que nacer, llenarse, bajar por un tobogán de 5 cm y llegar a la boca antes que el bocado.\nPROTAGONISTA: Una gota de saliva turquesa que lleva dentro una sola pasajera: la enzima amilasa, unas tijeritas doradas siempre iguales. Quiere llegar antes que la pizza y tener algo que cortar. Su rival es la porción, que se acerca un poco más cada vez que volvemos a la mesa.\nTONO: Carrera absurda contada con total seriedad: suspense de final deportiva, ternura por la gota y humor seco. Frases cortas y habladas, sin tono de clase.\nLOOK: Trattoria de noche convertida en miniatura de lujo. Fuera: mantel rojo tomate, lámpara cálida baja, queso brillante, vapor a contraluz y piel real con luz de cena. Dentro: cristal soplado y tejidos translúcidos y jugosos, como gelatina y caramelo, con luz que los atraviesa. Cada lugar tiene un solo color de fondo: mesa rojo tomate, nariz verde albahaca, cerebro violeta berenjena, glándula rosa salmón, conducto melocotón, boca granate oscuro. El turquesa se reserva para la saliva y el dorado para la enzima; ningún otro objeto usa esos colores. Lente macro de 60 a 100 mm con poca profundidad de campo dentro, y 35 mm muy cerca de la cara fuera. Cada entrada empieza con la cabeza de cristal de perfil reconocible, y una miniatura fija de ese perfil con un punto encendido indica dónde estamos. Cámara lenta, siempre hacia delante. Nada de fondo negro con neón, esqueletos ni copias fantasma.\nSORPRESA: Hacia el segundo 16, la campana de vidrio rompe lo que todos creen: con solo ver la pizza, la boca apenas responde. Hacia el segundo 24 llega el giro: ayuda mucho que el cerebro ensaye el bocado. En un experimento, imaginar que comían les hizo salivar más que solo mirar la misma comida. Tu boca no se prepara para lo que ves, sino para lo que ya estás comiendo en tu cabeza.\nFINAL: La gota gana, las tijeras se abren, la boca se abre… y la mano de un amigo entra en cuadro y se lleva la porción. Silencio, ella con la boca abierta y las tijeritas doradas cortando el aire. Ella le quita la porción de vuelta y muerde: el collar de almidón estalla en trozos y las tijeras siguen trabajando camino del estómago. Último plano: en la mesa aparece otra porción humeante a 30 cm de su boca y ella vuelve a tragar saliva, el mismo encuadre del inicio, para cerrar en bucle. Frase de cierre: «El primer mordisco lo dio tu cerebro».\nRITMO: Arranque inmediato con la porción acercándose y la voz antes del primer segundo. Del 0 al 14, planos de 2 a 2,5 s. Del 14 al 24, la prueba de la campana respira con un plano fijo casi cómico de unos 4 s. Del 24 al 34, ráfaga descendente de cerebro, tronco y glándula, con planos de 1,5 a 2 s. Del 34 al 42, el plano más largo y bello: la sal atrae el agua y nace la gota, unos 5 s sin corte. Del 42 al 50, tobogán a toda velocidad, alternando con la pizza cada vez más cerca. Del 50 al 56, frenazo y silencio cuando el amigo roba la porción. Del 56 al 64, mordisco, cortes de las tijeras y bucle. La mesa vuelve cada 8 a 10 s para no perder nunca a la persona.",
+ "color_texto": "#FFF1D6",
+ "pesos": {
+  "mesa": 3.3,
+  "ojo": 7.4,
+  "nariz": 3.7,
+  "cerebro": 3.7,
+  "campana": 4.65,
+  "limones": 5.7,
+  "ensayo": 8.2,
+  "experimento": 6.15,
+  "comedor": 4.8,
+  "nervio": 3.9,
+  "glandula": 3.3,
+  "hueco": 4.55,
+  "berenjena": 3.7,
+  "gota": 4.6,
+  "tobogan": 4.9,
+  "borde": 5.6,
+  "meta": 4.55,
+  "amigo": 3.7,
+  "aire": 5.0,
+  "mordisco": 3.9,
+  "almidon": 3.6,
+  "bucle": 4.85
+ },
+ "textos": [
+  {
+   "t0": 2.2,
+   "t1": 4.21,
+   "texto": "Ya mordió"
+  },
+  {
+   "t0": 7.82,
+   "t1": 9.870000000000001,
+   "texto": "Dos señales al cerebro"
+  },
+  {
+   "t0": 10.04,
+   "t1": 12.639999999999999,
+   "texto": "Ver no basta"
+  },
+  {
+   "t0": 17.486,
+   "t1": 19.083333333333332,
+   "texto": "Tu cerebro ensaya"
+  },
+  {
+   "t0": 29.366,
+   "t1": 31.839,
+   "texto": "Racimos como uvas"
+  },
+  {
+   "t0": 36.549,
+   "t1": 38.0,
+   "texto": "La sal arrastra agua"
+  },
+  {
+   "t0": 45.449000000000005,
+   "t1": 47.79900000000001,
+   "texto": "Tijeras que cortan"
+  },
+  {
+   "t0": 47.949,
+   "t1": 50.549,
+   "texto": "La gota gana"
+  },
+  {
+   "t0": 51.589,
+   "t1": 53.375,
+   "texto": "¡Le roban la pizza!"
+  },
+  {
+   "t0": 58.15,
+   "t1": 60.75,
+   "texto": "El primer mordisco"
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "fps": 24,
+ "cuadros": 1058,
+ "tomas": [
+  {
+   "escena": "globo",
+   "toma": "t1",
+   "inicio": 0,
+   "cuadros": 39,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "globo",
+   "toma": "t2",
+   "inicio": 39,
+   "cuadros": 52,
+   "t0": 1.625,
+   "entrada": "atravesar",
+   "sonido": ""
+  },
+  {
+   "escena": "canal",
+   "toma": "t1",
+   "inicio": 91,
+   "cuadros": 36,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "viento"
+  },
+  {
+   "escena": "pelitos",
+   "toma": "t1",
+   "inicio": 127,
+   "cuadros": 66,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "burbujas"
+  },
+  {
+   "escena": "nervio",
+   "toma": "t1",
+   "inicio": 193,
+   "cuadros": 52,
+   "t0": 0.0,
+   "entrada": "destello",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "atajo",
+   "toma": "t1",
+   "inicio": 245,
+   "cuadros": 45,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "atajo",
+   "toma": "t2",
+   "inicio": 290,
+   "cuadros": 43,
+   "t0": 1.875,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "parpado",
+   "toma": "t1",
+   "inicio": 333,
+   "cuadros": 97,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "silencio"
+  },
+  {
+   "escena": "hombros",
+   "toma": "t1",
+   "inicio": 430,
+   "cuadros": 61,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "alarma",
+   "toma": "t1",
+   "inicio": 491,
+   "cuadros": 86,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "alarma",
+   "toma": "t2",
+   "inicio": 577,
+   "cuadros": 61,
+   "t0": 3.583,
+   "entrada": "corte",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "rinones",
+   "toma": "t1",
+   "inicio": 638,
+   "cuadros": 76,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": "chispa"
+  },
+  {
+   "escena": "torrente",
+   "toma": "t1",
+   "inicio": 714,
+   "cuadros": 51,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "latidos",
+   "toma": "t1",
+   "inicio": 765,
+   "cuadros": 34,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "latido"
+  },
+  {
+   "escena": "pupila",
+   "toma": "t1",
+   "inicio": 799,
+   "cuadros": 35,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "bronquio",
+   "toma": "t1",
+   "inicio": 834,
+   "cuadros": 77,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "viento"
+  },
+  {
+   "escena": "listo",
+   "toma": "t1",
+   "inicio": 911,
+   "cuadros": 84,
+   "t0": 0.0,
+   "entrada": "destello",
+   "sonido": "latido"
+  },
+  {
+   "escena": "final",
+   "toma": "t1",
+   "inicio": 995,
+   "cuadros": 63,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "silencio"
+  }
+ ],
+ "escenas": {
+  "globo": {
+   "id": "globo",
+   "lugar": "globo",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.62,
+     "voz": "¡Pum! Antes de que sepas"
+    },
+    "t2": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "",
+     "t0": 1.625,
+     "dura": 2.17,
+     "voz": "qué fue, tu cuerpo ya reaccionó."
+    }
+   }
+  },
+  "canal": {
+   "id": "canal",
+   "lugar": "canal",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 1.5,
+     "voz": "El ruido entra por el oído y"
+    }
+   }
+  },
+  "pelitos": {
+   "id": "pelitos",
+   "lugar": "pelitos",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "burbujas",
+     "t0": 0.0,
+     "dura": 2.75,
+     "voz": "sacude miles de pelitos microscópicos."
+    }
+   }
+  },
+  "nervio": {
+   "id": "nervio",
+   "lugar": "nervio",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "destello",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 2.17,
+     "voz": "Ellos lanzan una chispa eléctrica,"
+    }
+   }
+  },
+  "atajo": {
+   "id": "atajo",
+   "lugar": "atajo",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 1.88,
+     "voz": "y no espera a que pienses: toma"
+    },
+    "t2": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 1.875,
+     "dura": 1.79,
+     "voz": "un atajo por el tronco del cerebro."
+    }
+   }
+  },
+  "parpado": {
+   "id": "parpado",
+   "lugar": "parpado",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "silencio",
+     "t0": 0.0,
+     "dura": 4.04,
+     "voz": "En unas cuarenta milésimas de segundo, ya cerraste los ojos."
+    }
+   }
+  },
+  "hombros": {
+   "id": "hombros",
+   "lugar": "hombros",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "barrido",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 2.54,
+     "voz": "Y tus hombros suben para proteger el cuello."
+    }
+   }
+  },
+  "alarma": {
+   "id": "alarma",
+   "lugar": "alarma",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 3.58,
+     "voz": "Mientras tanto suena la alarma grande: la amígdala,"
+    },
+    "t2": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "brillo",
+     "t0": 3.583,
+     "dura": 2.54,
+     "voz": "una almendra escondida en tu cerebro."
+    }
+   }
+  },
+  "rinones": {
+   "id": "rinones",
+   "lugar": "rinones",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "barrido",
+     "sonido": "chispa",
+     "t0": 0.0,
+     "dura": 3.17,
+     "voz": "Su aviso baja hasta dos glándulas sentadas sobre tus riñones, y"
+    }
+   }
+  },
+  "torrente": {
+   "id": "torrente",
+   "lugar": "torrente",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "liquido",
+     "t0": 0.0,
+     "dura": 2.12,
+     "voz": "ellas sueltan adrenalina en tu sangre."
+    }
+   }
+  },
+  "latidos": {
+   "id": "latidos",
+   "lugar": "latidos",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "golpe",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 1.42,
+     "voz": "El corazón se acelera."
+    }
+   }
+  },
+  "pupila": {
+   "id": "pupila",
+   "lugar": "pupila",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.46,
+     "voz": "Las pupilas se abren."
+    }
+   }
+  },
+  "bronquio": {
+   "id": "bronquio",
+   "lugar": "bronquio",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "atravesar",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 3.21,
+     "voz": "Y tus bronquios se ensanchan para tragar más aire."
+    }
+   }
+  },
+  "listo": {
+   "id": "listo",
+   "lugar": "listo",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "destello",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 3.5,
+     "voz": "Tu cuerpo entero, listo para pelear o escapar."
+    }
+   }
+  },
+  "final": {
+   "id": "final",
+   "lugar": "final",
+   "accion": "",
+   "tomas": {
+    "t1": {
+     "plano": "",
+     "pasa": "",
+     "entrada": "corte",
+     "sonido": "silencio",
+     "t0": 0.0,
+     "dura": 2.62,
+     "voz": "Todo eso por un globo."
+    }
+   }
+  }
+ },
+ "pesos": {
+  "globo": 3.6,
+  "canal": 8.4,
+  "pelitos": 2.5,
+  "nervio": 3,
+  "atajo": 3,
+  "parpado": 4.4,
+  "hombros": 2.6,
+  "alarma": 2,
+  "rinones": 1.7,
+  "torrente": 5.2,
+  "latidos": 2,
+  "pupila": 2.8,
+  "bronquio": 7.5,
+  "listo": 3,
+  "final": 3.3
+ },
+ "color_texto": "#FFD84A",
+ "textos": [
+  {
+   "t0": 2.12,
+   "t1": 3.77,
+   "texto": "TU CUERPO YA REACCIONÓ"
+  },
+  {
+   "t0": 6.140000000000001,
+   "t1": 8.01,
+   "texto": "PELITOS MICROSCÓPICOS"
+  },
+  {
+   "t0": 11.96,
+   "t1": 13.86,
+   "texto": "TOMA UN ATAJO"
+  },
+  {
+   "t0": 14.25,
+   "t1": 16.85,
+   "texto": "CUARENTA MILÉSIMAS"
+  },
+  {
+   "t0": 22.810000000000002,
+   "t1": 25.410000000000004,
+   "texto": "LA AMÍGDALA"
+  },
+  {
+   "t0": 29.91,
+   "t1": 31.86,
+   "texto": "SUELTAN ADRENALINA"
+  },
+  {
+   "t0": 31.89,
+   "t1": 34.49,
+   "texto": "EL CORAZÓN SE ACELERA"
+  },
+  {
+   "t0": 39.43,
+   "t1": 41.419999999999995,
+   "texto": "PELEAR O ESCAPAR"
+  },
+  {
+   "t0": 41.77,
+   "t1": 42.970000000000006,
+   "texto": "POR UN GLOBO"
+  }
+ ]
+}

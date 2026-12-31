@@ -1,0 +1,1125 @@
+{
+ "fps": 24,
+ "cuadros": 1476,
+ "tomas": [
+  {
+   "escena": "compuerta",
+   "toma": "t1",
+   "inicio": 0,
+   "cuadros": 63,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "compuerta",
+   "toma": "t2",
+   "inicio": 63,
+   "cuadros": 56,
+   "t0": 2.625,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "entrevista",
+   "toma": "t1",
+   "inicio": 119,
+   "cuadros": 58,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "entrevista",
+   "toma": "t2",
+   "inicio": 177,
+   "cuadros": 42,
+   "t0": 2.417,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "timbre",
+   "toma": "t1",
+   "inicio": 219,
+   "cuadros": 40,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "reloj",
+   "toma": "t1",
+   "inicio": 259,
+   "cuadros": 68,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "trasloslabios",
+   "toma": "t1",
+   "inicio": 327,
+   "cuadros": 35,
+   "t0": 0.0,
+   "entrada": "atravesar",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "trasloslabios",
+   "toma": "t2",
+   "inicio": 362,
+   "cuadros": 20,
+   "t0": 1.458,
+   "entrada": "corte",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "trasloslabios",
+   "toma": "t3",
+   "inicio": 382,
+   "cuadros": 54,
+   "t0": 2.292,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "puentemandibula",
+   "toma": "t1",
+   "inicio": 436,
+   "cuadros": 50,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "herradura",
+   "toma": "t1",
+   "inicio": 486,
+   "cuadros": 33,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "herradura",
+   "toma": "t2",
+   "inicio": 519,
+   "cuadros": 39,
+   "t0": 1.375,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "gargantatubo",
+   "toma": "t1",
+   "inicio": 558,
+   "cuadros": 65,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "gargantatubo",
+   "toma": "t2",
+   "inicio": 623,
+   "cuadros": 73,
+   "t0": 2.708,
+   "entrada": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "bocanada",
+   "toma": "t1",
+   "inicio": 696,
+   "cuadros": 51,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "viento"
+  },
+  {
+   "escena": "pechocima",
+   "toma": "t1",
+   "inicio": 747,
+   "cuadros": 26,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "viento"
+  },
+  {
+   "escena": "pechocima",
+   "toma": "t2",
+   "inicio": 773,
+   "cuadros": 31,
+   "t0": 1.083,
+   "entrada": "corte",
+   "sonido": "silencio"
+  },
+  {
+   "escena": "cartel",
+   "toma": "t1",
+   "inicio": 804,
+   "cuadros": 32,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "mascarilla",
+   "toma": "t1",
+   "inicio": 836,
+   "cuadros": 31,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": "viento"
+  },
+  {
+   "escena": "mascarilla",
+   "toma": "t2",
+   "inicio": 867,
+   "cuadros": 40,
+   "t0": 1.292,
+   "entrada": "corte",
+   "sonido": ""
+  },
+  {
+   "escena": "llegalacopia",
+   "toma": "t1",
+   "inicio": 907,
+   "cuadros": 33,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "llegalacopia",
+   "toma": "t2",
+   "inicio": 940,
+   "cuadros": 31,
+   "t0": 1.375,
+   "entrada": "corte",
+   "sonido": "viento"
+  },
+  {
+   "escena": "doscorrientes",
+   "toma": "t1",
+   "inicio": 971,
+   "cuadros": 116,
+   "t0": 0.0,
+   "entrada": "destello",
+   "sonido": "silencio"
+  },
+  {
+   "escena": "resonancia",
+   "toma": "t1",
+   "inicio": 1087,
+   "cuadros": 27,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "latido"
+  },
+  {
+   "escena": "resonancia",
+   "toma": "t2",
+   "inicio": 1114,
+   "cuadros": 50,
+   "t0": 1.125,
+   "entrada": "corte",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "viacarotida",
+   "toma": "t1",
+   "inicio": 1164,
+   "cuadros": 23,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "latido"
+  },
+  {
+   "escena": "viacarotida",
+   "toma": "t2",
+   "inicio": 1187,
+   "cuadros": 34,
+   "t0": 0.958,
+   "entrada": "corte",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "sinconfirmar",
+   "toma": "t1",
+   "inicio": 1221,
+   "cuadros": 46,
+   "t0": 0.0,
+   "entrada": "golpe",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "gafas",
+   "toma": "t1",
+   "inicio": 1267,
+   "cuadros": 33,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "subida"
+  },
+  {
+   "escena": "contagiado",
+   "toma": "t1",
+   "inicio": 1300,
+   "cuadros": 21,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "tictac"
+  },
+  {
+   "escena": "contagiado",
+   "toma": "t2",
+   "inicio": 1321,
+   "cuadros": 41,
+   "t0": 0.875,
+   "entrada": "corte",
+   "sonido": "crujido"
+  },
+  {
+   "escena": "triunfo",
+   "toma": "t1",
+   "inicio": 1362,
+   "cuadros": 23,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "brillo"
+  },
+  {
+   "escena": "archivo",
+   "toma": "t1",
+   "inicio": 1385,
+   "cuadros": 32,
+   "t0": 0.0,
+   "entrada": "barrido",
+   "sonido": "golpe"
+  },
+  {
+   "escena": "contagioenbucle",
+   "toma": "t1",
+   "inicio": 1417,
+   "cuadros": 19,
+   "t0": 0.0,
+   "entrada": "corte",
+   "sonido": "liquido"
+  },
+  {
+   "escena": "contagioenbucle",
+   "toma": "t2",
+   "inicio": 1436,
+   "cuadros": 40,
+   "t0": 0.792,
+   "entrada": "corte",
+   "sonido": "viento"
+  }
+ ],
+ "escenas": {
+  "compuerta": {
+   "id": "compuerta",
+   "lugar": "La cara de Vera a tamaño de fachada, frontal y simétrica: mujer de unos 38 años, piel trigueña con pecas, pelo castaño oscuro en moño bajo con raya al medio, pendientes de perla, traje burdeos y blusa crema. Toda la cabeza es de vidrio soplado grueso, con mandíbula y dientes de porcelana mate y una lengua de goma satinada rosa ladrillo que llena la boca. Detrás, pared lisa amarillo mantequilla.",
+   "accion": "La boca abierta de par en par se cierra de golpe. Los labios sellan, las mejillas se hinchan y, detrás del cristal, la lengua se escapa hacia atrás a tirones sin que los labios cedan.",
+   "color": "Amarillo mantequilla de fondo, burdeos abajo, lengua rosa ladrillo como punto más saturado. Luz suave de ventana a las 4 de la tarde desde la izquierda, bordes de vidrio brillantes y polvo flotando.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "50 mm frontal, la boca abierta en O llena el encuadre en el fotograma 0; retroceso rápido hasta tener la cara entera",
+     "pasa": "La boca de cristal abierta al máximo se cierra como una compuerta. Los labios se aprietan hasta arrugarse, las mejillas se inflan, los ojos se humedecen y la cabeza tiembla.",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 2.62,
+     "voz": "Si aprietas los labios,"
+    },
+    "t2": {
+     "plano": "Perfil exacto a la altura de la boca, cabeza entera de cristal, avance corto hacia la lengua",
+     "pasa": "La lengua rosa ladrillo da tres tirones hacia la garganta y deja un hueco vacío tras los dientes. Los labios siguen sellados y una ceja sube de pánico.",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 2.625,
+     "dura": 2.33,
+     "voz": "tu lengua igual se echa atrás."
+    }
+   },
+   "anatomia": [
+    "Cabeza frontal y simétrica: frente arriba, ojos a media altura, boca en el tercio inferior y mentón abajo; el lado derecho de Vera queda a la izquierda de la imagen.",
+    "Dos arcadas de porcelana en forma de U, superior fija al cráneo y inferior en la mandíbula, con 14 a 16 dientes cada una; en cada mitad, desde el centro: 2 incisivos, 1 canino, 2 premolares y 2 o 3 molares.",
+    "Los incisivos centrales superiores son los más anchos y, al cerrar, los superiores tapan un poco por delante a los inferiores.",
+    "Una sola lengua, ancha y con surco central suave, unida al suelo de la boca y al hioides; la punta queda libre detrás de los incisivos inferiores.",
+    "Al cerrar solo sube la mandíbula; el cráneo y los dientes superiores no bajan. Después la lengua se retira hacia la garganta y algo hacia abajo, con los labios sellados.",
+    "Color real: lengua rosa, dientes marfil y labios rosados. Vidrio, porcelana mate y rosa ladrillo son solo ilustración.",
+    "Error típico: dientes de más o iguales entre sí, dos lenguas, lengua que sale entre los labios o maxilar superior que se mueve."
+   ]
+  },
+  "entrevista": {
+   "id": "entrevista",
+   "lugar": "Sala de entrevistas retro, simétrica como una casa de muñecas: paredes amarillo mantequilla, moqueta verde oliva, escritorio de nogal en el centro, ventana alta con persiana y un cartel enmarcado al fondo. Vera, de carne y hueso, con traje burdeos y moño bajo, frente al entrevistador: hombre de unos 60 años, piel clara, calvo, bigote canoso, gafas redondas, chaleco verde botella y corbata mostaza.",
+   "accion": "Vera responde con una sonrisa perfecta hasta que el bostezo le sube por dentro: se le ensanchan las aletas de la nariz, se le tensa el cuello y se le congela la sonrisa.",
+   "color": "Amarillo mantequilla, verde oliva y burdeos, con haces de luz cálida de la ventana y motas de polvo.",
+   "ejemplo": "cuerpo",
+   "tomas": {
+    "t1": {
+     "plano": "General frontal y simétrico a la altura de la mesa, los dos personajes de perfil a cada lado, avance lento",
+     "pasa": "El entrevistador levanta el currículum y pregunta. Vera, muy recta, asiente con las manos cruzadas y una sonrisa impecable.",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 2.42,
+     "voz": "Vera, en plena entrevista,"
+    },
+    "t2": {
+     "plano": "Primer plano frontal de Vera, 50 mm, con la cámara subiendo del cuello a los ojos",
+     "pasa": "El cuello se tensa, las aletas de la nariz se abren, los ojos crecen y la sonrisa queda clavada mientras la barbilla empieza a bajar sola.",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 2.417,
+     "dura": 1.75,
+     "voz": "siente que viene uno."
+    }
+   },
+   "anatomia": [
+    "Dos personas completas, cada una con una cabeza, dos brazos y cinco dedos por mano; Vera y el entrevistador están frente a frente con el escritorio entre ambos.",
+    "Vera tiene dos aletas nasales, una a cada lado del tabique, que se ensanchan hacia fuera a la vez y vuelven a su sitio.",
+    "En su cuello se marcan dos cordones, los esternocleidomastoideos, desde detrás de cada oreja hasta el esternón, formando una V abierta hacia arriba.",
+    "La sonrisa sube las comisuras hacia los pómulos y entrecierra los ojos; al congelarse, la boca queda fija y los ojos dejan de acompañarla.",
+    "Piel, pecas, pelo y bigote tienen colores reales; aquí no hay vidrio ni órganos visibles.",
+    "Error típico: boca ya abierta, una sola aleta que se mueve, tendones solo en un lado o manos con dedos de más."
+   ]
+  },
+  "timbre": {
+   "id": "timbre",
+   "lugar": "La superficie del escritorio a ras de madera: un timbre cromado de recepción del tamaño de una cúpula, pulido como un espejo, junto a un lápiz mordido y una taza oliva. En su curva se refleja la cara deformada de Vera.",
+   "accion": "Vera aprieta los labios con todas sus fuerzas y el reflejo curvo convierte su esfuerzo en una caricatura con mejillas enormes. Su mano agarra el lápiz y lo dobla.",
+   "color": "Nogal cálido, cromo con reflejos amarillos y burdeos, brillo de ventana alargado en la cúpula.",
+   "ejemplo": "mano",
+   "tomas": {
+    "t1": {
+     "plano": "Macro a ras de mesa, timbre centrado, avance suave hacia el reflejo",
+     "pasa": "En el cromo, los labios de Vera se aprietan hasta desaparecer y las mejillas se inflan como globos. En primer término, su mano dobla el lápiz hasta que cruje.",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 1.67,
+     "voz": "Aprieta los labios."
+    }
+   },
+   "anatomia": [
+    "El timbre es una cúpula convexa cromada con un pulsador arriba en el centro y una base abajo, apoyada en la madera.",
+    "El reflejo de Vera está derecho, no invertido: frente arriba y mentón abajo, más pequeño que ella y comprimido hacia los bordes.",
+    "La zona central del reflejo se ve más grande: nariz, labios y mejillas dominan, y las orejas quedan diminutas en el borde.",
+    "Labios apretados en una sola línea, sin dientes visibles, con mejillas abultadas por igual a ambos lados.",
+    "La mano tiene cinco dedos: cuatro rodean el lápiz por un lado y el pulgar se opone por el otro; el lápiz se curva donde empuja el pulgar.",
+    "Los colores de piel y ropa son reales; la caricatura es solo efecto óptico, la cara real no se deforma así.",
+    "Error típico: reflejo boca abajo, plano como un espejo de pared, o mano con seis dedos."
+   ]
+  },
+  "reloj": {
+   "id": "reloj",
+   "lugar": "Un gran reloj de pared retro, redondo, de esfera crema y marco de nogal, con una única aguja burdeos y marcas grandes de segundos. Cuelga sobre la cabeza de Vera; abajo asoman su moño y sus ojos, que miran hacia arriba.",
+   "accion": "La aguja barre la esfera y pinta tras de sí una cuña lila que se detiene entre el 6 y el 7. Los ojos de Vera la siguen con angustia.",
+   "color": "Pared amarillo mantequilla, esfera crema, cuña lila luminosa y sombra diagonal de la persiana.",
+   "ejemplo": "ojo",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal simétrico, reloj en los dos tercios superiores y los ojos de Vera en el borde inferior; avance mínimo",
+     "pasa": "La aguja salta segundo a segundo y rellena la cuña lila hasta «6,5 s». Con cada salto, los ojos de Vera se abren más.",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 2.83,
+     "voz": "Dura unos seis segundos y medio."
+    }
+   },
+   "anatomia": [
+    "Esfera redonda con una sola aguja que nace en el centro exacto y gira en sentido horario desde arriba.",
+    "La esfera cuenta 12 segundos por vuelta: 12 marcas iguales, con el 12 arriba, el 3 a la derecha de la imagen, el 6 abajo y el 9 a la izquierda.",
+    "La cuña lila empieza en el 12, va siempre detrás de la aguja y se detiene pasado el 6, antes del 7: algo más de media esfera.",
+    "Representa la duración media de un bostezo, unos 6 segundos; los hay más cortos y más largos.",
+    "Los dos ojos de Vera miran arriba a la vez: los iris suben, se ve más blanco por debajo y ambos apuntan al mismo punto.",
+    "La cuña lila es solo ilustración; los ojos y el pelo llevan su color real.",
+    "Error típico: dos agujas, giro antihorario, números desordenados o esfera de 60 segundos donde la cuña marcaría más de 30."
+   ]
+  },
+  "trasloslabios": {
+   "id": "trasloslabios",
+   "lugar": "La boca cerrada de Vera por dentro, como una sala baja abovedada: paladar de vidrio con crestas, arcada de dientes de porcelana, labios sellados al frente como un telón y la lengua de goma rosa ladrillo como una alfombra gruesa. A través del vidrio se reconocen la nariz, los pendientes de perla y el cuello burdeos.",
+   "accion": "La cara se vuelve de cristal, la lengua se recoge hacia la garganta y ni los labios ni la mano que Vera se pone delante consiguen pararla.",
+   "color": "Fondo melocotón, lengua rosa ladrillo, porcelana blanca y luz cálida que atraviesa los labios. Mini silueta en la esquina con la boca encendida.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "Tres cuartos de la cabeza, la cámara avanza y atraviesa la mejilla",
+     "pasa": "Una ola de vidrio recorre la piel de Vera desde la mejilla, el amarillo de la sala vira a melocotón y entramos en su boca cerrada.",
+     "entrada": "atravesar",
+     "sonido": "brillo",
+     "t0": 0.0,
+     "dura": 1.46,
+     "voz": "Ya es tarde: dentro,"
+    },
+    "t2": {
+     "plano": "Macro de 100 mm desde detrás de los dientes, a ras de lengua, retrocediendo con ella",
+     "pasa": "La punta de la lengua se despega de los dientes y toda la masa se pliega hacia la garganta, como una alfombra de la que alguien tira.",
+     "entrada": "corte",
+     "sonido": "liquido",
+     "t0": 1.458,
+     "dura": 0.83,
+     "voz": "la lengua se echa atrás,"
+    },
+    "t3": {
+     "plano": "Frontal de la cara de cristal, media distancia corta, fija y con un leve temblor",
+     "pasa": "Vera se tapa la boca con la mano y aprieta. Detrás de los dedos y los labios de cristal, la lengua da otro tirón hacia atrás y los hombros se rinden.",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 2.292,
+     "dura": 2.25,
+     "voz": "aunque intentes frenarlo."
+    }
+   },
+   "anatomia": [
+    "Techo: paladar duro delante, con crestas transversales cortas a ambos lados de una línea central, y paladar blando liso detrás, con una sola úvula colgando en el centro.",
+    "Suelo: una sola lengua que ocupa casi todo el ancho, con la punta delante y la base atrás, unida al hioides.",
+    "Los dientes superiores forman una herradura abierta hacia la garganta; los labios quedan por delante de los dientes, nunca por detrás.",
+    "La nariz queda encima del paladar y la garganta detrás de la lengua; el cuello burdeos queda abajo.",
+    "La lengua se desplaza hacia atrás y algo hacia abajo; labios y mano siguen quietos y la mandíbula apenas baja.",
+    "Color real: mucosa rosa húmeda y lengua rosada con superficie aterciopelada. Vidrio y rosa ladrillo son solo ilustración.",
+    "Error típico: crestas también en el paladar blando, lengua despegada del suelo, dos úvulas o lengua que avanza hacia los labios."
+   ]
+  },
+  "puentemandibula": {
+   "id": "puentemandibula",
+   "lugar": "El lateral de la cabeza de cristal de Vera, a tamaño de edificio: cráneo de porcelana mate, mandíbula articulada delante de la oreja como una bisagra gigante y músculos de goma rosa ladrillo tensos de arriba abajo. El moño de vidrio y el pendiente de perla sirven de referencia.",
+   "accion": "Los labios se despegan por fin y la mandíbula gira en su bisagra, desliza un poco hacia delante y baja como un puente levadizo.",
+   "color": "Transición de melocotón en la cara a verde menta en el cuello, porcelana clara, músculos rosa ladrillo y luz lateral suave.",
+   "ejemplo": "hueso",
+   "tomas": {
+    "t1": {
+     "plano": "Perfil exacto en contrapicado; la cámara baja pegada a la barbilla, montada en la mandíbula",
+     "pasa": "La bisagra junto a la oreja gira, los labios se separan con un chasquido y la mandíbula de porcelana desciende entera mientras los músculos se estiran como gomas.",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 2.08,
+     "voz": "La mandíbula baja"
+    }
+   },
+   "anatomia": [
+    "La mandíbula es una sola pieza en L por cada lado: cuerpo horizontal con dientes y rama vertical que sube hasta delante de la oreja.",
+    "La rama termina arriba en dos salientes: el cóndilo, detrás, que forma la articulación, y la apófisis coronoides, delante, donde se ancla el temporal.",
+    "La articulación está justo delante del conducto del oído, con un pequeño disco entre el cóndilo y la fosa del hueso temporal.",
+    "Dos músculos de cierre visibles: el temporal, en abanico sobre la sien, y el masetero, rectangular, del pómulo al ángulo de la mandíbula. Al abrir se estiran y alargan, no se acortan.",
+    "Movimiento: el cóndilo rota y a la vez se desliza hacia delante y un poco hacia abajo; el mentón baja y va ligeramente hacia atrás.",
+    "Color real: hueso marfil y músculo rojo oscuro. Porcelana, goma rosa ladrillo y vidrio son solo ilustración.",
+    "Error típico: bisagra detrás o debajo de la oreja, cráneo que se levanta, mandíbula que baja recta sin girar o que se desencaja."
+   ]
+  },
+  "herradura": {
+   "id": "herradura",
+   "lugar": "El cuello de cristal de Vera visto de frente, como una columna ancha entre la barbilla y el cuello de la blusa crema. Dentro, suspendido de cintas de goma rosa ladrillo, flota el hioides: un huesito blanco en U, justo encima de la laringe perlada.",
+   "accion": "La mandíbula tira de las cintas, las cintas tiran del huesito y todo el conjunto, con la laringe, baja como un ascensor. Una herradura real se coloca al lado y revela que comparten la forma.",
+   "color": "Fondo verde menta, hueso blanco porcelana, cintas rosa ladrillo y solapas burdeos en el borde inferior. Mini silueta con el cuello encendido.",
+   "ejemplo": "hueso",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal del cuello completo, de la barbilla a las solapas; la cámara baja al mismo ritmo que el hueso",
+     "pasa": "Las cintas se tensan una tras otra y arrastran el hioides y la laringe hacia abajo por el centro del cuello.",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 0.0,
+     "dura": 1.38,
+     "voz": "y arrastra el hioides,"
+    },
+    "t2": {
+     "plano": "Macro de 100 mm, media órbita alrededor del huesito, con la barbilla de cristal desenfocada arriba",
+     "pasa": "El hueso en U gira hacia cámara y una herradura de hierro entera entra a su lado en la misma postura: las dos curvas coinciden y chocan con un tintineo.",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 1.375,
+     "dura": 1.62,
+     "voz": "un huesito en forma de herradura."
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: La mandíbula no es la que tira del hioides hacia abajo: los músculos que los unen tiran de él hacia arriba y hacia delante. Lo bajan los músculos infrahioideos, situados debajo, que van a la laringe, el esternón y la escápula. Las cintas inferiores deben acortarse y arrastrar hacia abajo el hioides y la laringe mientras la mandíbula se abre.",
+    "El hioides es un solo hueso en U, con la abertura hacia atrás: un cuerpo central delante, dos astas mayores largas hacia atrás y dos astas menores pequeñas hacia arriba.",
+    "Visto de frente se ve sobre todo el cuerpo como una barra curva; la forma de herradura solo se reconoce desde arriba o en tres cuartos.",
+    "Está bajo la mandíbula y encima del cartílago tiroides, a la altura de la vértebra C3 aproximadamente, y no se articula con ningún otro hueso.",
+    "Cuelga de músculos y ligamentos: por arriba lo unen a mandíbula, lengua y base del cráneo; por abajo, a laringe, esternón y escápula.",
+    "Mide unos 4 cm de ancho, menos que la mandíbula y similar a la laringe; la herradura real es mucho mayor y solo se compara la forma.",
+    "Hioides y laringe bajan juntos, sin separarse; los músculos de debajo, entre hioides, laringe y esternón, se acortan.",
+    "Color real: hueso marfil, músculos rojos y cartílago blanco azulado. Las cintas rosa ladrillo y la laringe perlada son ilustración. Error típico: U abierta hacia delante, hioides pegado a la mandíbula o a la columna, o dibujado bajo la laringe."
+   ]
+  },
+  "gargantatubo": {
+   "id": "gargantatubo",
+   "lugar": "El conducto de la garganta de Vera cortado a lo largo dentro del cuello de cristal: un tubo blando de goma melocotón con anillos musculares, estrecho como una pajita, que baja desde el fondo de la lengua hasta la laringe. La mandíbula de cristal abierta cierra el cuadro por arriba.",
+   "accion": "Al bajar el hioides, las paredes se separan y el tubo se ensancha de golpe hasta tener entre tres y cuatro veces su sección. Una pajita y una manguera de aspiradora miden el cambio.",
+   "color": "Melocotón luminoso, anillos rosa ladrillo, pajita de rayas crema y burdeos, y manguera verde oliva.",
+   "ejemplo": "esofago",
+   "tomas": {
+    "t1": {
+     "plano": "Corte lateral del cuello, tubo vertical en el centro, avance hacia él",
+     "pasa": "Las paredes pegadas se despegan de arriba abajo y el conducto se infla en tres pulsos, empujando los anillos hacia fuera.",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 0.0,
+     "dura": 2.71,
+     "voz": "La garganta se ensancha tres o cuatro veces:"
+    },
+    "t2": {
+     "plano": "Desde arriba, mirando la abertura redonda entre los dientes de porcelana; cámara fija que luego cae hacia dentro",
+     "pasa": "Una pajita de rayas entra justa en el hueco estrecho. El hueco se dilata, la pajita baila suelta y cae, y en su lugar encaja una manguera de aspiradora entera.",
+     "entrada": "corte",
+     "sonido": "golpe",
+     "t0": 2.708,
+     "dura": 3.04,
+     "voz": "de pajita a tubo de aspiradora."
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: Lo que crece unas 3 o 4 veces es el diámetro, no la sección, según las revisiones publicadas. Si el tubo fuera redondo, la sección aumentaría unas 9 a 16 veces. Conviene decir «tres o cuatro veces más ancho». Además, el ensanchamiento no se debe solo al descenso del hioides: también cuentan la retirada de la lengua, la apertura de la mandíbula y el descenso de la laringe.",
+    "Tubo muscular único en el centro del cuello, detrás de la nariz, la boca y la laringe, y delante de la columna.",
+    "Tres tramos de arriba abajo: nasofaringe tras la nariz, orofaringe tras la lengua y laringofaringe tras la laringe.",
+    "La pared muscular rodea por detrás y por los lados; por delante el tubo está abierto hacia nariz, boca y laringe, así que los anillos son en C y no cerrados.",
+    "Abajo se divide en dos: la laringe y la tráquea delante, el esófago detrás. La epiglotis es una sola lámina en forma de hoja, detrás de la base de la lengua.",
+    "Al ensancharse, el diámetro llega a unas 3 o 4 veces el de reposo: la lengua se aparta hacia delante y abajo respecto a la pared, y la laringe baja.",
+    "Color real: mucosa rosa húmeda y músculo rojo. Melocotón, pajita y manguera son solo ilustración.",
+    "Error típico: anillos de cartílago como los de la tráquea, tubo por detrás de la columna, esófago delante de la tráquea o tubo que se alarga sin ensancharse."
+   ]
+  },
+  "bocanada": {
+   "id": "bocanada",
+   "lugar": "El espacio de aire delante de la boca abierta de Vera, a escala de cielo: su cara de cristal es un acantilado con una cueva redonda en medio, y las motas de polvo de la sala flotan como planetas dorados.",
+   "accion": "El aire se convierte en un río blanco perla que gira, arrastra el polvo y un pósit del escritorio y se precipita dentro de la boca.",
+   "color": "Amarillo mantequilla en los bordes que pasa a melocotón dentro de la boca, corriente blanco perla brillante y contraluz de ventana.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "Subjetiva montada en la corriente: arranca a dos metros de la cara y acelera hasta cruzar los dientes",
+     "pasa": "La corriente perla se enrosca, succiona el polvo y un pósit amarillo y atraviesa los labios. El pósit se queda pegado a la nariz de Vera y el aire sigue garganta abajo.",
+     "entrada": "corte",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 2.12,
+     "voz": "Entra una bocanada enorme"
+    }
+   },
+   "anatomia": [
+    "Una sola boca ovalada, más alta que ancha, con los labios como borde, dientes arriba y abajo y la lengua baja en el fondo.",
+    "La nariz queda encima de la boca con dos orificios; el mentón queda abajo y descendido.",
+    "El aire va de fuera hacia dentro: el chorro se estrecha al acercarse a los labios y sigue hacia la garganta.",
+    "El aire entra sobre todo por la boca, y también puede entrar algo por la nariz.",
+    "El pósit no pasa de los labios: acaba pegado en la nariz, fuera de la boca.",
+    "El aire real es transparente; el blanco perla, el remolino marcado y el polvo dorado gigante son solo ilustración.",
+    "Error típico: corriente que sale de la boca, polvo que se aleja de la cara o aire que entra por los ojos u oídos."
+   ]
+  },
+  "pechocima": {
+   "id": "pechocima",
+   "lugar": "El torso de cristal de Vera sentada, con el borde de la chaqueta burdeos translúcido: costillas de porcelana como una jaula, dos pulmones de vidrio fino, músculos intercostales de goma rosa ladrillo y el diafragma como una cúpula ancha debajo.",
+   "accion": "El diafragma se aplana, las costillas se abren y los pulmones se llenan de perla hasta el tope. Todo se detiene en la cima del bostezo.",
+   "color": "Verde menta muy pálido con centro blanco perla, músculos rosa ladrillo y halo cálido. En la cima, la luz de ventana recorta la silueta.",
+   "ejemplo": "pulmon",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal del torso entero, la cámara desciende siguiendo el aire desde el cuello hasta el diafragma",
+     "pasa": "La perla se bifurca y llena los dos pulmones. El diafragma baja como un émbolo, las costillas se separan y un botón de la chaqueta sale disparado.",
+     "entrada": "corte",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 1.08,
+     "voz": "y el pecho se"
+    },
+    "t2": {
+     "plano": "Contrapicado heroico desde el pecho hinchado hacia la cara, cámara lenta casi inmóvil",
+     "pasa": "Cima: boca abierta al límite, ojos cerrados con fuerza y cuello estirado. Una lágrima de vidrio rueda despacio por la mejilla y se queda colgando.",
+     "entrada": "corte",
+     "sonido": "silencio",
+     "t0": 1.083,
+     "dura": 1.29,
+     "voz": "llena."
+    }
+   },
+   "anatomia": [
+    "Caja de 12 pares de costillas: 7 superiores unidas al esternón por cartílago propio, 3 que se unen al cartílago de la anterior y 2 flotantes cortas atrás.",
+    "Dos pulmones: el derecho de Vera, a la izquierda de la imagen, con 3 lóbulos; el izquierdo, con 2 lóbulos y una muesca para el corazón.",
+    "La tráquea baja por el centro y se divide en dos bronquios, uno por pulmón; los vértices pulmonares asoman algo por encima de las clavículas.",
+    "El diafragma es una lámina bajo los pulmones con dos cúpulas, algo más alta la derecha de Vera, unida al borde inferior de las costillas.",
+    "Al inspirar el diafragma baja y se aplana, las costillas suben y se abren hacia los lados, y el esternón avanza; los intercostales ocupan los huecos entre costillas.",
+    "Color real: pulmón rosado grisáceo y esponjoso, músculo rojo y hueso marfil. Vidrio, perla y goma son solo ilustración.",
+    "Error típico: diafragma que sube al inspirar, pulmones idénticos, pulmones que llegan al abdomen o costillas que se separan del esternón."
+   ]
+  },
+  "cartel": {
+   "id": "cartel",
+   "lugar": "La pared del fondo de la sala con zócalo de nogal, un perchero y un cartel esmaltado grande de letras burdeos: «FALTA OXÍGENO». Cuelga de un solo clavo sobre una planta de oficina.",
+   "accion": "El clavo cede, el cartel gira, cae y se estampa contra la moqueta aplastando la planta.",
+   "color": "Pared amarillo mantequilla con el rectángulo más claro que deja el cartel, letras burdeos, moqueta oliva y nube de polvo dorado.",
+   "ejemplo": "cuerpo",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal simétrico; la cámara cae a la vez que el cartel y rebota con él",
+     "pasa": "El cartel se descuelga de un lado, se balancea un instante y se desploma. La planta queda doblada y el polvo llena el cuadro.",
+     "entrada": "golpe",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.33,
+     "voz": "¿Falta oxígeno?"
+    }
+   },
+   "anatomia": [
+    "Un solo cartel rectangular con el texto exacto «FALTA OXÍGENO», con tilde en la I, en letras burdeos legibles.",
+    "Cuelga de un único clavo arriba; la planta está justo debajo, sobre la moqueta.",
+    "Secuencia: el clavo cede, el cartel gira sobre ese punto, cae hacia abajo y aplasta la planta.",
+    "No aparece ningún órgano; todo es decorado y el cartel es una metáfora de una idea falsa que se cae.",
+    "El oxígeno puro no reduce los bostezos en los experimentos, así que el cartel debe quedar en el suelo y no volver a la pared.",
+    "Error típico: «OXIGENO» sin tilde, letras deformadas, dos clavos o cartel que cae hacia arriba o atraviesa el suelo."
+   ]
+  },
+  "mascarilla": {
+   "id": "mascarilla",
+   "lugar": "Un rincón de la sala convertido en puesto de pruebas: bombona alta esmaltada en crema con el rótulo «O2 100 %», válvula de latón, tubo transparente y una mascarilla sobre la cara de Vera, sentada con su traje burdeos y su moño bajo ya algo despeinado.",
+   "accion": "La válvula se abre y el oxígeno puro recorre el tubo hasta la mascarilla. Vera espera curada y, aun así, vuelve a bostezar dentro de ella.",
+   "color": "Amarillo mantequilla, latón brillante, aire blanco perla dentro del tubo, burdeos y vaho en la mascarilla.",
+   "ejemplo": "pulmon",
+   "tomas": {
+    "t1": {
+     "plano": "Primer plano de la bombona y recorrido lateral rápido a lo largo del tubo transparente",
+     "pasa": "Una mano gira la válvula, la aguja del manómetro salta y un chorro denso de perlas corre por el tubo hacia la cara de Vera.",
+     "entrada": "barrido",
+     "sonido": "viento",
+     "t0": 0.0,
+     "dura": 1.29,
+     "voz": "Con oxígeno puro,"
+    },
+    "t2": {
+     "plano": "Primerísimo plano frontal de la cara con la mascarilla puesta",
+     "pasa": "Vera levanta el pulgar, convencida. La mandíbula se le cae otra vez, el bostezo empaña la mascarilla y el pulgar baja lentamente.",
+     "entrada": "corte",
+     "sonido": "",
+     "t0": 1.292,
+     "dura": 1.67,
+     "voz": "bostezaban igual."
+    }
+   },
+   "anatomia": [
+    "Una sola mascarilla que cubre nariz y boca, desde el puente nasal hasta el mentón, sujeta con una cinta detrás de la cabeza; los ojos quedan libres.",
+    "Conexión continua en este orden: bombona, válvula de latón, un tubo transparente y mascarilla.",
+    "El oxígeno va de la bombona hacia la cara, nunca al revés.",
+    "Rótulo exacto «O2 100 %», con el 2 pequeño abajo si se dibuja como fórmula.",
+    "Durante el bostezo la mandíbula baja dentro de la mascarilla, los ojos se entrecierran y el plástico puede empañarse al espirar.",
+    "El oxígeno real es gas incoloro; cualquier brillo dentro del tubo es solo ilustración.",
+    "Error típico: tubo suelto, mascarilla sobre los ojos o solo en el mentón, o Vera curada y sin bostezar."
+   ]
+  },
+  "llegalacopia": {
+   "id": "llegalacopia",
+   "lugar": "La puerta de cristal esmerilado de la oficina y, delante, dos sillas de nogal idénticas colocadas en espejo. En una espera Vera de burdeos; por la puerta entra la Copia: misma cara, pecas, moño y pendientes, pero con traje gris.",
+   "accion": "La Copia entra, se sienta con el mismo gesto que Vera y las dos abren la boca a la vez, como en un espejo.",
+   "color": "Amarillo mantequilla con burdeos a la izquierda y gris perla a la derecha; contraluz blanco de la puerta.",
+   "ejemplo": "cuerpo",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal de la puerta, a la altura de los ojos",
+     "pasa": "La puerta se abre y la Copia de traje gris asoma la cabeza, se ajusta el mismo pendiente que Vera y señala su propio pecho hinchado.",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 0.0,
+     "dura": 1.38,
+     "voz": "¿Solo respirar hondo?"
+    },
+    "t2": {
+     "plano": "Plano medio frontal y simétrico de las dos sentadas, avance lento hacia el centro",
+     "pasa": "Las gemelas se miran, giran al frente y abren la boca exactamente igual. Un hilo de perla entra en cada una y no hay forma de distinguirlas salvo por el traje.",
+     "entrada": "corte",
+     "sonido": "viento",
+     "t0": 1.375,
+     "dura": 1.29,
+     "voz": "La Copia lo hace:"
+    }
+   },
+   "anatomia": [
+    "Dos mujeres con la misma cara, pecas, moño bajo con raya al medio y pendientes de perla; solo cambia el traje: burdeos Vera, gris la Copia.",
+    "Cada una tiene dos orejas con un pendiente en cada una, dos brazos y cinco dedos por mano.",
+    "Las dos sillas son iguales y están en espejo; los gestos al sentarse van a la vez.",
+    "Las dos bocas se abren al mismo tiempo y con la misma amplitud, con la mandíbula hacia abajo y la cabeza casi quieta.",
+    "La diferencia está solo por dentro: Vera bosteza y la Copia hace una respiración profunda con la boca abierta.",
+    "Colores de piel y pelo reales; sin vidrio ni flujos visibles todavía.",
+    "Error típico: caras distintas, trajes intercambiados, una boca más abierta que la otra o cuerpos fusionados."
+   ]
+  },
+  "doscorrientes": {
+   "id": "doscorrientes",
+   "lugar": "Pantalla partida por una fina línea blanca: las dos cabezas y cuellos de cristal, enteros y en perfil enfrentado, Vera con solapa burdeos a la izquierda y la Copia con solapa gris a la derecha. En cada una, cerebro de vidrio lechoso, una capa de líquido lila luminoso que lo envuelve y baja por el canal de la columna, y una vena ancha en el cuello.",
+   "accion": "Con la misma mueca por fuera, el líquido lila sube por el cuello de la Copia y entra en su cabeza, mientras en Vera baja y sale del cráneo junto a la sangre ciruela. Las dos corrientes quedan enfrentadas.",
+   "color": "Azul empolvado limpio, lila luminoso como única luz intensa, ciruela oscuro en las venas de Vera, vidrio de bordes claros.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "Plano fijo simétrico, cabeza y cuello enteros a ambos lados, avance casi imperceptible durante cinco segundos sin corte",
+     "pasa": "El sonido cae y las dos se vuelven de cristal. Primero brilla la Copia: gotas lilas trepan por su cuello y rodean el cerebro. Después brilla Vera: su lila desciende por el cuello en sentido contrario y, al lado, la sangre ciruela baja con él. Una flecha grande a cada lado, una hacia arriba y otra hacia abajo.",
+     "entrada": "destello",
+     "sonido": "silencio",
+     "t0": 0.0,
+     "dura": 4.83,
+     "voz": "el líquido que baña su cerebro entra. En Vera, sale, junto con la sangre."
+    }
+   },
+   "anatomia": [
+    "Dos cabezas de perfil que se miran: Vera, a la izquierda de la imagen, muestra su lado derecho; la Copia, a la derecha, muestra su lado izquierdo.",
+    "En cada cabeza la cara queda hacia la línea central y la nuca hacia fuera; el cerebelo está detrás y abajo, y el tronco cerebral baja hacia la médula.",
+    "El líquido lila es una capa fina entre cerebro y cráneo que sigue por el canal de la columna, alrededor de la médula y por detrás de la garganta.",
+    "La vena yugular interna es un tubo aparte: sale de la base del cráneo y baja por el lado del cuello, por delante de la columna; nunca se mezcla con el lila.",
+    "En Vera, que bosteza, lila y sangre venosa van hacia abajo. En la Copia, que respira hondo, el lila sube, pero su sangre venosa también baja.",
+    "Color real: líquido cefalorraquídeo transparente como agua, cerebro beige rosado y sangre venosa rojo oscuro. Lila, blanco lechoso y ciruela son solo ilustración.",
+    "Error típico: lila dentro de la vena o de la garganta, sangre venosa que sube a la cabeza, flechas iguales en ambas o columna delante de la tráquea."
+   ]
+  },
+  "resonancia": {
+   "id": "resonancia",
+   "lugar": "Sala de resonancia retro: un escáner enorme en forma de rosquilla crema con ribete de nogal, camilla oliva y una ventana de control. Junto a él, una grada de dos filas con 22 figuras adultas de vidrio, sentadas y todas distintas en peinado y complexión.",
+   "accion": "Una persona de cristal entra en el escáner, bosteza y el anillo revela su corriente lila. Después se encienden las 22 cabezas de la grada, una tras otra.",
+   "color": "Azul empolvado y crema, destellos lila en el anillo y en las cabezas, luz lateral tranquila.",
+   "ejemplo": "cerebro",
+   "tomas": {
+    "t1": {
+     "plano": "Tres cuartos del escáner, la cámara viaja sobre la camilla y cruza el anillo",
+     "pasa": "La camilla se desliza dentro de la rosquilla. Al bostezar la persona, un barrido de luz cruza su cabeza de cristal y dibuja el lila bajando por el cuello.",
+     "entrada": "corte",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 1.12,
+     "voz": "Se vio en resonancias de"
+    },
+    "t2": {
+     "plano": "General frontal de la grada, retroceso hasta que caben todos",
+     "pasa": "Las cabezas se encienden en lila de izquierda a derecha como un tablero, un contador salta hasta «22 personas» y algunas abren la boca a destiempo.",
+     "entrada": "corte",
+     "sonido": "brillo",
+     "t0": 1.125,
+     "dura": 2.08,
+     "voz": "veintidós personas."
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: El estudio tuvo 22 participantes, pero la salida del líquido no se observó en todos los casos y se vio menos en los hombres, quizá por interferencia del escáner. Las 22 cabezas pueden encenderse como participantes, pero no todas con la misma corriente lila.",
+    "El escáner es un anillo grueso con un túnel central; la camilla entra recta por el eje del túnel.",
+    "La persona va tumbada boca arriba y entra con la cabeza primero; cabeza y cuello quedan en el centro del anillo.",
+    "La grada tiene exactamente 22 figuras adultas, dos filas de 11, cada una con una cabeza, y mezcla hombres y mujeres.",
+    "La corriente lila se ve en la cabeza y la parte alta del cuello, alrededor del cerebro y la médula, y baja hacia la columna durante el bostezo.",
+    "Encender las cabezas significa participante estudiado; no significa que todas mostraran la misma corriente.",
+    "Vidrio y lila son solo ilustración; la imagen real de resonancia es en grises.",
+    "Error típico: 20 o 24 figuras, caras clonadas, persona sentada dentro del anillo o lila que recorre todo el cuerpo."
+   ]
+  },
+  "viacarotida": {
+   "id": "viacarotida",
+   "lugar": "El cuello y la cabeza de cristal de Vera vistos de frente y desde abajo: dos carótidas de vidrio cereza suben a los lados de la garganta como dos vías de tren hasta abrirse en ramas alrededor del cerebro lechoso.",
+   "accion": "Con el bostezo, los trenes de sangre cereza pasan de tres vagones a cuatro. Esa sangre extra sube, se reparte por el cerebro y apaga un poco su resplandor caliente.",
+   "color": "Verde menta en el cuello que se funde en azul empolvado en la cabeza, cereza brillante, brillo ámbar en el cerebro que se atenúa y borde lila.",
+   "ejemplo": "sangre",
+   "tomas": {
+    "t1": {
+     "plano": "Contrapicado pegado a una carótida, con la mandíbula de cristal arriba; la cámara sube con los vagones",
+     "pasa": "Pasa un tren de tres vagones redondos de sangre cereza, un cuarto se engancha de golpe y el tren acelera hacia la cabeza.",
+     "entrada": "corte",
+     "sonido": "latido",
+     "t0": 0.0,
+     "dura": 0.96,
+     "voz": "¿Para qué?"
+    },
+    "t2": {
+     "plano": "Cabeza de cristal entera en tres cuartos, media órbita lenta",
+     "pasa": "La sangre cereza se abre en ramas sobre el cerebro. Por donde pasa, el resplandor ámbar se enfría hasta un tono pálido y un termómetro retro junto a la sien baja una sola rayita.",
+     "entrada": "corte",
+     "sonido": "liquido",
+     "t0": 0.958,
+     "dura": 1.42,
+     "voz": "Quizá para enfriar el cerebro."
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: El aumento de cerca de un tercio del flujo carotídeo al inicio del bostezo sí se ha medido. Que esa sangre enfríe el cerebro es solo una hipótesis: el resplandor no debe apagarse como un hecho, sino con un signo de interrogación o como posibilidad.",
+    "Dos carótidas comunes, una a cada lado de la tráquea y la laringe, algo por detrás; suben casi paralelas.",
+    "Cada una se bifurca cerca del borde superior del cartílago tiroides: la interna sube al cerebro sin ramas en el cuello, la externa se ramifica hacia cara y cuero cabelludo.",
+    "La interna atraviesa la base del cráneo y se abre bajo el cerebro en dos ramas principales, cerebral anterior y cerebral media.",
+    "La sangre cereza sube del pecho a la cabeza; en el esquema, tres vagones pasan a cuatro, es decir, cerca de un tercio más al inicio del bostezo.",
+    "Cada carótida común es mucho más fina que la tráquea: unos 6 a 7 mm frente a unos 18 mm.",
+    "Color real: sangre arterial rojo vivo y pared de arteria blanquecina. Vagones, vidrio cereza y resplandor caliente son solo ilustración.",
+    "Error típico: carótidas dentro de la garganta, una sola carótida central, sangre que baja o la externa entrando en el cerebro."
+   ]
+  },
+  "sinconfirmar": {
+   "id": "sinconfirmar",
+   "lugar": "Mesa de detective vista desde el techo: tapete verde oliva, lámpara de latón, lupa, cordel burdeos y una carpeta de cartón crema con un cerebro y un copo de nieve dibujados en la tapa. Al lado, otra carpeta más delgada, ya sellada.",
+   "accion": "Un sello de madera gigante baja y estampa «SIN CONFIRMAR» sobre la carpeta del enfriamiento.",
+   "color": "Oliva profundo, cartón crema, tinta burdeos y círculo cálido de lámpara.",
+   "ejemplo": "huella",
+   "tomas": {
+    "t1": {
+     "plano": "Cenital simétrico, caída rápida de la cámara junto con el sello y parada en seco",
+     "pasa": "El sello golpea la carpeta y la mesa entera da un salto. Al levantarse deja «SIN CONFIRMAR» en tinta fresca, y la mano de Vera, con puño burdeos, empuja la carpeta a un lado.",
+     "entrada": "golpe",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.92,
+     "voz": "Es solo una hipótesis."
+    }
+   },
+   "anatomia": [
+    "Vista cenital: dos carpetas, la crema principal con un cerebro y un copo de nieve, y otra más delgada ya sellada.",
+    "El cerebro de la tapa muestra dos hemisferios separados por un surco central si se ve desde arriba, con pliegues curvos y no espirales.",
+    "El copo tiene seis brazos iguales.",
+    "El sello baja en vertical, toca la carpeta del enfriamiento y deja el texto exacto «SIN CONFIRMAR», legible y no invertido.",
+    "Significa hipótesis en estudio, no idea falsa; no debe leerse «FALSO» ni aparecer una cruz.",
+    "El cerebro y el copo son símbolos dibujados; sus colores no son reales.",
+    "Error típico: texto en espejo, copo de cinco u ocho brazos, cerebro con tres hemisferios o sello en la carpeta equivocada."
+   ]
+  },
+  "gafas": {
+   "id": "gafas",
+   "lugar": "Las gafas redondas del entrevistador a tamaño de escaparate: dos lentes gruesas con montura de carey sobre su piel clara y sus cejas canosas. En cada lente se refleja Vera, diminuta, con traje burdeos y la boca abierta.",
+   "accion": "Vera bosteza por duplicado en las lentes. Detrás, las pupilas del hombre se agrandan y sus párpados se humedecen.",
+   "color": "Reflejos amarillo mantequilla y burdeos, carey marrón, ojos gris azulado y brillo húmedo.",
+   "ejemplo": "ojo",
+   "tomas": {
+    "t1": {
+     "plano": "Macro frontal simétrico de las dos lentes, avance desde el reflejo hasta el ojo que hay detrás",
+     "pasa": "Las dos Veras diminutas abren la boca a la vez. El foco pasa del reflejo a los ojos del entrevistador, que se abren, se llenan de agua y parpadean con alarma.",
+     "entrada": "corte",
+     "sonido": "subida",
+     "t0": 0.0,
+     "dura": 1.38,
+     "voz": "Y ver un bostezo contagia:"
+    }
+   },
+   "anatomia": [
+    "CORRECCIÓN del guion visual: No he encontrado pruebas de que las pupilas se agranden al contagiarse un bostezo. Es mejor mantenerlas estables y mostrar párpados que se entrecierran. El lagrimeo sí es habitual, pero suele acompañar al propio bostezo, cuando se contraen los músculos de alrededor de los ojos, y no al hecho de ver bostezar a otro.",
+    "Dos lentes redondas unidas por un puente sobre la nariz, con una patilla hacia cada oreja; un ojo centrado detrás de cada lente.",
+    "Cada ojo tiene una pupila negra redonda en el centro del iris; ambas pupilas son siempre del mismo tamaño.",
+    "Hay dos reflejos de Vera, uno por lente, casi idénticos, derechos y en fase; están en la superficie del cristal, no dentro del ojo.",
+    "La lágrima se acumula en el borde del párpado inferior y brilla hacia el ángulo interno, junto a la nariz.",
+    "Las cejas canosas quedan por encima de la montura, y los párpados se entrecierran al empezar el bostezo.",
+    "Colores reales: pupila negra, blanco del ojo ligeramente rosado y lágrima transparente.",
+    "Error típico: pupilas de distinto tamaño u ovaladas, reflejos distintos o invertidos, o lágrimas azules."
+   ]
+  },
+  "contagiado": {
+   "id": "contagiado",
+   "lugar": "El lado del entrevistador: sillón alto de cuero verde oliva, diplomas torcidos y él centrado como en un retrato oficial, calvo, con bigote canoso, gafas redondas, chaleco verde botella y corbata mostaza.",
+   "accion": "Aprieta los labios igual que Vera al principio, el bigote le tiembla, la mitad inferior de su cara se vuelve de cristal y la lengua empieza a retirarse.",
+   "color": "Amarillo mantequilla, cuero oliva y mostaza; melocotón luminoso dentro de la boca con la lengua rosa ladrillo.",
+   "ejemplo": "boca",
+   "tomas": {
+    "t1": {
+     "plano": "Plano medio frontal y simétrico, inmóvil, demasiado largo a propósito",
+     "pasa": "El hombre aprieta los labios, infla las mejillas y levanta el currículum para taparse. Por encima del papel, sus ojos llorosos lo delatan.",
+     "entrada": "corte",
+     "sonido": "tictac",
+     "t0": 0.0,
+     "dura": 0.88,
+     "voz": "al entrevistador ya se"
+    },
+    "t2": {
+     "plano": "Perfil corto de la cabeza, a la altura del bigote",
+     "pasa": "La mandíbula y las mejillas se vuelven de cristal. Tras los labios cerrados, su lengua da dos tirones hacia la garganta y el bigote se eriza.",
+     "entrada": "corte",
+     "sonido": "crujido",
+     "t0": 0.875,
+     "dura": 1.71,
+     "voz": "le echa atrás la lengua."
+    }
+   },
+   "anatomia": [
+    "Retrato frontal: calva arriba, gafas a la altura de los ojos, bigote entre nariz y labio superior, corbata centrada abajo.",
+    "Los labios se aprietan en una línea bajo el bigote; el bigote tiembla porque se mueve el labio superior.",
+    "La zona de cristal va del borde inferior de la nariz al mentón; ojos, frente y cráneo siguen siendo de piel.",
+    "Dentro del cristal se ven una arcada superior, una inferior y una sola lengua, unida al suelo de la boca.",
+    "La lengua se retira hacia la garganta antes de que se abra la mandíbula, el mismo orden que en Vera.",
+    "Piel y bigote en color real; vidrio, porcelana y rosa ladrillo son solo ilustración.",
+    "Error típico: boca ya abierta, bigote dentro de la boca, lengua hacia delante o cristal que cubre toda la cabeza demasiado pronto."
+   ]
+  },
+  "triunfo": {
+   "id": "triunfo",
+   "lugar": "Junto a la ventana de la sala, a contraluz: Vera de pie, con traje burdeos al que le falta un botón, moño bajo medio deshecho y el pósit todavía pegado a la nariz. La persiana dibuja rayas de sol en la pared.",
+   "accion": "Vera se alisa la chaqueta, levanta la barbilla y sonríe convencida de que nadie ha notado nada.",
+   "color": "Sol dorado de las 4, rayas de persiana, burdeos encendido y polvo flotando como confeti.",
+   "ejemplo": "cuerpo",
+   "tomas": {
+    "t1": {
+     "plano": "Plano medio en ligero contrapicado, avance triunfal",
+     "pasa": "Vera se recoloca el moño, se estira las solapas y sonríe victoriosa. El pósit se le despega de la nariz y cae planeando.",
+     "entrada": "corte",
+     "sonido": "brillo",
+     "t0": 0.0,
+     "dura": 0.96,
+     "voz": "La ciencia todavía"
+    }
+   },
+   "anatomia": [
+    "Vera de pie, de carne y hueso, con una cabeza, dos brazos y cinco dedos por mano.",
+    "Pósit único pegado en la nariz, sin tapar los ojos ni los dos orificios nasales por completo.",
+    "Falta exactamente un botón en la chaqueta y el moño bajo está medio suelto en la nuca, no en la coronilla.",
+    "Sonríe con las comisuras hacia arriba y la boca cerrada o con solo los dientes superiores a la vista; la mandíbula ya ha vuelto a su sitio.",
+    "Al levantar la barbilla se inclina la cabeza hacia atrás y se alarga la parte delantera del cuello.",
+    "Luz desde la ventana por detrás: las rayas de sol son paralelas y siguen la persiana. Colores reales, sin vidrio.",
+    "Error típico: boca aún abierta, pósit en la frente, chaqueta intacta o pecas y pendientes desaparecidos."
+   ]
+  },
+  "archivo": {
+   "id": "archivo",
+   "lugar": "Un pasillo infinito de archivadores metálicos verde oliva, altos como edificios, con miles de cajones y tiradores de latón. En el centro, un único cajón iluminado con la etiqueta «¿POR QUÉ?».",
+   "accion": "El cajón sale disparado hacia la cámara, larguísimo, y dentro solo hay una carpeta abierta y vacía.",
+   "color": "Oliva y latón, fondo amarillo mantequilla al final del pasillo y un haz de linterna cálido.",
+   "ejemplo": "huella",
+   "tomas": {
+    "t1": {
+     "plano": "Travelling veloz por el centro del pasillo y frenazo ante el cajón, con picado hacia dentro",
+     "pasa": "Los cajones se abren y se cierran a los lados mientras la linterna busca. El del centro se abre entero: una carpeta vacía, y una polilla lila luminosa sale volando.",
+     "entrada": "barrido",
+     "sonido": "golpe",
+     "t0": 0.0,
+     "dura": 1.33,
+     "voz": "busca el porqué."
+    }
+   },
+   "anatomia": [
+    "Pasillo simétrico con archivadores a ambos lados que se alejan hacia un único punto de fuga.",
+    "Un solo cajón iluminado en el centro, con la etiqueta exacta «¿POR QUÉ?», con los dos signos y la tilde en la E.",
+    "El cajón sale hacia la cámara en línea recta, sin girar ni separarse de sus guías.",
+    "Dentro hay una sola carpeta, abierta y vacía: sin papeles, dibujos ni órganos.",
+    "Significa que la función del bostezo sigue sin demostrarse; no debe aparecer ninguna respuesta escrita.",
+    "Todo es metáfora y ningún color es anatómico.",
+    "Error típico: «POR QUE» sin signos ni tilde, varios cajones abiertos o carpeta con texto."
+   ]
+  },
+  "contagioenbucle": {
+   "id": "contagioenbucle",
+   "lugar": "La cabeza del entrevistador como un busto monumental de vidrio soplado, frontal y simétrico: cráneo y mandíbula de porcelana, lengua de goma rosa ladrillo, cerebro lechoso envuelto en líquido lila y chaleco verde botella en el borde inferior.",
+   "accion": "El hombre se rinde y abre la boca. La ola de cristal le recorre la cara, el lila baja de la cabeza al cuello y la boca crece hasta ocupar todo el encuadre, en la misma posición que la de Vera en el primer fotograma.",
+   "color": "Azul empolvado alrededor de la cabeza que vuelve al amarillo mantequilla del inicio, lila luminoso descendente y melocotón en la boca.",
+   "ejemplo": "persona_rayosx",
+   "tomas": {
+    "t1": {
+     "plano": "Frontal de cabeza y cuello enteros, 50 mm, avance continuo",
+     "pasa": "Los labios se despegan, la mandíbula cae y toda la cabeza se vuelve de cristal. El líquido lila que rodeaba el cerebro empieza a bajar por el cuello, igual que en Vera.",
+     "entrada": "corte",
+     "sonido": "liquido",
+     "t0": 0.0,
+     "dura": 0.79,
+     "voz": "Y tú..."
+    },
+    "t2": {
+     "plano": "Primerísimo plano frontal que acelera hasta que la boca llena el cuadro, con la misma O, altura y luz del fotograma 0",
+     "pasa": "La boca de cristal se abre al máximo y se traga la imagen. El fondo ya es amarillo mantequilla y la O coincide con la de Vera, lista para cerrarse de golpe y empezar otra vez.",
+     "entrada": "corte",
+     "sonido": "viento",
+     "t0": 0.792,
+     "dura": 1.67,
+     "voz": "¿ya bostezaste?"
+    }
+   },
+   "anatomia": [
+    "Busto frontal y simétrico: cerebro arriba dentro del cráneo, arcada superior fija, mandíbula abajo y chaleco verde en el borde inferior.",
+    "El cerebro muestra dos hemisferios separados por un surco central y ocupa la parte alta del cráneo, por encima de los ojos y las orejas.",
+    "El lila es una capa fina entre cerebro y cráneo que baja por el canal de la columna, detrás de la garganta, nunca por la boca.",
+    "Orden del movimiento: la lengua se retira, la mandíbula baja y la garganta se ensancha; el cráneo casi no se mueve.",
+    "Boca final ovalada y vertical, con una arcada arriba, otra abajo y una sola lengua baja; mismo tamaño, centro y encuadre que la de Vera en el primer fotograma.",
+    "Color real: cerebro beige rosado, líquido transparente y lengua rosa. Vidrio lechoso, lila y rosa ladrillo son solo ilustración.",
+    "Error típico: lila que sube o sale por la boca, cerebro a la altura de la nariz, dos lenguas o boca descentrada que rompe el bucle."
+   ]
+  }
+ },
+ "vision": "IDEA: Dos gemelas de cristal, sentadas una junto a la otra, abren la boca a la vez: una solo respira hondo y la otra bosteza de verdad. Por fuera parecen iguales, pero dentro de sus cabezas un líquido lila se mueve en sentidos OPUESTOS, y el video es un juego de encontrar las diferencias que acaba delatando que un bostezo no es una respiración grande.\nPROTAGONISTA: Vera, una mujer adulta en plena entrevista de trabajo que solo quiere una cosa: que no se le note el bostezo. Dentro de ella seguimos siempre al mismo personaje, el líquido lila luminoso que baña su cerebro. Su rival es la Copia, una gemela idéntica que hace la misma mueca pero solo respira hondo.\nTONO: Comedia de incomodidad silenciosa mezclada con caso de detectives. Voz cómplice, frases cortas y asombro honesto: lo medido se afirma, lo que es hipótesis se dice como hipótesis y el misterio se disfruta.\nLOOK: Comedia de oficina retro, luminosa y simétrica, lejos del fondo negro habitual. Sala amarillo mantequilla, moqueta verde oliva, traje burdeos, luz suave de ventana a las 4 de la tarde y polvo flotando. Los cuerpos se vuelven de vidrio soplado grueso, con huesos de porcelana mate y músculos de goma satinada rosa ladrillo. El código de color es fijo: lila luminoso para el líquido del cerebro, ciruela oscuro para la sangre que sale, rojo cereza para la que entra y blanco perla para el aire. Cada lugar tiene su fondo: amarillo para la sala, melocotón para la boca y la garganta, verde menta para el cuello y azul empolvado para la cabeza. Lente de 50 mm frontal y simétrica fuera; macro de 100 mm con poco desenfoque dentro. Cada entrada parte de una cara, mandíbula o cuello reconocible, y una mini silueta fija en la esquina marca dónde estamos. La Copia lleva siempre un traje gris para no confundirla con Vera.\nSORPRESA: Hacia el segundo 32, cuando el espectador ya cree que un bostezo es una respiración enorme, la pantalla partida muestra a las dos gemelas haciendo lo mismo por fuera mientras el líquido lila sube en una y baja en la otra. El sonido se corta medio segundo y las dos corrientes quedan enfrentadas: por dentro, un bostezo de verdad se comporta distinto de una respiración honda.\nFINAL: Vera se recompone, triunfante. Plano frontal del entrevistador: labios apretados, ojos llorosos y derrota total; abre la boca, se vuelve de cristal y su líquido lila empieza a bajar. La voz remata: «La ciencia todavía busca el porqué. Y tú... ¿ya bostezaste?». Su boca abierta llena el encuadre y encaja con la de Vera en el primer fotograma, así que el video vuelve a empezar como si el bostezo se contagiara en bucle.\nRITMO: Arranque inmediato, con la imagen imposible y la voz desde el primer fotograma. Del segundo 3 al 10, comedia con cortes de 1,5 a 2 s mientras Vera intenta contenerse. Del 10 al 24, cadena mecánica acelerada (lengua, mandíbula, garganta, aire) que culmina en una cima de 1 s casi en silencio, con la cara estirada al máximo. Del 24 al 31, golpe cómico rápido con el cartel del oxígeno y la entrada de la Copia. Del 32 al 40, el plano más largo y tranquilo: la pantalla partida con las dos corrientes opuestas, 4 o 5 s sin corte interno pero con el líquido siempre en movimiento. Del 40 al 53, ráfaga de carótidas, carpetas y huella. Del 53 al 62, pausa incómoda, mirada del entrevistador y contagio en bucle.",
+ "color_texto": "#FFF1B8",
+ "pesos": {
+  "compuerta": 6.3,
+  "entrevista": 4.9,
+  "timbre": 7.3,
+  "reloj": 4.1,
+  "trasloslabios": 6.9,
+  "puentemandibula": 3.1,
+  "herradura": 4.15,
+  "gargantatubo": 4.5,
+  "bocanada": 4.2,
+  "pechocima": 5.1,
+  "cartel": 3.7,
+  "mascarilla": 4.35,
+  "llegalacopia": 4.65,
+  "doscorrientes": 3.5,
+  "resonancia": 4.4,
+  "viacarotida": 4.3,
+  "sinconfirmar": 2.6,
+  "gafas": 5.9,
+  "contagiado": 5.1,
+  "triunfo": 4.6,
+  "archivo": 3.5,
+  "contagioenbucle": 4.65
+ },
+ "textos": [
+  {
+   "t0": 2.64,
+   "t1": 4.91,
+   "texto": "tu lengua"
+  },
+  {
+   "t0": 11.16,
+   "t1": 13.59,
+   "texto": "Seis segundos y medio"
+  },
+  {
+   "t0": 15.1,
+   "t1": 17.7,
+   "texto": "La lengua se echa atrás"
+  },
+  {
+   "t0": 22.4,
+   "t1": 23.599999999999998,
+   "texto": "Un hueso en herradura"
+  },
+  {
+   "t0": 25.983,
+   "t1": 28.583000000000002,
+   "texto": "De pajita a aspiradora"
+  },
+  {
+   "t0": 28.983,
+   "t1": 31.125,
+   "texto": "Entra el aire"
+  },
+  {
+   "t0": 33.483000000000004,
+   "t1": 34.833333333333336,
+   "texto": "¿Falta oxígeno?"
+  },
+  {
+   "t0": 37.923,
+   "t1": 40.458333333333336,
+   "texto": "La Copia respira hondo"
+  },
+  {
+   "t0": 43.029,
+   "t1": 45.291666666666664,
+   "texto": "En Vera, sale"
+  },
+  {
+   "t0": 49.849,
+   "t1": 50.875,
+   "texto": "Hipótesis: enfriar"
+  },
+  {
+   "t0": 53.409,
+   "t1": 56.009,
+   "texto": "Se contagia"
+  },
+  {
+   "t0": 59.849000000000004,
+   "t1": 61.04900000000001,
+   "texto": "¿Ya bostezaste?"
+  }
+ ]
+}

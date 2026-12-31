@@ -1,0 +1,284 @@
+{
+ "titulo": "Lo que hace tu cuerpo por dentro cuando bostezas",
+ "descripcion": "Un bostezo y una respiración honda parecen iguales por fuera. Por dentro, el líquido que baña tu cerebro se mueve en sentidos opuestos, y nadie sabe aún bien por qué.",
+ "portada": "APRIETAS LOS LABIOS, IGUAL PASA",
+ "pregunta_comentarios": "¿Bostezaste viendo este video?",
+ "hashtags": [
+  "#bostezo",
+  "#cuerpohumano",
+  "#cerebro",
+  "#ciencia",
+  "#sabiasque"
+ ],
+ "datos_clave": [
+  {
+   "dato": "En una resonancia en tiempo real de 22 participantes, al bostezar el líquido cefalorraquídeo y la sangre venosa salían juntos del cráneo; en una respiración profunda, el líquido entraba. El efecto no apareció en todos los bostezos.",
+   "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+  },
+  {
+   "dato": "La secuencia es repetible en cada persona: retracción de la lengua, apertura de la mandíbula y expansión de la vía aérea. Al reprimir el bostezo, la lengua a menudo seguía el mismo patrón.",
+   "fuente": "https://imaging.neura.edu.au/inside-a-yawn-real-time-mri-reveals-a-distinct-brain-fluid-response/"
+  },
+  {
+   "dato": "La faringe aumenta su diámetro 3 o 4 veces, el hioides y la laringe bajan y la cima dura 1 segundo o menos.",
+   "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9663362"
+  },
+  {
+   "dato": "Respirar oxígeno al 100 % o mezclas con 3 y 5 % de CO2 no cambió de forma significativa la frecuencia ni la duración de los bostezos.",
+   "fuente": "https://www.baillement.com/provine5.html"
+  },
+  {
+   "dato": "El bostezo humano duró de media unos 6,5 segundos en una comparación de 19 especies.",
+   "fuente": "https://www.statnews.com/2016/10/04/yawning-brain-size/"
+  },
+  {
+   "dato": "Que el bostezo enfríe el cerebro o ayude a retirar desechos sigue siendo una hipótesis sin confirmar.",
+   "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+  },
+  {
+   "dato": "Los bostezos del estudio se provocaron con videos de personas y animales bostezando.",
+   "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Si aprietas los labios, tu lengua igual se echa atrás.",
+   "concepto": "tu lengua",
+   "palabra_clave": "lengua",
+   "visual": "Fotograma 0: Vera, de vidrio soplado y traje burdeos, en plena entrevista con los labios apretados, las mejillas hinchadas y los ojos llorosos. A través del cristal se ve la lengua de goma rosa ladrillo. En el primer segundo, la lengua se retrae hacia atrás a tirones mientras los labios siguen cerrados por fuera, y la cara de Vera se tensa a punto de ceder. Fondo amarillo mantequilla, polvo flotando en la luz de la ventana.",
+   "tono_voz": "Intimate, curious, conspiratorial whisper-energy, immediate, already mid-action",
+   "rotulo": "Tu lengua ya se movió",
+   "aparte": false
+  },
+  {
+   "voz": "Vera, en plena entrevista, siente que viene uno. Aprieta los labios. Dura unos seis segundos y medio.",
+   "concepto": "Seis segundos y medio",
+   "palabra_clave": "seis",
+   "visual": "Sala retro amarillo mantequilla, moqueta verde oliva, Vera de traje burdeos aprieta los labios con ojos llorosos y sonríe forzada. El reloj de la pared empieza a contar hasta 6,5 con polvo flotando en la luz de la ventana.",
+   "tono_voz": "Playful, tense comedic whisper, like narrating an awkward moment to a friend",
+   "aparte": false
+  },
+  {
+   "voz": "Ya es tarde: dentro, la lengua se echa atrás, aunque intentes frenarlo.",
+   "concepto": "La lengua se echa atrás",
+   "palabra_clave": "lengua",
+   "visual": "Vera se vuelve de cristal. Macro de 100 mm en la boca, fondo melocotón: la lengua de goma rosa ladrillo se retrae hacia atrás mientras los labios siguen apretados fuera.",
+   "tono_voz": "Quick, knowing, slightly amused, 'too late' energy",
+   "aparte": false
+  },
+  {
+   "voz": "La mandíbula baja y arrastra el hioides, un huesito en forma de herradura.",
+   "concepto": "Un hueso en herradura",
+   "palabra_clave": "hioides",
+   "visual": "Fondo verde menta del cuello. La mandíbula de porcelana baja y los músculos tiran de un pequeño hueso en forma de herradura (hioides) y de la laringe hacia abajo. La silueta de la esquina marca el cuello.",
+   "tono_voz": "Clear, mechanical, fascinated, each word precise",
+   "aparte": false
+  },
+  {
+   "voz": "La garganta se ensancha tres o cuatro veces: de pajita a tubo de aspiradora.",
+   "concepto": "De pajita a aspiradora",
+   "palabra_clave": "garganta",
+   "visual": "Dentro de la garganta, un tubo delgado como pajita se hincha hasta ser un tubo de aspiradora. Una pajita fantasma de referencia queda al lado para comparar el tamaño.",
+   "tono_voz": "Wondering, rising amazement, a little playful on the comparison",
+   "aparte": false
+  },
+  {
+   "voz": "Entra una bocanada enorme y el pecho se llena.",
+   "concepto": "Entra el aire",
+   "palabra_clave": "bocanada",
+   "visual": "Aire blanco perla entra por el túnel; el diafragma baja y los músculos entre las costillas se contraen. Cima de 1 s casi en silencio: la cara de Vera estirada al máximo, ojos cerrados, una lágrima de vidrio.",
+   "tono_voz": "Slow, breathy, hushed awe, voice almost fading into the silence",
+   "aparte": false
+  },
+  {
+   "voz": "¿Falta oxígeno? Con oxígeno puro, bostezaban igual.",
+   "concepto": "¿Falta oxígeno?",
+   "palabra_clave": "oxígeno",
+   "visual": "Cambio rápido a la sala. El cartel «FALTA OXÍGENO» se cae de la pared con un golpe cómico, levantando polvo. Una máscara de oxígeno puro no frena el bostezo de Vera.",
+   "tono_voz": "Punchy, comedic, a sly 'gotcha' as the myth falls",
+   "aparte": false
+  },
+  {
+   "voz": "¿Solo respirar hondo? La Copia lo hace: el líquido que baña su cerebro entra.",
+   "concepto": "La Copia respira hondo",
+   "palabra_clave": "Copia",
+   "visual": "Aparece la Copia, gemela idéntica de traje gris, con la misma boca abierta. Pantalla partida sobre fondo azul empolvado: ambas se vuelven de cristal. En la Copia, el líquido lila fluye hacia dentro de la cabeza. El sonido se corta medio segundo.",
+   "tono_voz": "Detective-like suspense, slower, leaning in, a reveal",
+   "aparte": false
+  },
+  {
+   "voz": "En Vera, sale, junto con la sangre. Se vio en resonancias de veintidós personas.",
+   "concepto": "En Vera, sale",
+   "palabra_clave": "sale",
+   "visual": "Plano largo y tranquilo, 4 o 5 s sin corte interno: en Vera el líquido lila baja y sale del cráneo junto con la sangre ciruela por las venas del cuello; en la Copia sube. Dos corrientes opuestas, siempre en movimiento. Un rótulo discreto: «22 personas».",
+   "tono_voz": "Calm, confident, genuine amazement, letting the reveal breathe",
+   "aparte": false
+  },
+  {
+   "voz": "¿Para qué? Quizá para enfriar el cerebro. Es solo una hipótesis.",
+   "concepto": "Hipótesis: enfriar",
+   "palabra_clave": "hipótesis",
+   "visual": "Una carpeta sobre la mesa con el sello «SIN CONFIRMAR». Tres vagones de sangre cereza pasan a ser cuatro mientras la sangre entrante, algo más fresca, baña el cerebro. Una segunda carpeta, también sellada, queda al lado.",
+   "tono_voz": "Honest, curious, light shrug on 'hipótesis', no overclaiming",
+   "aparte": false
+  },
+  {
+   "voz": "Y ver un bostezo contagia: al entrevistador ya se le echa atrás la lengua.",
+   "concepto": "Se contagia",
+   "palabra_clave": "contagia",
+   "visual": "Plano frontal del entrevistador: labios apretados, ojos llorosos, derrota total. Su lengua empieza a retraerse. Vera sonríe triunfante, convencida de que nadie se dio cuenta.",
+   "tono_voz": "Mischievous, amused, building to the punchline",
+   "aparte": false
+  },
+  {
+   "voz": "La ciencia todavía busca el porqué. Y tú... ¿ya bostezaste?",
+   "concepto": "¿Ya bostezaste?",
+   "palabra_clave": "bostezaste",
+   "visual": "El entrevistador abre la boca, se vuelve de cristal y su líquido lila empieza a bajar. Su boca abierta llena el encuadre y encaja con la de Vera del primer fotograma, para que el video vuelva a empezar en bucle.",
+   "tono_voz": "Warm, wry, a playful wink to the viewer, ending on a soft question",
+   "aparte": false
+  }
+ ],
+ "vision": {
+  "idea": "Dos gemelas de cristal, sentadas una junto a la otra, abren la boca a la vez: una solo respira hondo y la otra bosteza de verdad. Por fuera parecen iguales, pero dentro de sus cabezas un líquido lila se mueve en sentidos OPUESTOS, y el video es un juego de encontrar las diferencias que acaba delatando que un bostezo no es una respiración grande.",
+  "protagonista": "Vera, una mujer adulta en plena entrevista de trabajo que solo quiere una cosa: que no se le note el bostezo. Dentro de ella seguimos siempre al mismo personaje, el líquido lila luminoso que baña su cerebro. Su rival es la Copia, una gemela idéntica que hace la misma mueca pero solo respira hondo.",
+  "tono": "Comedia de incomodidad silenciosa mezclada con caso de detectives. Voz cómplice, frases cortas y asombro honesto: lo medido se afirma, lo que es hipótesis se dice como hipótesis y el misterio se disfruta.",
+  "look": "Comedia de oficina retro, luminosa y simétrica, lejos del fondo negro habitual. Sala amarillo mantequilla, moqueta verde oliva, traje burdeos, luz suave de ventana a las 4 de la tarde y polvo flotando. Los cuerpos se vuelven de vidrio soplado grueso, con huesos de porcelana mate y músculos de goma satinada rosa ladrillo. El código de color es fijo: lila luminoso para el líquido del cerebro, ciruela oscuro para la sangre que sale, rojo cereza para la que entra y blanco perla para el aire. Cada lugar tiene su fondo: amarillo para la sala, melocotón para la boca y la garganta, verde menta para el cuello y azul empolvado para la cabeza. Lente de 50 mm frontal y simétrica fuera; macro de 100 mm con poco desenfoque dentro. Cada entrada parte de una cara, mandíbula o cuello reconocible, y una mini silueta fija en la esquina marca dónde estamos. La Copia lleva siempre un traje gris para no confundirla con Vera.",
+  "pasos": [
+   "Primer segundo: Vera, de cristal, con la boca abierta al máximo, y el líquido lila de su cabeza bajando por el cuello. La voz ya habla: «Nadie sabe del todo para qué bostezas. Pero mira qué pasa dentro».",
+   "Corte a la sala: Vera está en una entrevista y nota que viene un bostezo. Aprieta los labios y sonríe con los ojos llorosos. Un bostezo humano dura de media unos 6,5 segundos, y el reloj de la pared empieza a contarlos.",
+   "Intenta frenarlo, pero dentro ya arrancó. La lengua se retrae hacia atrás, y en las resonancias esa secuencia a menudo avanzaba aunque la persona intentara reprimirlo.",
+   "Por eso la boca cede: la mandíbula baja y los músculos del suelo de la boca y del cuello tiran del hioides, el pequeño hueso en forma de herradura, y de la laringe hacia abajo.",
+   "Al bajar todo eso, la garganta se ensancha: la faringe llega a 3 o 4 veces su diámetro habitual. Comparación: una pajita que se convierte en un tubo de aspiradora.",
+   "Por ese túnel entra una gran bocanada de aire perla. El diafragma y los músculos entre las costillas se contraen y el pecho se llena.",
+   "Llega la cima, que dura 1 segundo o menos: los maseteros y los temporales, los músculos que cierran la mandíbula, quedan estirados al máximo. Los ojos se cierran, puede escapar una lágrima y a veces suena un clic en el oído, porque se abren las trompas de Eustaquio.",
+   "La explicación famosa es que te falta oxígeno. Pero en un experimento clásico, respirar oxígeno al 100 % no redujo los bostezos, y respirar aire con un 3 o un 5 % de CO2 no los aumentó. El cartel «FALTA OXÍGENO» se cae de la pared de la sala.",
+   "Entonces, ¿es solo una respiración grande? Aparece la Copia: misma boca abierta y mucho aire. Pantalla partida, Vera contra la Copia, y las dos se vuelven de cristal.",
+   "En las dos sale del cráneo más sangre ciruela por las venas del cuello. Hasta aquí, empate.",
+   "Pero al mirar el líquido lila aparece la diferencia: en la Copia entra hacia la cabeza y en Vera sale de ella, junto con la sangre de las venas. Se vio en una resonancia magnética en tiempo real de 22 personas, aunque no en todos los bostezos.",
+   "Además, al comienzo del bostezo, la sangre que entra por las arterias carótidas aumenta alrededor de un tercio. Tres vagones cereza pasan a ser cuatro.",
+   "¿Para qué sirve? Pista uno, hipótesis: enfriar el cerebro, porque la sangre que llega es unas décimas de grado más fresca que la que sale. Pista dos, aún más especulativa: ayudar a retirar desechos. Dos carpetas sobre la mesa, ambas con el sello «SIN CONFIRMAR».",
+   "Lo que sí se vio es que cada persona repite su propio movimiento de lengua al bostezar, tan característico que los investigadores lo comparan con una huella dactilar.",
+   "El aire sale, la mandíbula se cierra y el líquido lila vuelve a su vaivén tranquilo. El reloj marca 6,5 segundos y Vera cree que nadie se dio cuenta.",
+   "Pero ver un bostezo puede provocar otro: así, con videos de personas y animales bostezando, consiguieron que la gente bostezara dentro del escáner. Al entrevistador se le empieza a retraer la lengua."
+  ],
+  "sorpresa": "Hacia el segundo 32, cuando el espectador ya cree que un bostezo es una respiración enorme, la pantalla partida muestra a las dos gemelas haciendo lo mismo por fuera mientras el líquido lila sube en una y baja en la otra. El sonido se corta medio segundo y las dos corrientes quedan enfrentadas: por dentro, un bostezo de verdad se comporta distinto de una respiración honda.",
+  "final": "Vera se recompone, triunfante. Plano frontal del entrevistador: labios apretados, ojos llorosos y derrota total; abre la boca, se vuelve de cristal y su líquido lila empieza a bajar. La voz remata: «La ciencia todavía busca el porqué. Y tú... ¿ya bostezaste?». Su boca abierta llena el encuadre y encaja con la de Vera en el primer fotograma, así que el video vuelve a empezar como si el bostezo se contagiara en bucle.",
+  "ritmo": "Arranque inmediato, con la imagen imposible y la voz desde el primer fotograma. Del segundo 3 al 10, comedia con cortes de 1,5 a 2 s mientras Vera intenta contenerse. Del 10 al 24, cadena mecánica acelerada (lengua, mandíbula, garganta, aire) que culmina en una cima de 1 s casi en silencio, con la cara estirada al máximo. Del 24 al 31, golpe cómico rápido con el cartel del oxígeno y la entrada de la Copia. Del 32 al 40, el plano más largo y tranquilo: la pantalla partida con las dos corrientes opuestas, 4 o 5 s sin corte interno pero con el líquido siempre en movimiento. Del 40 al 53, ráfaga de carótidas, carpetas y huella. Del 53 al 62, pausa incómoda, mirada del entrevistador y contagio en bucle.",
+  "duracion": 62.0,
+  "escenas_3d": 20,
+  "color_texto": "#FFF1B8",
+  "datos_clave": [
+   {
+    "dato": "En una resonancia en tiempo real de 22 participantes, al bostezar el líquido cefalorraquídeo y la sangre venosa salían juntos del cráneo; en una respiración profunda, el líquido entraba. Los bostezos se provocaron con videos de personas y animales bostezando.",
+    "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+   },
+   {
+    "dato": "El flujo por las carótidas hacia el cerebro aumenta alrededor de un tercio al inicio del bostezo. El efecto sobre el líquido no apareció en todos los casos y se vio menos en hombres, quizá por interferencia del propio escáner. Al publicarse el artículo de ScienceAlert, el estudio aún no había pasado revisión por pares.",
+    "fuente": "https://www.sciencealert.com/yawning-does-something-surprising-in-your-brain-mri-scans-reveal"
+   },
+   {
+    "dato": "La secuencia es muy repetible en cada persona: retracción de la lengua, apertura de la mandíbula y expansión de la vía aérea. Al intentar reprimir el bostezo, los movimientos internos de la lengua a menudo seguían el mismo patrón antes de cortarse.",
+    "fuente": "https://imaging.neura.edu.au/inside-a-yawn-real-time-mri-reveals-a-distinct-brain-fluid-response/"
+   },
+   {
+    "dato": "Los investigadores comparan el patrón de lengua de cada persona al bostezar con una huella dactilar. Es una analogía, no un método de identificación probado.",
+    "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+   },
+   {
+    "dato": "La faringe aumenta su diámetro 3 o 4 veces, la laringe y el hioides bajan, la cima dura 1 segundo o menos y estira maseteros y temporales. Pueden aparecer lágrimas y clics al abrirse las trompas de Eustaquio.",
+    "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9663362"
+   },
+   {
+    "dato": "Respirar oxígeno al 100 % o mezclas con 3 y 5 % de CO2 no cambió de forma significativa la frecuencia ni la duración de los bostezos, aunque sí aceleró la respiración.",
+    "fuente": "https://www.baillement.com/provine5.html"
+   },
+   {
+    "dato": "El bostezo humano duró de media unos 6,5 segundos en una comparación de 19 especies; el del ratón, 0,8 segundos.",
+    "fuente": "https://www.statnews.com/2016/10/04/yawning-brain-size/"
+   },
+   {
+    "dato": "La sangre venosa que sale del cerebro está unos 0,2 a 0,3 °C más caliente que la arterial que entra. Que el bostezo enfríe el cerebro o ayude a retirar desechos sigue siendo una hipótesis sin confirmar.",
+    "fuente": "https://www.unsw.edu.au/newsroom/news/2026/04/Good-yawn-does-more-than-you-think"
+   },
+   {
+    "dato": "Una revisión de 2010 concluyó que las teorías que atribuyen al bostezo una función fisiológica (respiratoria, de activación o de regulación térmica) carecen de pruebas. Los defensores del enfriamiento cerebral lo discuten, así que el debate sigue abierto.",
+    "fuente": "https://pubmed.ncbi.nlm.nih.gov/20382180/"
+   }
+  ]
+ },
+ "verificacion": {
+  "cambios": [
+   "«22 adultos» cambiado a «22 personas» (voz, rótulo y paso 11): las fuentes consultadas no dan la edad de los participantes.",
+   "La cima del bostezo pasa de «unos 3 s» a «1 s» (escena de la bocanada y ritmo), para coincidir con el dato «1 segundo o menos».",
+   "Paso 3: la represión del bostezo ahora dice «a menudo» en lugar de «suele», como en la fuente.",
+   "Sorpresa: se quitó la frase «tu cuerpo distingue un bostezo de verdad de uno fingido», que no es lo que mide el estudio. Ahora dice que por dentro un bostezo se comporta distinto de una respiración honda.",
+   "Paso 16: se concretó que los videos eran de personas y animales.",
+   "Dato clave: se añadió que ScienceAlert avisaba de que el estudio aún no estaba revisado por pares.",
+   "No pude consultar en esta sesión las fuentes de PMC, Provine/baillement, neura y PubMed. Esos datos quedan como estaban."
+  ],
+  "afirmaciones": [
+   {
+    "texto": "Resonancia en tiempo real con 22 participantes",
+    "veredicto": "cierta",
+    "fuente": "UNSW; ScienceAlert"
+   },
+   {
+    "texto": "Al bostezar, el líquido cefalorraquídeo y la sangre venosa salen del cráneo juntos; al respirar hondo, el líquido entra",
+    "veredicto": "cierta",
+    "fuente": "UNSW"
+   },
+   {
+    "texto": "El efecto no apareció en todos los casos y fue menos frecuente en hombres",
+    "veredicto": "cierta",
+    "fuente": "ScienceAlert"
+   },
+   {
+    "texto": "Los bostezos se provocaron con videos de personas y animales bostezando",
+    "veredicto": "cierta",
+    "fuente": "UNSW"
+   },
+   {
+    "texto": "El flujo carotídeo aumenta alrededor de un tercio al inicio del bostezo",
+    "veredicto": "cierta",
+    "fuente": "ScienceAlert"
+   },
+   {
+    "texto": "Cada persona tiene un patrón de lengua propio, comparado con una huella dactilar",
+    "veredicto": "cierta",
+    "fuente": "UNSW"
+   },
+   {
+    "texto": "La sangre venosa sale unos 0,2 a 0,3 °C más caliente que la arterial que entra, y el enfriamiento cerebral es solo hipótesis",
+    "veredicto": "cierta",
+    "fuente": "UNSW"
+   },
+   {
+    "texto": "Bostezo humano de unos 6,5 s de media en 19 especies; el del ratón, 0,8 s",
+    "veredicto": "cierta",
+    "fuente": "STAT News"
+   },
+   {
+    "texto": "Faringe 3 o 4 veces más ancha, cima de 1 s o menos, laringe e hioides bajan",
+    "veredicto": "sin confirmar",
+    "fuente": "PMC9663362 (no consultada directamente)"
+   },
+   {
+    "texto": "El oxígeno al 100 % o el CO2 al 3 y 5 % no cambian los bostezos",
+    "veredicto": "sin confirmar",
+    "fuente": "Provine, 1987 (no consultada directamente; coincide con lo que se conoce del estudio)"
+   },
+   {
+    "texto": "Al reprimir el bostezo, la lengua a menudo sigue el mismo patrón",
+    "veredicto": "sin confirmar",
+    "fuente": "Neura Imaging (no consultada directamente); la nota de UNSW no menciona la represión"
+   },
+   {
+    "texto": "Revisión de 2010 sin pruebas de funciones fisiológicas del bostezo",
+    "veredicto": "sin confirmar",
+    "fuente": "PubMed 20382180 (no consultada directamente)"
+   }
+  ],
+  "confianza": "media"
+ }
+}

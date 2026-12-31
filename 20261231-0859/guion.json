@@ -1,0 +1,254 @@
+{
+ "titulo": "Por qué se te hace agua la boca antes de probar",
+ "descripcion": "Una gota de saliva corre contra una porción de pizza. Descubre qué la hace nacer y por qué el primer mordisco lo da tu cerebro.",
+ "portada": "TU CEREBRO YA MORDIÓ",
+ "pregunta_comentarios": "¿Qué comida te hace salivar con solo imaginarla?",
+ "hashtags": [
+  "#CuerpoHumano",
+  "#Saliva",
+  "#Cerebro",
+  "#DatoCurioso",
+  "#CienciaDivertida"
+ ],
+ "datos_clave": [
+  {
+   "dato": "Imaginar que se come un alimento aumentó la salivación frente a solo mirarlo, sobre todo con comida atractiva o ácida (un minuto de exposición por objeto; el tamaño exacto de la muestra no pudo confirmarse).",
+   "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5098730"
+  },
+  {
+   "dato": "Ver limones y limonada dentro de una caja de plástico no cambió la saliva respecto a la basal; oler los limones sí aumentó el flujo en la mayoría de los casos (1979).",
+   "fuente": "https://journals.sagepub.com/doi/10.1068/p080339"
+  },
+  {
+   "dato": "Los nervios parasimpáticos activan receptores muscarínicos, sube el calcio, se abren los canales de cloruro TMEM16A y el agua sigue por ósmosis.",
+   "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4343136"
+  },
+  {
+   "dato": "Los núcleos salivales están en el tronco del encéfalo y controlan las glándulas salivales por los nervios facial y glosofaríngeo.",
+   "fuente": "https://en.wikipedia.org/wiki/Salivatory_nuclei"
+  },
+  {
+   "dato": "La saliva es un 99,5 % agua.",
+   "fuente": "https://lecturio.com/concepts/salivary-glands"
+  },
+  {
+   "dato": "En un sistema in vitro que imita la acidificación del estómago, la amilasa salival explicó hasta el 80 % de la hidrólisis del almidón del pan en los primeros 30 minutos (dato de laboratorio).",
+   "fuente": "https://pubs.rsc.org/en/content/articlelanding/2018/fo/c7fo01484h"
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "No muerdas todavía: tu cerebro ya mordió esta pizza.",
+   "concepto": "Ya mordió",
+   "palabra_clave": "mordió",
+   "visual": "Fotograma 0: la porción de pizza ya está a 30 cm de la boca cerrada de la mujer, con el queso estirado al límite y el vapor a contraluz. Ella traga saliva y se ve el gesto en la garganta. En el primer segundo el hilo de queso se rompe en cámara lenta y su mandíbula se mueve apenas, como si masticara aire.",
+   "tono_voz": "Urgent, hushed sports-final suspense, like a commentator whispering at the start of a race, with a hint of dry humor.",
+   "rotulo": "Ya mordió",
+   "aparte": false
+  },
+  {
+   "voz": "Tus ojos ven el queso. Tu nariz atrapa el vapor. Dos señales suben al cerebro.",
+   "concepto": "Dos señales al cerebro",
+   "palabra_clave": "señales",
+   "visual": "La cabeza de la mujer se vuelve de cristal soplado de perfil, con la miniatura fija y un punto encendido. La luz de la pizza entra por los ojos y las moléculas de olor con el vapor suben al techo verde albahaca de la nariz. Dos hilos de luz viajan al cerebro violeta berenjena.",
+   "tono_voz": "Quick, clear and amazed, like telling a friend a cool secret, short beats between sentences.",
+   "aparte": false
+  },
+  {
+   "voz": "Pero ver no basta. Con la pizza bajo una campana, casi nada pasa. Con limones tras plástico, tampoco.",
+   "concepto": "Ver no basta",
+   "palabra_clave": "campana",
+   "visual": "Plano fijo casi cómico de unos 4 s: la pizza queda tapada por una campana de vidrio y la mujer la mira con cara de espera. Su boca apenas responde y no pasa nada. Junto a ella, una caja de plástico con limones tampoco mueve nada.",
+   "tono_voz": "Deadpan, dry humor, slightly slower, a comic beat of silence after 'casi nada pasa'.",
+   "aparte": false
+  },
+  {
+   "voz": "Ayuda mucho ensayar el bocado. En un experimento, imaginar comer dio más saliva que solo mirar. Tu boca se prepara para lo que ya masticas en tu cabeza.",
+   "concepto": "Tu cerebro ensaya",
+   "palabra_clave": "ensayar",
+   "visual": "Se levanta la campana y sale el aroma. La mujer cierra los ojos y mueve apenas la mandíbula, masticando aire. Dentro de la cabeza de cristal, el cerebro violeta se ilumina con imágenes del crujido, el calor y la sal. Cortes rápidos de 2 s.",
+   "tono_voz": "Rising amazement, a revelation twist, warm and a bit conspiratorial, landing the last sentence with wonder.",
+   "aparte": false
+  },
+  {
+   "voz": "La orden baja por nervios hasta tus glándulas: racimos de células, como uvas huecas.",
+   "concepto": "Racimos como uvas",
+   "palabra_clave": "glándulas",
+   "visual": "Ráfaga descendente por la cabeza de cristal: del cerebro al tronco del encéfalo y por los nervios hasta una glándula rosa salmón. Entramos en ella: racimos de células translúcidas como uvas huecas, con luz que las atraviesa, lente macro y poca profundidad de campo.",
+   "tono_voz": "Brisk and curious, flowing downward with the camera, light wonder.",
+   "aparte": false
+  },
+  {
+   "voz": "Sube el calcio, sale cloruro, el sodio sigue, y la sal arrastra el agua, como la berenjena salada que suda. Nace la gota.",
+   "concepto": "La sal arrastra agua",
+   "palabra_clave": "sal",
+   "visual": "El plano más largo y bello, unos 5 s sin corte: dentro de un racimo, destellos de calcio, la sal entra al hueco central y el agua la sigue como sudor de berenjena salada. El hueco se llena y nace una gota turquesa brillante.",
+   "tono_voz": "Soft, awed and tender, slower pace, almost a whisper of beauty, then a gentle 'Nace la gota' with emotion.",
+   "aparte": false
+  },
+  {
+   "voz": "Lleva una pasajera: la amilasa, unas tijeras que cortan almidón.",
+   "concepto": "Tijeras que cortan",
+   "palabra_clave": "tijeras",
+   "visual": "Una bolsita del racimo suelta dentro de la gota turquesa una enzima: unas tijeritas doradas, siempre iguales, que flotan abiertas dentro de ella.",
+   "tono_voz": "Tender and playful, affection for the little drop and its passenger.",
+   "aparte": false
+  },
+  {
+   "voz": "La gota brota bajo tu lengua y gana la carrera.",
+   "concepto": "La gota gana",
+   "palabra_clave": "gana",
+   "visual": "Tobogán a toda velocidad por un conducto melocotón de unos 5 cm, alternando con la pizza cada vez más cerca de la boca. La gota brota bajo la lengua junto al frenillo, en la boca granate oscuro, y forma un charco brillante mientras las tijeras esperan abiertas.",
+   "tono_voz": "Fast and breathless like a race finish, then a proud triumphant beat on 'gana la carrera'.",
+   "aparte": false
+  },
+  {
+   "voz": "Un amigo roba la porción. Las tijeras cortan aire.",
+   "concepto": "¡Le roban la pizza!",
+   "palabra_clave": "roba",
+   "visual": "Frenazo y silencio: la mano de un amigo entra en cuadro y se lleva la porción. La mujer queda con la boca abierta y las tijeritas doradas cortando el aire dentro de su boca.",
+   "tono_voz": "Sudden stop, deadpan comedy, flat dry delivery after a half-second silence.",
+   "aparte": false
+  },
+  {
+   "voz": "Muerdes, y las tijeras cortan el almidón. El primer mordisco lo dio tu cerebro.",
+   "concepto": "El primer mordisco",
+   "palabra_clave": "cerebro",
+   "visual": "Ella le quita la porción y muerde: el collar de almidón estalla en trozos y las tijeras siguen trabajando camino del estómago. Último plano igual que el inicio: otra porción humeante a 30 cm de su boca y ella vuelve a tragar saliva, cierre en bucle.",
+   "tono_voz": "Satisfied, warm and amused, delivering the final line slowly with a smile, a mic-drop of wonder.",
+   "aparte": false
+  }
+ ],
+ "vision": {
+  "idea": "Una porción de pizza tarda una eternidad en recorrer los últimos 30 cm hasta la boca de una mujer, y todo el video ocurre en ese trayecto en cámara muy lenta. Mientras el queso se estira fuera, dentro de su cabeza de cristal una gota tiene que nacer, llenarse, bajar por un tobogán de 5 cm y llegar a la boca antes que el bocado.",
+  "protagonista": "Una gota de saliva turquesa que lleva dentro una sola pasajera: la enzima amilasa, unas tijeritas doradas siempre iguales. Quiere llegar antes que la pizza y tener algo que cortar. Su rival es la porción, que se acerca un poco más cada vez que volvemos a la mesa.",
+  "tono": "Carrera absurda contada con total seriedad: suspense de final deportiva, ternura por la gota y humor seco. Frases cortas y habladas, sin tono de clase.",
+  "look": "Trattoria de noche convertida en miniatura de lujo. Fuera: mantel rojo tomate, lámpara cálida baja, queso brillante, vapor a contraluz y piel real con luz de cena. Dentro: cristal soplado y tejidos translúcidos y jugosos, como gelatina y caramelo, con luz que los atraviesa. Cada lugar tiene un solo color de fondo: mesa rojo tomate, nariz verde albahaca, cerebro violeta berenjena, glándula rosa salmón, conducto melocotón, boca granate oscuro. El turquesa se reserva para la saliva y el dorado para la enzima; ningún otro objeto usa esos colores. Lente macro de 60 a 100 mm con poca profundidad de campo dentro, y 35 mm muy cerca de la cara fuera. Cada entrada empieza con la cabeza de cristal de perfil reconocible, y una miniatura fija de ese perfil con un punto encendido indica dónde estamos. Cámara lenta, siempre hacia delante. Nada de fondo negro con neón, esqueletos ni copias fantasma.",
+  "pasos": [
+   "Una porción de pizza humeante se detiene a 30 cm de la boca de una mujer. Todavía no la ha tocado, pero traga saliva: se ve el gesto en la garganta.",
+   "La luz de la pizza entra por sus ojos y las moléculas de olor suben con el vapor hasta el techo de la nariz. Su cabeza se vuelve de cristal y vemos las dos señales viajar al cerebro.",
+   "Pero ver no basta. Prueba en la misma mesa: la pizza queda tapada por una campana de vidrio y no pasa casi nada. En un estudio de 1979, mirar limones dentro de una caja de plástico no cambió la saliva.",
+   "Se levanta la campana y sale el aroma. Al sumarse el olor a la vista, la respuesta crece: en un ensayo con 46 personas, la saliva aumentó con cada sentido añadido.",
+   "Con esas pistas, el cerebro ensaya el bocado: imagina el crujido, el calor y la sal. Ella cierra los ojos y mueve apenas la mandíbula, masticando aire.",
+   "Ese ensayo empuja la señal hacia abajo, hasta los núcleos salivales del tronco del encéfalo, el interruptor de la saliva, justo encima de la nuca.",
+   "Desde ahí la orden sale por nervios hacia tres pares de glándulas grandes: delante de las orejas, bajo la mandíbula y bajo la lengua. Las de bajo la mandíbula ya aportan cerca de dos tercios de la saliva en reposo.",
+   "Entramos en la glándula: racimos de células, como uvas huecas. El nervio suelta acetilcolina sobre ellas y dentro de cada célula sube el calcio.",
+   "El calcio abre unas compuertas y el cloruro sale hacia el hueco central del racimo. El sodio lo sigue, y ahora hay sal al otro lado.",
+   "La sal arrastra el agua, igual que una rodaja de berenjena salada empieza a sudar. El hueco se llena: ha nacido nuestra gota, más de un 99 % agua.",
+   "Las células también vacían en la gota bolsitas cargadas de proteínas. De una de ellas cae la amilasa, las tijeras doradas: la gota ya lleva su enzima antes de que haya comida.",
+   "Unas células con forma de pulpo abrazan el racimo y lo aprietan. La gota sale disparada por un conducto de unos 5 cm.",
+   "Los músculos de la cara y la boca pueden exprimir además la saliva que ya esperaba en los conductos. Ese chorrito sería, según un equipo del King's College de Londres, la sensación de «se me hace agua la boca».",
+   "La gota brota bajo la lengua, junto al frenillo, y forma un charco brillante. Ha ganado la carrera: la pizza sigue fuera y las tijeras esperan abiertas.",
+   "Por fin entra el bocado. La gota empapa la masa y la amilasa corta el almidón, un largo collar de azúcares, en trozos pequeños.",
+   "Al tragar, las tijeras viajan dentro del bocado y siguen cortando en el estómago hasta que el ácido las frena. En un estómago de laboratorio, cortaron hasta el 80 % del almidón del pan en 30 minutos."
+  ],
+  "sorpresa": "Hacia el segundo 16, la campana de vidrio rompe lo que todos creen: con solo ver la pizza, la boca apenas responde. Hacia el segundo 24 llega el giro: ayuda mucho que el cerebro ensaye el bocado. En un experimento, imaginar que comían les hizo salivar más que solo mirar la misma comida. Tu boca no se prepara para lo que ves, sino para lo que ya estás comiendo en tu cabeza.",
+  "final": "La gota gana, las tijeras se abren, la boca se abre… y la mano de un amigo entra en cuadro y se lleva la porción. Silencio, ella con la boca abierta y las tijeritas doradas cortando el aire. Ella le quita la porción de vuelta y muerde: el collar de almidón estalla en trozos y las tijeras siguen trabajando camino del estómago. Último plano: en la mesa aparece otra porción humeante a 30 cm de su boca y ella vuelve a tragar saliva, el mismo encuadre del inicio, para cerrar en bucle. Frase de cierre: «El primer mordisco lo dio tu cerebro».",
+  "ritmo": "Arranque inmediato con la porción acercándose y la voz antes del primer segundo. Del 0 al 14, planos de 2 a 2,5 s. Del 14 al 24, la prueba de la campana respira con un plano fijo casi cómico de unos 4 s. Del 24 al 34, ráfaga descendente de cerebro, tronco y glándula, con planos de 1,5 a 2 s. Del 34 al 42, el plano más largo y bello: la sal atrae el agua y nace la gota, unos 5 s sin corte. Del 42 al 50, tobogán a toda velocidad, alternando con la pizza cada vez más cerca. Del 50 al 56, frenazo y silencio cuando el amigo roba la porción. Del 56 al 64, mordisco, cortes de las tijeras y bucle. La mesa vuelve cada 8 a 10 s para no perder nunca a la persona.",
+  "duracion": 64.0,
+  "escenas_3d": 20,
+  "color_texto": "#FFF1D6",
+  "datos_clave": [
+   {
+    "dato": "Imaginar que se come un alimento aumentó la salivación frente a solo mirarlo, sobre todo con comida atractiva o ácida (un minuto de exposición por objeto; el tamaño exacto de la muestra no pudo confirmarse).",
+    "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5098730"
+   },
+   {
+    "dato": "Ver limones y limonada dentro de una caja de plástico no cambió la saliva respecto a la basal; oler los limones sí aumentó el flujo en la mayoría de los casos (1979).",
+    "fuente": "https://journals.sagepub.com/doi/10.1068/p080339"
+   },
+   {
+    "dato": "En 46 personas sanas, la saliva aumentó al sumar niveles sensoriales: olor, vista, gusto y masticación. La secreción de amilasa subió sobre todo al masticar, así que antes del bocado conviene decir que la enzima ya está presente, no que se dispara.",
+    "fuente": "https://agris.fao.org/search/en/records/669f733700eb85b7d72d156f"
+   },
+   {
+    "dato": "Guy Carpenter (King's College de Londres) propone que la sensación de boca hecha agua se debe a chorritos de saliva expulsados cuando los músculos faciales aprietan conductos dilatados, y no a un reflejo sostenido. El estudio tuvo solo 5 personas y el tema sigue en debate (un estudio de 2016 halló aumento de saliva al simular comer): presentarlo como propuesta.",
+    "fuente": "https://www.nbcnews.com/health/body-odd/we-dont-actually-salivate-thought-food-flna1c6437187"
+   },
+   {
+    "dato": "Los nervios parasimpáticos activan receptores muscarínicos, sube el calcio, se abren los canales de cloruro TMEM16A y el agua sigue por ósmosis, en parte por acuaporinas.",
+    "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4343136"
+   },
+   {
+    "dato": "Los núcleos salivales están en el tronco del encéfalo: el superior controla las glándulas submandibulares y sublinguales por el nervio facial, y el inferior la parótida por el glosofaríngeo.",
+    "fuente": "https://en.wikipedia.org/wiki/Salivatory_nuclei"
+   },
+   {
+    "dato": "En reposo, las glándulas submandibulares aportan alrededor del 65 % de la saliva y las parótidas cerca del 20 %. La saliva es un 99,5 % agua.",
+    "fuente": "https://lecturio.com/concepts/salivary-glands"
+   },
+   {
+    "dato": "En un sistema in vitro que imita la acidificación del estómago, la amilasa salival explicó hasta el 80 % de la hidrólisis del almidón del pan en los primeros 30 minutos. Es un dato de laboratorio, no medido en personas.",
+    "fuente": "https://pubs.rsc.org/en/content/articlelanding/2018/fo/c7fo01484h"
+   }
+  ]
+ },
+ "verificacion": {
+  "cambios": [
+   "Escena 4: quité 'sesenta personas', porque no pude confirmar el tamaño de la muestra, y dejé 'en un experimento'.",
+   "Escena 4: cambié 'Lo que más ayuda' por 'Ayuda mucho'. Los datos muestran que la saliva sube más al masticar y probar, no al imaginar.",
+   "Sorpresa: mismos dos cambios (sin la cifra de 60 y con 'ayuda mucho').",
+   "Datos_clave: quité '60 participantes' y avisé de que la muestra no pudo confirmarse.",
+   "Datos_clave 1979: añadí que oler los limones sí aumentó el flujo, para no sugerir que ningún sentido funciona.",
+   "Datos_clave: precisé que el 80 % es de hidrólisis in vitro atribuida a la amilasa salival. Añadí el contraste del estudio de 2016 con el de Carpenter."
+  ],
+  "afirmaciones": [
+   {
+    "texto": "Imaginar comer da más saliva que solo mirar",
+    "veredicto": "cierta",
+    "fuente": "Keesman et al. 2016, PLoS ONE (PMC5098730)"
+   },
+   {
+    "texto": "En un experimento con sesenta personas",
+    "veredicto": "sin confirmar",
+    "fuente": "No se pudo abrir el texto completo de PMC5098730; cifra quitada"
+   },
+   {
+    "texto": "Limones tras plástico no cambian la saliva",
+    "veredicto": "cierta",
+    "fuente": "Perception 1979, 8:339 (doi 10.1068/p080339)"
+   },
+   {
+    "texto": "Ver la comida casi no provoca saliva",
+    "veredicto": "cierta",
+    "fuente": "Perception 1979; Ilangakoon y Carpenter (King's College), muestra de 5 personas"
+   },
+   {
+    "texto": "Lo que más ayuda es imaginar",
+    "veredicto": "exagerada",
+    "fuente": "Estudio de 46 personas: masticar y probar dan más saliva"
+   },
+   {
+    "texto": "Calcio, cloruro (TMEM16A), sodio y ósmosis forman la gota",
+    "veredicto": "cierta",
+    "fuente": "PMC4343136"
+   },
+   {
+    "texto": "Núcleos salivales en el tronco del encéfalo, por los nervios facial y glosofaríngeo",
+    "veredicto": "cierta",
+    "fuente": "Wikipedia: Salivatory nuclei"
+   },
+   {
+    "texto": "Submandibulares ~65 % y parótidas ~20 % de la saliva en reposo; saliva 99,5 % agua",
+    "veredicto": "cierta",
+    "fuente": "Lecturio / textos de fisiología"
+   },
+   {
+    "texto": "La amilasa corta el almidón",
+    "veredicto": "cierta",
+    "fuente": "Freitas et al. 2018, Food & Function"
+   },
+   {
+    "texto": "Hasta 80 % del almidón del pan en 30 minutos en un estómago de laboratorio",
+    "veredicto": "cierta",
+    "fuente": "Freitas et al. 2018, Food & Function 9:200-208"
+   },
+   {
+    "texto": "Chorritos de saliva por músculos faciales como origen del 'se me hace agua la boca' (Carpenter)",
+    "veredicto": "sin confirmar",
+    "fuente": "NBC News; propuesta con solo 5 personas, presentada como hipótesis"
+   }
+  ],
+  "confianza": "media"
+ }
+}
