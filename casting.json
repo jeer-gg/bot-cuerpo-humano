@@ -1,0 +1,1956 @@
+{
+ "voces": {
+  "Achird": {
+   "nombre": "Achird",
+   "genero": "male"
+  },
+  "Algenib": {
+   "nombre": "Algenib",
+   "genero": "male"
+  },
+  "Algieba": {
+   "nombre": "Algieba",
+   "genero": "male"
+  },
+  "Alnilam": {
+   "nombre": "Alnilam",
+   "genero": "male"
+  },
+  "Charon": {
+   "nombre": "Charon",
+   "genero": "male"
+  },
+  "Enceladus": {
+   "nombre": "Enceladus",
+   "genero": "male"
+  },
+  "Fenrir": {
+   "nombre": "Fenrir",
+   "genero": "male"
+  },
+  "Iapetus": {
+   "nombre": "Iapetus",
+   "genero": "male"
+  },
+  "Orus": {
+   "nombre": "Orus",
+   "genero": "male"
+  },
+  "Puck": {
+   "nombre": "Puck",
+   "genero": "male"
+  },
+  "Rasalgethi": {
+   "nombre": "Rasalgethi",
+   "genero": "male"
+  },
+  "Sadachbia": {
+   "nombre": "Sadachbia",
+   "genero": "male"
+  },
+  "Sadaltager": {
+   "nombre": "Sadaltager",
+   "genero": "male"
+  },
+  "Schedar": {
+   "nombre": "Schedar",
+   "genero": "male"
+  },
+  "Umbriel": {
+   "nombre": "Umbriel",
+   "genero": "male"
+  },
+  "Zubenelgenubi": {
+   "nombre": "Zubenelgenubi",
+   "genero": "male"
+  },
+  "Achernar": {
+   "nombre": "Achernar",
+   "genero": "female"
+  },
+  "Aoede": {
+   "nombre": "Aoede",
+   "genero": "female"
+  },
+  "Autonoe": {
+   "nombre": "Autonoe",
+   "genero": "female"
+  },
+  "Callirrhoe": {
+   "nombre": "Callirrhoe",
+   "genero": "female"
+  },
+  "Despina": {
+   "nombre": "Despina",
+   "genero": "female"
+  },
+  "Erinome": {
+   "nombre": "Erinome",
+   "genero": "female"
+  },
+  "Gacrux": {
+   "nombre": "Gacrux",
+   "genero": "female"
+  },
+  "Kore": {
+   "nombre": "Kore",
+   "genero": "female"
+  },
+  "Laomedeia": {
+   "nombre": "Laomedeia",
+   "genero": "female"
+  },
+  "Leda": {
+   "nombre": "Leda",
+   "genero": "female"
+  },
+  "Pulcherrima": {
+   "nombre": "Pulcherrima",
+   "genero": "female"
+  },
+  "Sulafat": {
+   "nombre": "Sulafat",
+   "genero": "female"
+  },
+  "Vindemiatrix": {
+   "nombre": "Vindemiatrix",
+   "genero": "female"
+  },
+  "Zephyr": {
+   "nombre": "Zephyr",
+   "genero": "female"
+  },
+  "es-419-tutor-5": {
+   "nombre": "Tutor 5",
+   "genero": "male",
+   "que": "29-year-old Therapist from Mexico. Speaks Mexican Spanish. Voice is relaxed."
+  },
+  "es-419-commercial-4": {
+   "nombre": "Commercial Voiceover 4",
+   "genero": "male",
+   "que": "21-year-old Reality TV Star from Mexico. Speaks Mexican Spanish. Voice is textured, resonant, and soothing."
+  },
+  "es-419-podcaster-1": {
+   "nombre": "Podcaster 1",
+   "genero": "male",
+   "que": "37-year-old Radio Host from Mexico. Speaks Mexican Spanish. Currently in a bookstore. Tone is professional yet approachable."
+  },
+  "es-419-podcaster-13": {
+   "nombre": "Podcaster 13",
+   "genero": "female",
+   "que": "Mid 30s Arts and culture correspondent from Bucaramanga, Colombia. Speaks Colombian Spanish. Voice is soft-edged and relaxed."
+  },
+  "es-419-podcaster-2": {
+   "nombre": "Podcaster 2",
+   "genero": "female",
+   "que": "25-year-old Radio Host from Mexico. Speaks Mexican Spanish. Currently on npr. Tone is professional yet approachable."
+  },
+  "es-419-podcaster-3": {
+   "nombre": "Podcaster 3",
+   "genero": "male",
+   "que": "37-year-old Podcast Interviewer from Mexico. Speaks Mexican Spanish. Voice is cool, confident, and collaborative."
+  },
+  "es-419-podcaster-4": {
+   "nombre": "Podcaster 4",
+   "genero": "male",
+   "que": "43-year-old Podcast Interviewer from Mexico. Speaks Mexican Spanish. Currently brainstorming in a meeting. Sounds confident and clear."
+  },
+  "es-419-tutor-3": {
+   "nombre": "Tutor 3",
+   "genero": "female",
+   "que": "56-year-old Professor from Mexico. Speaks Mexican Spanish. Voice is highly approachable."
+  },
+  "es-419-assistant-1": {
+   "nombre": "Digital Assistant 1",
+   "genero": "female",
+   "que": "25-year-old Sibling from Mexico. Speaks Mexican Spanish. Voice is highly approachable."
+  },
+  "es-419-assistant-2": {
+   "nombre": "Digital Assistant 2",
+   "genero": "female",
+   "que": "39-year-old Friend from Mexico. Speaks Mexican Spanish. Voice is laid-back, encouraging, and chill."
+  },
+  "es-419-assistant-6": {
+   "nombre": "Digital Assistant 6",
+   "genero": "female",
+   "que": "47-year-old Parent from Mexico. Speaks Mexican Spanish. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+  },
+  "es-419-assistant-9": {
+   "nombre": "Digital Assistant 9",
+   "genero": "male",
+   "que": "28-year-old Sibling from Mexico. Speaks Mexican Spanish. Voice is crisp and eager."
+  },
+  "es-419-commercial-1": {
+   "nombre": "Commercial Voiceover 1",
+   "genero": "male",
+   "que": "24-year-old Influencer from Mexico. Speaks Mexican Spanish. Currently in a bookstore. Tone is professional yet approachable."
+  },
+  "es-419-commercial-11": {
+   "nombre": "Commercial Voiceover 11",
+   "genero": "male",
+   "que": "27-year-old Influencer from Mexico. Speaks Mexican Spanish. Currently on npr. Tone is professional yet approachable."
+  },
+  "es-419-commercial-12": {
+   "nombre": "Commercial Voiceover 12",
+   "genero": "male",
+   "que": "23-year-old Influencer from Mexico. Speaks Mexican Spanish. Currently at a meditation retreat. Sounds confident and clear."
+  },
+  "es-419-commercial-6": {
+   "nombre": "Commercial Voiceover 6",
+   "genero": "female",
+   "que": "23-year-old Influencer from Mexico. Speaks Mexican Spanish. Voice is deep, velvety, and unhurried."
+  },
+  "es-419-commercial-8": {
+   "nombre": "Commercial Voiceover 8",
+   "genero": "female",
+   "que": "24-year-old Influencer from Mexico. Speaks Mexican Spanish. Currently sitting next to you on the bus. Sounds confident and clear."
+  },
+  "es-419-commercial-9": {
+   "nombre": "Commercial Voiceover 9",
+   "genero": "female",
+   "que": "28-year-old Influencer from Mexico. Speaks Mexican Spanish. Tone is objective, direct, and helpful"
+  }
+ },
+ "medidas": {
+  "Achird": {
+   "tono": 186.0,
+   "variacion": 4.15,
+   "palabras_s": 3.19,
+   "brillo": 1448
+  },
+  "Algenib": {
+   "tono": 153.8,
+   "variacion": 4.76,
+   "palabras_s": 2.81,
+   "brillo": 1533
+  },
+  "Algieba": {
+   "tono": 137.9,
+   "variacion": 5.29,
+   "palabras_s": 2.63,
+   "brillo": 1938
+  },
+  "Alnilam": {
+   "tono": 153.8,
+   "variacion": 5.11,
+   "palabras_s": 2.77,
+   "brillo": 1472
+  },
+  "Charon": {
+   "tono": 179.8,
+   "variacion": 4.38,
+   "palabras_s": 3.03,
+   "brillo": 1455
+  },
+  "Enceladus": {
+   "tono": 144.1,
+   "variacion": 3.82,
+   "palabras_s": 2.89,
+   "brillo": 1660
+  },
+  "Fenrir": {
+   "tono": 190.5,
+   "variacion": 4.09,
+   "palabras_s": 3.05,
+   "brillo": 1814
+  },
+  "Iapetus": {
+   "tono": 173.9,
+   "variacion": 5.42,
+   "palabras_s": 3.04,
+   "brillo": 1700
+  },
+  "Orus": {
+   "tono": 192.8,
+   "variacion": 4.61,
+   "palabras_s": 2.67,
+   "brillo": 1937
+  },
+  "Puck": {
+   "tono": 188.2,
+   "variacion": 4.16,
+   "palabras_s": 2.75,
+   "brillo": 1840
+  },
+  "Rasalgethi": {
+   "tono": 169.3,
+   "variacion": 5.37,
+   "palabras_s": 2.86,
+   "brillo": 1587
+  },
+  "Sadachbia": {
+   "tono": 177.8,
+   "variacion": 5.05,
+   "palabras_s": 2.93,
+   "brillo": 1760
+  },
+  "Sadaltager": {
+   "tono": 181.8,
+   "variacion": 5.14,
+   "palabras_s": 2.71,
+   "brillo": 1569
+  },
+  "Schedar": {
+   "tono": 183.9,
+   "variacion": 4.03,
+   "palabras_s": 2.86,
+   "brillo": 2183
+  },
+  "Umbriel": {
+   "tono": 173.9,
+   "variacion": 4.27,
+   "palabras_s": 2.52,
+   "brillo": 1841
+  },
+  "Zubenelgenubi": {
+   "tono": 195.1,
+   "variacion": 5.04,
+   "palabras_s": 2.89,
+   "brillo": 1482
+  },
+  "Achernar": {
+   "tono": 262.3,
+   "variacion": 5.15,
+   "palabras_s": 2.58,
+   "brillo": 1595
+  },
+  "Aoede": {
+   "tono": 205.1,
+   "variacion": 3.46,
+   "palabras_s": 2.99,
+   "brillo": 1568
+  },
+  "Autonoe": {
+   "tono": 213.3,
+   "variacion": 5.23,
+   "palabras_s": 2.69,
+   "brillo": 1302
+  },
+  "Callirrhoe": {
+   "tono": 192.8,
+   "variacion": 4.49,
+   "palabras_s": 3.11,
+   "brillo": 1271
+  },
+  "Despina": {
+   "tono": 225.4,
+   "variacion": 4.55,
+   "palabras_s": 2.73,
+   "brillo": 1606
+  },
+  "Erinome": {
+   "tono": 210.5,
+   "variacion": 3.64,
+   "palabras_s": 2.84,
+   "brillo": 1590
+  },
+  "Gacrux": {
+   "tono": 188.2,
+   "variacion": 4.3,
+   "palabras_s": 2.58,
+   "brillo": 1960
+  },
+  "Kore": {
+   "tono": 228.6,
+   "variacion": 5.25,
+   "palabras_s": 2.77,
+   "brillo": 1528
+  },
+  "Laomedeia": {
+   "tono": 213.3,
+   "variacion": 4.42,
+   "palabras_s": 3.09,
+   "brillo": 1337
+  },
+  "Leda": {
+   "tono": 210.5,
+   "variacion": 2.31,
+   "palabras_s": 2.68,
+   "brillo": 1206
+  },
+  "Pulcherrima": {
+   "tono": 133.3,
+   "variacion": 3.43,
+   "palabras_s": 2.87,
+   "brillo": 1301
+  },
+  "Sulafat": {
+   "tono": 246.2,
+   "variacion": 4.16,
+   "palabras_s": 2.88,
+   "brillo": 1465
+  },
+  "Vindemiatrix": {
+   "tono": 213.3,
+   "variacion": 5.13,
+   "palabras_s": 2.82,
+   "brillo": 1932
+  },
+  "Zephyr": {
+   "tono": 213.3,
+   "variacion": 3.06,
+   "palabras_s": 3.11,
+   "brillo": 1379
+  },
+  "es-419-tutor-5": {
+   "tono": 149.5,
+   "variacion": 4.2,
+   "palabras_s": 2.77,
+   "brillo": 1689
+  },
+  "es-419-commercial-4": {
+   "tono": 137.9,
+   "variacion": 2.94,
+   "palabras_s": 2.92,
+   "brillo": 1622
+  },
+  "es-419-podcaster-1": {
+   "tono": 166.7,
+   "variacion": 4.63,
+   "palabras_s": 2.76,
+   "brillo": 1675
+  },
+  "es-419-podcaster-13": {
+   "tono": 228.6,
+   "variacion": 4.69,
+   "palabras_s": 2.95,
+   "brillo": 1245
+  },
+  "es-419-podcaster-2": {
+   "tono": 285.7,
+   "variacion": 3.66,
+   "palabras_s": 2.92,
+   "brillo": 1250
+  },
+  "es-419-podcaster-3": {
+   "tono": 134.5,
+   "variacion": 3.76,
+   "palabras_s": 2.48,
+   "brillo": 1568
+  },
+  "es-419-podcaster-4": {
+   "tono": 126.0,
+   "variacion": 3.39,
+   "palabras_s": 3.17,
+   "brillo": 1303
+  },
+  "es-419-tutor-3": {
+   "tono": 228.6,
+   "variacion": 3.96,
+   "palabras_s": 2.84,
+   "brillo": 1260
+  },
+  "es-419-assistant-1": {
+   "tono": 250.0,
+   "variacion": 3.34,
+   "palabras_s": 2.91,
+   "brillo": 873
+  },
+  "es-419-assistant-2": {
+   "tono": 275.9,
+   "variacion": 3.96,
+   "palabras_s": 2.8,
+   "brillo": 1324
+  },
+  "es-419-assistant-6": {
+   "tono": 205.1,
+   "variacion": 3.2,
+   "palabras_s": 2.28,
+   "brillo": 1316
+  },
+  "es-419-assistant-9": {
+   "tono": 133.3,
+   "variacion": 4.07,
+   "palabras_s": 3.01,
+   "brillo": 1471
+  },
+  "es-419-commercial-1": {
+   "tono": 146.8,
+   "variacion": 3.32,
+   "palabras_s": 2.88,
+   "brillo": 1679
+  },
+  "es-419-commercial-11": {
+   "tono": 146.8,
+   "variacion": 5.12,
+   "palabras_s": 3.13,
+   "brillo": 966
+  },
+  "es-419-commercial-12": {
+   "tono": 161.6,
+   "variacion": 4.07,
+   "palabras_s": 2.85,
+   "brillo": 1866
+  },
+  "es-419-commercial-6": {
+   "tono": 228.6,
+   "variacion": 3.27,
+   "palabras_s": 3.25,
+   "brillo": 1432
+  },
+  "es-419-commercial-8": {
+   "tono": 275.9,
+   "variacion": 4.42,
+   "palabras_s": 2.91,
+   "brillo": 1128
+  },
+  "es-419-commercial-9": {
+   "tono": 285.7,
+   "variacion": 4.32,
+   "palabras_s": 3.28,
+   "brillo": 1506
+  }
+ },
+ "notas1": {
+  "es-419-commercial-11": [
+   {
+    "detiene": 6,
+    "retiene": 6,
+    "emocion": 5,
+    "natural": 6,
+    "acento": 7,
+    "por_que": "Tono neutro y claro, aunque algo convencional en su entrega."
+   },
+   {
+    "detiene": 5,
+    "retiene": 5,
+    "emocion": 4,
+    "natural": 6,
+    "acento": 6,
+    "por_que": "Narración plana que suena más a lectura que a curiosidad asombrosa."
+   }
+  ],
+  "Zubenelgenubi": [
+   {
+    "detiene": 7,
+    "retiene": 6,
+    "emocion": 7,
+    "natural": 5,
+    "acento": 6,
+    "por_que": "Buen gancho y dramatismo, genera intriga desde el inicio."
+   },
+   {
+    "detiene": 4,
+    "retiene": 6,
+    "emocion": 4,
+    "natural": 9,
+    "acento": 6,
+    "por_que": "Demasiado relajada y conversacional; le falta la tensión necesaria para enganchar."
+   }
+  ],
+  "es-419-tutor-5": [
+   {
+    "detiene": 5,
+    "retiene": 5,
+    "emocion": 6,
+    "natural": 4,
+    "acento": 7,
+    "por_que": "Estilo susurrado llamativo, pero puede cansar a largo plazo."
+   },
+   {
+    "detiene": 10,
+    "retiene": 7,
+    "emocion": 9,
+    "natural": 5,
+    "acento": 5,
+    "por_que": "Impacto inicial máximo por el tono grave, aunque suena procesada artificialmente."
+   }
+  ],
+  "Callirrhoe": [
+   {
+    "detiene": 7,
+    "retiene": 7,
+    "emocion": 6,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Cadencia dinámica y natural, ideal para retener en móvil."
+   },
+   {
+    "detiene": 7,
+    "retiene": 6,
+    "emocion": 7,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Tono de misterio algo forzado que pierde naturalidad al respirar."
+   }
+  ],
+  "es-419-podcaster-3": [
+   {
+    "detiene": 4,
+    "retiene": 4,
+    "emocion": 4,
+    "natural": 4,
+    "acento": 6,
+    "por_que": "Demasiado pausado y teatral, pierde agilidad para video corto."
+   },
+   {
+    "detiene": 7,
+    "retiene": 5,
+    "emocion": 8,
+    "natural": 6,
+    "acento": 10,
+    "por_que": "Dramática y pausada, capta interés inicial pero suena algo artificial."
+   }
+  ],
+  "es-419-podcaster-13": [
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 5,
+    "natural": 6,
+    "acento": 7,
+    "por_que": "Locución limpia y agradable, aunque con poca tensión dramática."
+   },
+   {
+    "detiene": 4,
+    "retiene": 3,
+    "emocion": 2,
+    "natural": 5,
+    "acento": 10,
+    "por_que": "Narración monótona que no logra transmitir el asombro necesario."
+   }
+  ],
+  "es-419-assistant-9": [
+   {
+    "detiene": 5,
+    "retiene": 7,
+    "emocion": 5,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Muy natural pero monótona; le falta fuerza para el scroll."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 5,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Voz clara y profesional, aunque algo menos emocional que el resto."
+   }
+  ],
+  "Achird": [
+   {
+    "detiene": 8,
+    "retiene": 6,
+    "emocion": 6,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Acento impecable, aunque suena un poco a comercial de radio."
+   },
+   {
+    "detiene": 6,
+    "retiene": 0,
+    "emocion": 2,
+    "natural": 0,
+    "acento": 10,
+    "por_que": "Ritmo dinámico y comercial, excelente dicción pero suena un poco a anuncio."
+   }
+  ],
+  "es-419-commercial-4": [
+   {
+    "detiene": 6,
+    "retiene": 8,
+    "emocion": 8,
+    "natural": 7,
+    "acento": 5,
+    "por_que": "El susurro genera intriga, pero el acento es menos neutro."
+   },
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 9,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Susurro inicial cautivador; gran naturalidad que genera cercanía y misterio."
+   }
+  ],
+  "Algenib": [
+   {
+    "detiene": 7,
+    "retiene": 5,
+    "emocion": 7,
+    "natural": 9,
+    "acento": 6,
+    "por_que": "Ritmo juvenil y dinámico, aunque el acento se siente localizado."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 5,
+    "acento": 5,
+    "por_que": "Imponente, pero suena algo artificial y rígida para un video corto."
+   }
+  ],
+  "Rasalgethi": [
+   {
+    "detiene": 9,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 6,
+    "acento": 9,
+    "por_que": "Excelente equilibrio entre misterio y calidad narrativa profesional."
+   },
+   {
+    "detiene": 6,
+    "retiene": 8,
+    "emocion": 5,
+    "natural": 10,
+    "acento": 7,
+    "por_que": "Voz profesional y equilibrada, perfecta para un estilo de documental clásico."
+   }
+  ],
+  "Algieba": [
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 10,
+    "natural": 5,
+    "acento": 7,
+    "por_que": "Voz cinematográfica impactante; imposible no quedarse escuchando el asombro."
+   },
+   {
+    "detiene": 6,
+    "retiene": 10,
+    "emocion": 7,
+    "natural": 6,
+    "acento": 7,
+    "por_que": "Voz cinematográfica excelente; la mejor para mantener la atención."
+   }
+  ],
+  "Autonoe": [
+   {
+    "detiene": 7,
+    "retiene": 7,
+    "emocion": 7,
+    "natural": 6,
+    "acento": 9,
+    "por_que": "Locución clara y profesional, pero suena algo estándar y plana."
+   },
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 6,
+    "natural": 8,
+    "acento": 7,
+    "por_que": "Voz profesional tipo comercial; buena pero no destaca en formato corto."
+   }
+  ],
+  "Aoede": [
+   {
+    "detiene": 5,
+    "retiene": 5,
+    "emocion": 5,
+    "natural": 5,
+    "acento": 7,
+    "por_que": "Demasiado rápida; el ritmo atropellado arruina el misterio del texto."
+   },
+   {
+    "detiene": 7,
+    "retiene": 6,
+    "emocion": 6,
+    "natural": 10,
+    "acento": 9,
+    "por_que": "Muy natural, suena a creador real, aunque el ritmo es acelerado."
+   }
+  ],
+  "es-419-assistant-1": [
+   {
+    "detiene": 8,
+    "retiene": 6,
+    "emocion": 8,
+    "natural": 7,
+    "acento": 8,
+    "por_que": "Estilo enérgico de influencer; funciona bien para captar atención rápida."
+   },
+   {
+    "detiene": 5,
+    "retiene": 4,
+    "emocion": 5,
+    "natural": 9,
+    "acento": 5,
+    "por_que": "Muy natural pero carece de emoción; parece una lectura informativa plana."
+   }
+  ],
+  "Orus": [
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 6,
+    "por_que": "Voz grave y cinematográfica que aporta muchísima tensión y asombro."
+   },
+   {
+    "detiene": 10,
+    "retiene": 6,
+    "emocion": 10,
+    "natural": 4,
+    "acento": 4,
+    "por_que": "Gran dramatismo y tensión inicial, imposible no prestar atención al misterio."
+   }
+  ],
+  "Umbriel": [
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 10,
+    "acento": 5,
+    "por_que": "El susurro es extremadamente natural y detiene el scroll al instante."
+   },
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 10,
+    "natural": 6,
+    "acento": 9,
+    "por_que": "Drama y pausas extremas que obligan a prestar atención al video."
+   }
+  ],
+  "Sadaltager": [
+   {
+    "detiene": 6,
+    "retiene": 10,
+    "emocion": 6,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Acento perfecto y voz muy agradable, ideal para retener a largo plazo."
+   },
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 6,
+    "natural": 6,
+    "acento": 5,
+    "por_que": "Estilo demasiado rígido y formal; suena a anuncio antiguo, no viral."
+   }
+  ],
+  "Kore": [
+   {
+    "detiene": 7,
+    "retiene": 7,
+    "emocion": 7,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Estilo locutor tradicional, profesional pero sin factor sorpresa."
+   },
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 4,
+    "natural": 7,
+    "acento": 10,
+    "por_que": "Tono serio y correcto, pero le falta la energía del formato."
+   }
+  ],
+  "es-419-assistant-6": [
+   {
+    "detiene": 5,
+    "retiene": 5,
+    "emocion": 6,
+    "natural": 5,
+    "acento": 6,
+    "por_que": "Muy pausada; pierde el ritmo necesario para redes sociales."
+   },
+   {
+    "detiene": 5,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 6,
+    "acento": 6,
+    "por_que": "Muy emotiva, pero el ritmo lento invita a pasar el video."
+   }
+  ],
+  "Despina": [
+   {
+    "detiene": 6,
+    "retiene": 6,
+    "emocion": 5,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Narración funcional tipo tutorial, le falta chispa y misterio."
+   },
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 9,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Ritmo ágil y muy expresivo, perfecta para conectar con público joven."
+   }
+  ],
+  "es-419-commercial-1": [
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 8,
+    "por_que": "Excelente manejo del aire y misterio; detiene el scroll."
+   },
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 6,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Susurro íntimo y natural que genera curiosidad desde el primer segundo."
+   }
+  ],
+  "es-419-commercial-12": [
+   {
+    "detiene": 9,
+    "retiene": 10,
+    "emocion": 8,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "La más orgánica y creíble; parece una persona real."
+   },
+   {
+    "detiene": 9,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Ritmo perfecto y tono conversacional que invita a seguir escuchando."
+   }
+  ],
+  "Vindemiatrix": [
+   {
+    "detiene": 8,
+    "retiene": 8,
+    "emocion": 9,
+    "natural": 6,
+    "acento": 5,
+    "por_que": "Gran dramatismo, aunque roza la sobreactuación en el tono."
+   },
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 10,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "El susurro genera intriga inmediata y mantiene la tensión perfecta."
+   }
+  ],
+  "Charon": [
+   {
+    "detiene": 5,
+    "retiene": 6,
+    "emocion": 4,
+    "natural": 7,
+    "acento": 10,
+    "por_que": "Dicción clara pero tono demasiado plano y formal para redes sociales."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 7,
+    "natural": 8,
+    "acento": 8,
+    "por_que": "Locución profesional y clara, aunque algo estándar para redes sociales."
+   }
+  ],
+  "es-419-podcaster-4": [
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 6,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Ritmo ágil y moderno; suena como un creador de contenido real."
+   },
+   {
+    "detiene": 4,
+    "retiene": 2,
+    "emocion": 4,
+    "natural": 6,
+    "acento": 8,
+    "por_que": "Voz profesional y equilibrada, ideal para documentales clásicos pero poco arriesgada."
+   }
+  ],
+  "Fenrir": [
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 7,
+    "acento": 9,
+    "por_que": "Efecto de susurro crea tensión inmediata; excelente para generar intriga."
+   },
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 8,
+    "natural": 10,
+    "acento": 9,
+    "por_que": "Dinámica y natural, ideal para el ritmo rápido de Facebook."
+   }
+  ],
+  "Laomedeia": [
+   {
+    "detiene": 2,
+    "retiene": 1,
+    "emocion": 0,
+    "natural": 3,
+    "acento": 10,
+    "por_que": "Lectura desganada y robótica; no logra retener el interés del espectador."
+   },
+   {
+    "detiene": 5,
+    "retiene": 8,
+    "emocion": 5,
+    "natural": 7,
+    "acento": 8,
+    "por_que": "Correcta pero algo plana; le falta factor asombro para destacar."
+   }
+  ],
+  "Pulcherrima": [
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 4,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Voz equilibrada y profesional, aunque le falta fuerza en el gancho."
+   },
+   {
+    "detiene": 0,
+    "retiene": 4,
+    "emocion": 0,
+    "natural": 10,
+    "acento": 2,
+    "por_que": "Conversacional y cercano, parece un amigo contándote un dato curioso realmente."
+   }
+  ],
+  "es-419-commercial-9": [
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Interpretación vibrante que transmite perfectamente la sorpresa y asombro del dato."
+   },
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Impacto total y misterio absoluto; es imposible no quedarse a escuchar."
+   }
+  ],
+  "es-419-tutor-3": [
+   {
+    "detiene": 3,
+    "retiene": 4,
+    "emocion": 6,
+    "natural": 2,
+    "acento": 7,
+    "por_que": "Susurro exagerado que resta impacto y cansa al oído rápidamente."
+   },
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 8,
+    "acento": 7,
+    "por_que": "El uso del susurro crea una atmósfera inmersiva ideal para curiosidades."
+   }
+  ],
+  "Erinome": [
+   {
+    "detiene": 9,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 7,
+    "acento": 10,
+    "por_que": "Excelente manejo del suspenso; atrapa la atención con gran énfasis."
+   },
+   {
+    "detiene": 7,
+    "retiene": 6,
+    "emocion": 6,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Equilibrada y clara, pero le falta ese factor sorpresa inicial."
+   }
+  ],
+  "Schedar": [
+   {
+    "detiene": 6,
+    "retiene": 7,
+    "emocion": 4,
+    "natural": 8,
+    "acento": 9,
+    "por_que": "Locución profesional y muy clara, aunque le falta transmitir asombro."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 7,
+    "natural": 7,
+    "acento": 8,
+    "por_que": "Excelente balance entre narración clásica y suspenso; voz con mucha autoridad."
+   }
+  ],
+  "Alnilam": [
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 7,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Voz sumamente orgánica y cercana; genera mucha confianza al narrar."
+   },
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 8,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Voz orgánica y equilibrada; el tono perfecto para retener sin fatiga."
+   }
+  ],
+  "Achernar": [
+   {
+    "detiene": 2,
+    "retiene": 1,
+    "emocion": 0,
+    "natural": 3,
+    "acento": 5,
+    "por_que": "Interpretación monótona y plana; parece una lectura sin ningún interés."
+   },
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 5,
+    "natural": 5,
+    "acento": 5,
+    "por_que": "Cadencia monótona que se siente leída, pierde el interés rápidamente."
+   }
+  ],
+  "es-419-commercial-6": [
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 6,
+    "acento": 9,
+    "por_que": "Ritmo ágil y dinámico; la mejor opción para el formato móvil."
+   },
+   {
+    "detiene": 6,
+    "retiene": 10,
+    "emocion": 6,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Voz muy agradable y profesional, ideal para contenido educativo largo."
+   }
+  ],
+  "Enceladus": [
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 7,
+    "natural": 5,
+    "acento": 6,
+    "por_que": "Susurro misterioso bien logrado, aunque suena un poco procesado."
+   },
+   {
+    "detiene": 9,
+    "retiene": 7,
+    "emocion": 9,
+    "natural": 8,
+    "acento": 6,
+    "por_que": "Gran energía inicial y misterio; muy efectiva para redes sociales."
+   }
+  ],
+  "es-419-assistant-2": [
+   {
+    "detiene": 5,
+    "retiene": 4,
+    "emocion": 5,
+    "natural": 2,
+    "acento": 5,
+    "por_que": "Exceso de aire y siseo; resulta difícil de escuchar seguido."
+   },
+   {
+    "detiene": 10,
+    "retiene": 5,
+    "emocion": 10,
+    "natural": 5,
+    "acento": 5,
+    "por_que": "El susurro genera tensión inmediata pero agota en videos largos."
+   }
+  ],
+  "es-419-podcaster-2": [
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 3,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Naturalidad máxima y gran dicción, pero le falta tensión inicial."
+   },
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 7,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Excelente dicción y ritmo ágil; transmite curiosidad de forma profesional."
+   }
+  ],
+  "Iapetus": [
+   {
+    "detiene": 9,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Voz dinámica con buen gancho, ideal para el formato corto."
+   },
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 8,
+    "por_que": "Excelente manejo del misterio y tensión; realmente logra transmitir asombro genuino."
+   }
+  ],
+  "es-419-podcaster-1": [
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Excelente; transmite asombro real y autoridad con un ritmo perfecto."
+   },
+   {
+    "detiene": 7,
+    "retiene": 6,
+    "emocion": 8,
+    "natural": 5,
+    "acento": 6,
+    "por_que": "Tono conversacional auténtico, aunque le falta potencia para detener el scroll."
+   }
+  ],
+  "Sulafat": [
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Muy equilibrada; atrapa con curiosidad y suena muy humana."
+   },
+   {
+    "detiene": 8,
+    "retiene": 10,
+    "emocion": 8,
+    "natural": 8,
+    "acento": 6,
+    "por_que": "Efecto ASMR cautivador; el susurro y la pausa generan muchísima curiosidad."
+   }
+  ],
+  "Gacrux": [
+   {
+    "detiene": 6,
+    "retiene": 2,
+    "emocion": 10,
+    "natural": 2,
+    "acento": 2,
+    "por_que": "Gran misterio, pero suena demasiado a locutor de radio antiguo."
+   },
+   {
+    "detiene": 9,
+    "retiene": 7,
+    "emocion": 10,
+    "natural": 5,
+    "acento": 6,
+    "por_que": "Gran impacto inicial, pero el exceso de énfasis resta credibilidad natural."
+   }
+  ],
+  "Leda": [
+   {
+    "detiene": 2,
+    "retiene": 4,
+    "emocion": 6,
+    "natural": 6,
+    "acento": 4,
+    "por_que": "Tensión adecuada, aunque el ritmo es algo irregular para redes."
+   },
+   {
+    "detiene": 2,
+    "retiene": 8,
+    "emocion": 6,
+    "natural": 2,
+    "acento": 0,
+    "por_que": "Tono místico y suave que invita a la relajación y la escucha."
+   }
+  ],
+  "Sadachbia": [
+   {
+    "detiene": 0,
+    "retiene": 6,
+    "emocion": 0,
+    "natural": 0,
+    "acento": 10,
+    "por_que": "Acento perfecto, pero suena a documental plano y aburrido."
+   },
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 8,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Locución profesional y equilibrada, ideal para el formato de curiosidades."
+   }
+  ],
+  "es-419-commercial-8": [
+   {
+    "detiene": 4,
+    "retiene": 10,
+    "emocion": 2,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Excelente ritmo y claridad; suena muy amigable y profesional."
+   },
+   {
+    "detiene": 9,
+    "retiene": 4,
+    "emocion": 6,
+    "natural": 7,
+    "acento": 9,
+    "por_que": "Energía alta tipo influencer; ideal para scrolls rápidos, aunque algo acelerada."
+   }
+  ],
+  "Zephyr": [
+   {
+    "detiene": 9,
+    "retiene": 9,
+    "emocion": 4,
+    "natural": 10,
+    "acento": 6,
+    "por_que": "La más orgánica; parece un creador de contenido real."
+   },
+   {
+    "detiene": 5,
+    "retiene": 6,
+    "emocion": 5,
+    "natural": 7,
+    "acento": 8,
+    "por_que": "Locución excesivamente plana y tradicional; carece de gancho para redes sociales."
+   }
+  ],
+  "Puck": [
+   {
+    "detiene": 10,
+    "retiene": 0,
+    "emocion": 9,
+    "natural": 4,
+    "acento": 0,
+    "por_que": "El susurro detiene el scroll, pero cansa tras unos segundos."
+   },
+   {
+    "detiene": 10,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 8,
+    "por_que": "Excelente uso del suspenso; atrapa desde la primera palabra."
+   }
+  ]
+ },
+ "notas2": {
+  "es-419-commercial-9": [
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 4,
+    "natural": 7,
+    "acento": 10,
+    "por_que": "Voz dinámica, pero el asombro suena algo fingido y monótono."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 9,
+    "natural": 7,
+    "acento": 7,
+    "por_que": "Interpretación muy teatral que resta naturalidad frente a las otras opciones."
+   },
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Buen ritmo y energía, ideal para mantener el interés del espectador."
+   },
+   {
+    "detiene": 10,
+    "retiene": 6,
+    "emocion": 9,
+    "natural": 7,
+    "acento": 8,
+    "por_que": "Impacto inicial potente pero ritmo acelerado que dificulta la conexión."
+   }
+  ],
+  "Vindemiatrix": [
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Ritmo comercial efectivo; logra detener el scroll con buena energía."
+   },
+   {
+    "detiene": 2,
+    "retiene": 1,
+    "emocion": 0,
+    "natural": 3,
+    "acento": 7,
+    "por_que": "Demasiado artificial y acelerada; parece una lectura mecánica sin sentimiento."
+   },
+   {
+    "detiene": 10,
+    "retiene": 2,
+    "emocion": 8,
+    "natural": 1,
+    "acento": 9,
+    "por_que": "Impacto inicial máximo, aunque la intensidad sostenida resulta artificial y agotadora."
+   },
+   {
+    "detiene": 8,
+    "retiene": 9,
+    "emocion": 6,
+    "natural": 10,
+    "acento": 7,
+    "por_que": "Equilibrada y profesional; la mejor para mantener al espectador atento."
+   }
+  ],
+  "Iapetus": [
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 10,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Narración cinematográfica excelente; transmite misterio y asombro con gran textura."
+   },
+   {
+    "detiene": 5,
+    "retiene": 4,
+    "emocion": 3,
+    "natural": 6,
+    "acento": 8,
+    "por_que": "Locución profesional pero plana; le falta emoción para retener al público."
+   },
+   {
+    "detiene": 6,
+    "retiene": 5,
+    "emocion": 4,
+    "natural": 3,
+    "acento": 7,
+    "por_que": "Locución correcta pero algo plana; suena a comercial de radio tradicional."
+   },
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 8,
+    "natural": 7,
+    "acento": 6,
+    "por_que": "Voz con gran presencia y misterio; detiene el scroll al instante."
+   }
+  ],
+  "Sulafat": [
+   {
+    "detiene": 5,
+    "retiene": 4,
+    "emocion": 3,
+    "natural": 6,
+    "acento": 10,
+    "por_que": "Suena a lectura de guion apresurada; le falta énfasis y conexión."
+   },
+   {
+    "detiene": 10,
+    "retiene": 10,
+    "emocion": 10,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Impacto inicial excelente y gran asombro; perfecta para redes sociales."
+   },
+   {
+    "detiene": 2,
+    "retiene": 7,
+    "emocion": 0,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Voz muy orgánica y agradable; genera cercanía pero carece de asombro."
+   },
+   {
+    "detiene": 9,
+    "retiene": 7,
+    "emocion": 10,
+    "natural": 6,
+    "acento": 8,
+    "por_que": "Interpretación expresiva, aunque el asombro se siente un poco fingido."
+   }
+  ],
+  "es-419-commercial-12": [
+   {
+    "detiene": 8,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Energía constante y acento impecable, aunque suena a locución comercial estándar."
+   },
+   {
+    "detiene": 9,
+    "retiene": 9,
+    "emocion": 8,
+    "natural": 10,
+    "acento": 9,
+    "por_que": "Voz equilibrada y natural, ideal para contenido educativo dinámico."
+   },
+   {
+    "detiene": 9,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Excelente manejo del misterio y la tensión; detiene el dedo al instante."
+   },
+   {
+    "detiene": 8,
+    "retiene": 6,
+    "emocion": 4,
+    "natural": 5,
+    "acento": 7,
+    "por_que": "Estilo publicitario clásico; demasiado rápido para generar curiosidad real."
+   }
+  ],
+  "es-419-commercial-6": [
+   {
+    "detiene": 7,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 9,
+    "acento": 7,
+    "por_que": "El tono de misterio susurrado atrapa y mantiene la intriga perfectamente."
+   },
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 7,
+    "natural": 9,
+    "acento": 8,
+    "por_que": "Estilo pausado tipo ASMR; le falta fuerza para captar atención inmediata."
+   },
+   {
+    "detiene": 4,
+    "retiene": 5,
+    "emocion": 6,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Muy pausada; suena a documental educativo tradicional, no a video corto."
+   },
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 5,
+    "natural": 10,
+    "acento": 9,
+    "por_que": "Tono pausado y natural; ideal para una narración que engancha."
+   }
+  ],
+  "Fenrir": [
+   {
+    "detiene": 10,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 7,
+    "acento": 9,
+    "por_que": "Impacto inicial potente y gran asombro; ideal para frenar el scroll."
+   },
+   {
+    "detiene": 8,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 10,
+    "acento": 9,
+    "por_que": "Narrativa envolvente y pausas perfectas; genera curiosidad genuina en el oyente."
+   },
+   {
+    "detiene": 5,
+    "retiene": 6,
+    "emocion": 4,
+    "natural": 7,
+    "acento": 10,
+    "por_que": "Correcta pero plana, le falta fuerza para destacar en el scroll."
+   },
+   {
+    "detiene": 1,
+    "retiene": 3,
+    "emocion": 0,
+    "natural": 2,
+    "acento": 5,
+    "por_que": "Lectura demasiado monótona y sin vida; no logra captar atención."
+   }
+  ],
+  "Umbriel": [
+   {
+    "detiene": 9,
+    "retiene": 9,
+    "emocion": 7,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Voz profunda y ritmo pausado que transmite mucha naturalidad y credibilidad."
+   },
+   {
+    "detiene": 10,
+    "retiene": 7,
+    "emocion": 8,
+    "natural": 9,
+    "acento": 10,
+    "por_que": "Excelente energía inicial y matices; suena muy natural y profesional."
+   },
+   {
+    "detiene": 8,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 7,
+    "acento": 6,
+    "por_que": "Excelente manejo dramático; sus pausas y matices crean una tensión atrapante."
+   },
+   {
+    "detiene": 7,
+    "retiene": 8,
+    "emocion": 10,
+    "natural": 4,
+    "acento": 9,
+    "por_que": "Logra un asombro cinematográfico perfecto, aunque suena algo artificial."
+   }
+  ]
+ },
+ "notas3": {
+  "energia": [
+   {
+    "detiene": 10,
+    "retiene": 8,
+    "emocion": 7,
+    "natural": 6,
+    "acento": 10,
+    "por_que": "Energía ideal para redes, ritmo dinámico y locución profesional muy clara."
+   },
+   {
+    "detiene": 10,
+    "retiene": 9,
+    "emocion": 9,
+    "natural": 7,
+    "acento": 9,
+    "por_que": "Energía y ritmo perfectos para redes; el gancho inicial es muy efectivo."
+   },
+   {
+    "detiene": 6,
+    "retiene": 7,
+    "emocion": 5,
+    "natural": 8,
+    "acento": 10,
+    "por_que": "Locutor profesional, pero suena a publicidad, no a contenido orgánico."
+   }
+  ],
+  "suspenso": [
+   {
+    "detiene": 5,
+    "retiene": 4,
+    "emocion": 6,
+    "natural": 3,
+    "acento": 9,
+    "por_que": "Estilo susurrado monótono que distrae y pierde fuerza en la explicación."
+   },
+   {
+    "detiene": 4,
+    "retiene": 6,
+    "emocion": 8,
+    "natural": 3,
+    "acento": 7,
+    "por_que": "Susurro tipo ASMR, intrigante pero arriesgado; puede perderse en el scroll."
+   },
+   {
+    "detiene": 9,
+    "retiene": 4,
+    "emocion": 10,
+    "natural": 2,
+    "acento": 8,
+    "por_que": "El susurro detiene el scroll, pero la intensidad cansa rápido."
+   }
+  ],
+  "amigo": [
+   {
+    "detiene": 9,
+    "retiene": 10,
+    "emocion": 9,
+    "natural": 10,
+    "acento": 8,
+    "por_que": "Narrativa orgánica, gran manejo de pausas y transmite asombro muy genuino."
+   },
+   {
+    "detiene": 7,
+    "retiene": 10,
+    "emocion": 5,
+    "natural": 10,
+    "acento": 10,
+    "por_que": "Locución profesional y natural; excelente calidad, aunque menos impactante al inicio."
+   },
+   {
+    "detiene": 7,
+    "retiene": 10,
+    "emocion": 8,
+    "natural": 9,
+    "acento": 9,
+    "por_que": "Estilo narrativo muy natural que genera cercanía y mantiene el interés."
+   }
+  ]
+ },
+ "fallan": {},
+ "version": 2,
+ "ranking1": [
+  [
+   "es-419-commercial-9",
+   9.42
+  ],
+  [
+   "es-419-commercial-12",
+   9.18
+  ],
+  [
+   "Umbriel",
+   8.88
+  ],
+  [
+   "Fenrir",
+   8.83
+  ],
+  [
+   "Vindemiatrix",
+   8.76
+  ],
+  [
+   "Sulafat",
+   8.68
+  ],
+  [
+   "es-419-commercial-6",
+   8.62
+  ],
+  [
+   "Iapetus",
+   8.46
+  ],
+  [
+   "Alnilam",
+   8.45
+  ],
+  [
+   "es-419-commercial-1",
+   8.35
+  ],
+  [
+   "Algieba",
+   8.27
+  ],
+  [
+   "es-419-podcaster-1",
+   8.24
+  ],
+  [
+   "Rasalgethi",
+   8.11
+  ],
+  [
+   "es-419-commercial-4",
+   7.8
+  ],
+  [
+   "Despina",
+   7.78
+  ],
+  [
+   "Erinome",
+   7.76
+  ],
+  [
+   "Enceladus",
+   7.71
+  ],
+  [
+   "es-419-assistant-9",
+   7.61
+  ],
+  [
+   "es-419-podcaster-2",
+   7.5
+  ],
+  [
+   "Callirrhoe",
+   7.38
+  ],
+  [
+   "Schedar",
+   7.37
+  ],
+  [
+   "Charon",
+   7.32
+  ],
+  [
+   "es-419-commercial-8",
+   7.26
+  ],
+  [
+   "Algenib",
+   7.23
+  ],
+  [
+   "Sadaltager",
+   7.22
+  ],
+  [
+   "Zephyr",
+   7.18
+  ],
+  [
+   "Kore",
+   7.17
+  ],
+  [
+   "es-419-tutor-3",
+   7.1
+  ],
+  [
+   "Autonoe",
+   7.0
+  ],
+  [
+   "es-419-tutor-5",
+   6.95
+  ],
+  [
+   "Orus",
+   6.81
+  ],
+  [
+   "Aoede",
+   6.64
+  ],
+  [
+   "es-419-assistant-1",
+   6.61
+  ],
+  [
+   "Zubenelgenubi",
+   6.58
+  ],
+  [
+   "es-419-podcaster-4",
+   6.48
+  ],
+  [
+   "Sadachbia",
+   6.45
+  ],
+  [
+   "es-419-commercial-11",
+   6.39
+  ],
+  [
+   "es-419-assistant-2",
+   6.38
+  ],
+  [
+   "Achird",
+   6.16
+  ],
+  [
+   "es-419-assistant-6",
+   6.14
+  ],
+  [
+   "Puck",
+   6.12
+  ],
+  [
+   "es-419-podcaster-3",
+   5.9
+  ],
+  [
+   "es-419-podcaster-13",
+   5.79
+  ],
+  [
+   "Laomedeia",
+   5.49
+  ],
+  [
+   "Gacrux",
+   5.3
+  ],
+  [
+   "Achernar",
+   4.55
+  ],
+  [
+   "Pulcherrima",
+   4.01
+  ],
+  [
+   "Leda",
+   1.94
+  ]
+ ],
+ "final": [
+  [
+   "Umbriel",
+   8.46
+  ],
+  [
+   "es-419-commercial-12",
+   8.37
+  ],
+  [
+   "es-419-commercial-9",
+   7.91
+  ],
+  [
+   "es-419-commercial-6",
+   7.77
+  ],
+  [
+   "Sulafat",
+   7.37
+  ],
+  [
+   "Iapetus",
+   7.37
+  ],
+  [
+   "Fenrir",
+   7.07
+  ],
+  [
+   "Vindemiatrix",
+   6.69
+  ]
+ ],
+ "ganadora": "Umbriel",
+ "forma": "amigo"
+}
