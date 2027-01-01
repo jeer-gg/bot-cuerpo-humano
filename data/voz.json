@@ -1,10 +1,8 @@
 {
- "id": "voice_8uiznjoryjuz",
- "descripcion": "A warm, bright and confident female narrator in her early thirties speaking neutral Latin American Spanish. Friendly and close, like a smart friend telling you a secret you will love. Clear diction, medium pitch, natural smile in the voice, energetic but never shouting. Natural conversational pace, not rushed: brief pauses after each sentence, a slightly longer pause between ideas, expressive intonation and real curiosity.",
- "genero": "female",
- "por_clave": {
-  "4c7da42d2a837a2cb2be588877c93b79b0b14ee43c968a11665668a85a073457": "voice_8uiznjoryjuz",
-  "e8879543c57db6e4f15245e7d2d3b290741510c16abc97d79c4f71fcdf32316c": "voice_ec67bwdhxlcv",
-  "c0d61f27fe336ed8d4b0bad1a029d5cf29f62753ed6dcfd5c749120e4728c557": "voice_j99mhg5ro7nj"
- }
+ "prebuilt": "Umbriel",
+ "nombre": "Umbriel",
+ "genero": "male",
+ "elegida": true,
+ "por": "casting",
+ "actuacion": "A real person telling a friend something unbelievable, not an announcer. Neutral Latin American Spanish. Grabs attention on the very first word, genuine curiosity, clear contrast between fast tense phrases and slower reveals, emphasis on the key word, tiny pauses before the surprise."
 }
